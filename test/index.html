@@ -293,6 +293,7 @@ if(IS_TEST){try{if(!localStorage.getItem(SAVE_KEY)&&localStorage.getItem('cashru
 let save={bank:0,best:0,bestM:0,chars:['rocky'],char:'rocky',bags:[0],bag:0,lighters:[],lighter:'',boosts:{},boost:''};
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s)save=Object.assign(save,s);else{save.best=+localStorage.getItem('cashrun-best')||0;save.bestM=+localStorage.getItem('cashrun-bestm')||0;}}catch(e){}
 if(!save.boosts||typeof save.boosts!=='object')save.boosts={};
+if(IS_TEST&&save.bank<500000000)save.bank=500000000; // the test copy always starts with plenty of money
 if(!save.ms||save.ms.set!==MISSIONS.id)save.ms={set:MISSIONS.id,p:MISSIONS.list.map(()=>0),d:MISSIONS.list.map(()=>0)};
 function localWrite(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 /* Voortgang: localStorage als snelle kopie op dit apparaat, plus een privé-document per speler in de artifact-database
