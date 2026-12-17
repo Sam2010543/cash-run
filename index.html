@@ -811,6 +811,7 @@ const cupGeo=new THREE.CylinderGeometry(0.25,0.17,0.56,12);
 const PUCOL={turbo:0x7ff3ff,trip:0xc86bff,magnet:0xff5a5a,slow:0x8dff8a,fire:0xff8a1a,x2:0xffd23f,lean:0xb26bff};
 const beamGeo=new THREE.CylinderGeometry(0.55,0.75,7,14,1,true);
 const glowTex=tex(64,64,(x,w,h)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h);});
+const beamTex=tex(4,64,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.55,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,1)');x.fillStyle=g;x.fillRect(0,0,w,h);});
 function mkPU(k){
   const g=new THREE.Group(),i=new THREE.Group();i.scale.setScalar(1.7);g.add(i);
   if(k==='magnet'){i.add(new THREE.Mesh(magGeo,mat(0xe23b3b)),bx(0.24,0.26,0.26,0xdfe3e8,-0.34,-0.12,0),bx(0.24,0.26,0.26,0xdfe3e8,0.34,-0.12,0));}
@@ -825,7 +826,7 @@ function mkPU(k){
   }
   const col=PUCOL[k],r=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9}));r.rotation.x=Math.PI/2;r.position.y=-1.05;g.add(r);
   const r2=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.5,depthWrite:false}));r2.rotation.x=Math.PI/2;r2.position.y=-1.05;g.add(r2);
-  const beam=new THREE.Mesh(beamGeo,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.16,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));beam.position.y=2.4;g.add(beam);
+  const beam=new THREE.Mesh(beamGeo,new THREE.MeshBasicMaterial({color:col,map:beamTex,transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));beam.position.y=2.4;g.add(beam);
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending}));glow.scale.setScalar(3.4);g.add(glow);
   const sp=new THREE.Group(),sm=new THREE.MeshBasicMaterial({color:0xffffff});for(let n=0;n<6;n++){const a=n*Math.PI/3,q=bx(0.11,0.11,0.11,sm,Math.cos(a)*1.05,(n%3-1)*0.55,Math.sin(a)*1.05);q.rotation.set(a,a,0);sp.add(q);}g.add(sp);
   g.userData.inner=i;g.userData.r2=r2;g.userData.glow=glow;g.userData.sp=sp;return g;
