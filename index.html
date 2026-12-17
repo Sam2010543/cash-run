@@ -1071,7 +1071,7 @@ function countHit(k){if(IS_TEST||location.protocol==='file:')return;try{fetch('h
 try{if(!IS_TEST&&!localStorage.getItem('cashrun-counted')){localStorage.setItem('cashrun-counted','1');countHit('players');}}catch(e){}
 /* Online leaderboard: nickname, best cash run and best distance. Nothing else is sent. */
 const LB_URL='https://qcisbzepzlhntblcubjb.supabase.co/rest/v1/',LB_KEY='sb_publishable_F5jfsDnFJl-s0C4ta3Rbzg_gT2U8xhO',LB_H={apikey:LB_KEY,Authorization:'Bearer '+LB_KEY,'Content-Type':'application/json'};
-function sendScore(){if(!save.nick||location.protocol==='file:'||!(save.best>0||save.bestD>0))return;
+function sendScore(){if(IS_TEST||!save.nick||location.protocol==='file:'||!(save.best>0||save.bestD>0))return;
   if(!save.uid){save.uid=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^Math.random()*16>>c/4).toString(16));localWrite();}
   try{fetch(LB_URL+'rpc/submit_score',{method:'POST',headers:LB_H,keepalive:true,body:JSON.stringify({p_id:save.uid,p_nick:save.nick,p_best:save.best|0,p_m:save.bestM|0,p_d:save.bestD|0})}).catch(()=>{});}catch(e){}}
 let lbTab='best';
