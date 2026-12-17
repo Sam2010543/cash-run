@@ -218,6 +218,7 @@ const CHARS=[
   {id:'elf',name:'Elf',price:800000,top:0x2e8b57,legs:0xc0262d,shoe:0x1f6b3f,skin:0xe8b48c},
   {id:'chef',name:'Chef Tony',price:1000000,top:0xf4f4f4,legs:0x2a2d33,shoe:0x15151a,skin:0xd9a57c},
   {id:'don',name:'Don',price:1200000,top:0x1e2433,legs:0x1e2433,shoe:0x4a2e17,skin:0xe8b48c},
+  {id:'iva',name:'IVA Student',price:1400000,top:0x2456c8,legs:0x2456c8,shoe:0x4a2e17,skin:0xecc09a},
   {id:'bones',name:'Bones',price:1600000,top:0x15151a,legs:0x15151a,shoe:0x15151a,skin:0xf4f4f4},
   {id:'kerstman',name:'Santa',price:2000000,top:0xc0262d,legs:0xc0262d,shoe:0x15151a,skin:0xe8b48c},
   {id:'astro',name:'Astro',price:2500000,top:0xf4f4f4,legs:0xf4f4f4,shoe:0x8a8f96,skin:0xdfe3e8},
@@ -634,6 +635,11 @@ function buildPlayer(ci,bi){
       bx(0.44,0.09,0.03,0x050505,0,0.86,-0.24),bx(0.74,0.12,0.44,0x161b27,0,-0.18,0));
     pl.armL.add(bx(0.24,0.07,0.25,0xf2c12e,0,-0.62,0));
   }
+  if(c.id==='iva'){const H=0xe8c860;
+    b.add(bx(0.48,0.1,0.48,H,0,1.1,0),bx(0.44,0.07,0.34,H,0,1.17,0.07),bx(0.48,0.26,0.07,H,0,0.98,0.22),
+      bx(0.22,0.6,0.02,0xffffff,0,0.27,-0.215),bx(0.26,0.07,0.03,0xffffff,0,0.57,-0.215),bx(0.08,0.5,0.02,0x0f1f4d,0,0.24,-0.225),bx(0.1,0.07,0.025,0x0f1f4d,0,0.5,-0.227),bx(0.045,0.045,0.02,0xf2c12e,0,0.2,-0.234),
+      bx(0.74,0.12,0.44,0x1d49ad,0,-0.18,0));
+  }
   if(c.id==='kerstman'){const W=0xf4f4f4;
     b.add(bx(0.5,0.1,0.5,W,0,1.08,0),bx(0.44,0.2,0.44,c.top,0,1.22,0),bx(0.3,0.16,0.3,c.top,0,1.38,0.06),bx(0.16,0.16,0.16,W,0,1.44,0.2),
       bx(0.46,0.24,0.06,W,0,0.7,-0.24),bx(0.36,0.16,0.06,W,0,0.54,-0.25),bx(0.5,0.2,0.3,W,0,0.66,-0.08),
@@ -808,7 +814,7 @@ const jointGeo=new THREE.CylinderGeometry(0.11,0.05,0.9,10),smokeGeo=new THREE.I
 const goldMat=new THREE.MeshPhongMaterial({color:0xf2c12e,emissive:0x3a2a00,shininess:80,specular:0xfff2b0}),emberMat=new THREE.MeshBasicMaterial({color:0xff8a1a}),smokeMat=new THREE.MeshBasicMaterial({color:0xdddddd,transparent:true,opacity:.6});
 const leafGeo=new THREE.PlaneGeometry(0.44,0.44),magGeo=new THREE.TorusGeometry(0.34,0.12,8,20,Math.PI),ringGeo=new THREE.TorusGeometry(0.8,0.06,8,36);
 const cupGeo=new THREE.CylinderGeometry(0.25,0.17,0.56,12);
-const PUCOL={turbo:0x7ff3ff,trip:0xc86bff,magnet:0xff5a5a,slow:0x8dff8a,fire:0xff8a1a,x2:0xffd23f,lean:0xb26bff};
+const PUCOL={turbo:0x7ff3ff,trip:0xc86bff,magnet:0xff5a5a,slow:0x8dff8a,fire:0xff8a1a,x2:0xffd23f,lean:0xb26bff,gift:0xff4040};
 const beamGeo=new THREE.CylinderGeometry(0.55,0.75,7,14,1,true);
 const glowTex=tex(64,64,(x,w,h)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h);});
 const beamTex=tex(4,64,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.55,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,1)');x.fillStyle=g;x.fillRect(0,0,w,h);});
@@ -819,6 +825,7 @@ function mkPU(k){
     [[0.05,0.7],[-0.06,0.9]].forEach(([x,y])=>{const m=new THREE.Mesh(smokeGeo,smokeMat);m.position.set(x,y,0);j.add(m);});j.rotation.z=-0.9;i.add(j);}
   else if(k==='fire'){const f=new THREE.Mesh(flameGeo,emberMat);f.position.y=0.5;f.scale.setScalar(1.7);i.add(bx(0.34,0.5,0.18,0xe23b3b,0,-0.12,0),bx(0.34,0.14,0.18,0xc9cfd6,0,0.2,0),f);}
   else if(k==='lean'){const c=new THREE.Mesh(cupGeo,mat(0x8e44ad)),st=bx(0.05,0.5,0.05,0xe23b3b,0.08,0.4,0);st.rotation.z=-0.3;i.add(c,cyl(0.27,0.08,0xf4f4f4,0,0.3,0),st);}
+  else if(k==='gift'){const bw=bx(0.3,0.16,0.12,goldMat,-0.13,0.4,0),bw2=bx(0.3,0.16,0.12,goldMat,0.13,0.4,0);bw.rotation.z=-0.5;bw2.rotation.z=0.5;i.add(bx(0.7,0.6,0.7,0xd6312b,0,0,0),bx(0.73,0.62,0.15,goldMat,0,0,0),bx(0.15,0.62,0.73,goldMat,0,0,0),bx(0.76,0.1,0.76,0xb3221d,0,0.27,0),bw,bw2);}
   else if(k==='x2'){i.add(new THREE.Mesh(chainGeo,goldMat),bx(0.2,0.26,0.07,goldMat,0,-0.44,0));}
   else{
     i.add(bx(0.56,0.42,0.1,k==='turbo'?powderMat:weedMat,0,-0.14,0),bx(0.66,0.82,0.14,bagMat),bx(0.7,0.07,0.17,0xe23b3b,0,0.38,0));
@@ -975,6 +982,8 @@ function spawnRow(z){
   cashLine(lane,k[lane],z,sp);
   const extra=free.filter(i=>i!==lane&&!k[i]);if(extra.length&&Math.random()<.45)cashLine(pick(extra),0,z,sp);
   obs.forEach(o=>{if(o.z===z&&o.ramp&&Math.random()<.85)for(let i=0;i<5;i++)addCash(o.x,TH+0.9,z+5-i*2.6);});
+  // Christmas gifts at fixed distances; the money goes straight to the total balance
+  if(giftI<GIFTS.length&&meters+(P.z-z)>=GIFTS[giftI][0]){addPU('gift',LANES[lane],1.15,z+11);pus[pus.length-1].v=GIFTS[giftI][1];giftI++;}
   distPU+=30;
   if(d>200&&distPU>=nextPU){
     const pl2=free.filter(i=>!k[i]||k[i]==='low');const pl3=pl2.length?pick(pl2):lane;
@@ -984,6 +993,7 @@ function spawnRow(z){
   return k.includes('train');
 }
 
+const GIFTS=[[2500,2000],[5000,2500],[7500,2500],[10000,2500],[15000,5000],[20000,5000],[25000,5000]];let giftI=0;
 function clearRun(){obs.forEach(o=>S.remove(o.m));cashes.forEach(c=>S.remove(c.m));pus.forEach(u=>S.remove(u.m));obs=[];cashes=[];pus=[];}
 function reset(){
   clearRun();
@@ -991,7 +1001,7 @@ function reset(){
   MISSIONS.list.forEach((q,i)=>{if(/1$/.test(q.t)&&!save.ms.d[i])save.ms.p[i]=0;});localWrite(); // missies 'in 1 run' beginnen elke run op nul
   runPU={};msLastM=0;meters=0;cash=0;stumbleT=0;runT=0;camH=0;warnedFull=false;for(const k in pw)pw[k]=0;trip.phase='none';trip.t=0;if(tripWorld)setTheme(false);
   zoneO=P.z;zseq=[];if(mixed)rebuildWorld(); // every run starts downtown
-  curZone=0;runZ0=P.z;nextZ=P.z-45;distPU=0;nextPU=rnd(272,381);spdNow=0;C.dist=2.8;C.y=0;hist=[];
+  giftI=0;curZone=0;runZ0=P.z;nextZ=P.z-45;distPU=0;nextPU=rnd(272,381);spdNow=0;C.dist=2.8;C.y=0;hist=[];
   el.cash.textContent=fmt(0);el.m.textContent='0 m';updCap();el.warn.classList.remove('on');el.lines.classList.remove('on');
   if(bag){bag.scale.setScalar(bag.userData.size);peek.visible=false;}
 }
@@ -1035,7 +1045,7 @@ function grab(c){c.got=true;c.t=1;c.m.visible=false; // stapel verdwijnt meteen,
   el.cashP.animate([{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:160});updCap();
   bag.scale.setScalar(bag.userData.size*(1+0.45*cash/capNow()));
   if(cash>=capNow()&&!warnedFull){warnedFull=true;sfx.full();toast('Bag full!','#ff6060');}}
-function takePU(u){u.got=true;S.remove(u.m);sfx.pu(u.k);runPU[u.k]=(runPU[u.k]||0)+1;MISSIONS.list.forEach((q,i)=>{if(q.t==='puT'&&q.k===u.k&&!save.ms.d[i])save.ms.p[i]=(save.ms.p[i]||0)+1;});
+function takePU(u){u.got=true;S.remove(u.m);if(u.k==='gift'){save.bank+=u.v;persist();sfx.buy();toast('Christmas gift! +'+fmt(u.v),'#ff6b6b');return;}sfx.pu(u.k);runPU[u.k]=(runPU[u.k]||0)+1;MISSIONS.list.forEach((q,i)=>{if(q.t==='puT'&&q.k===u.k&&!save.ms.d[i])save.ms.p[i]=(save.ms.p[i]||0)+1;});
   if(u.k==='turbo'){pw.turbo=PUT;toast('TURBO!','#7ff3ff');}
   else if(u.k==='magnet'){pw.magnet=PUT;toast('MAGNET!','#ff6b6b');}
   else if(u.k==='slow'){pw.slow=PUT;toast('Chill... everything slows down','#8dff8a');}
@@ -1233,6 +1243,7 @@ function charSVG(c){
   if(c.id==='bones')s+=r(22,16,6,7,'#050505')+r(32,16,6,7,'#050505')+r(29,24,2,3,'#050505')+r(24,28,12,2,'#050505')+r(29,33,2,23,'#f4f4f4')+r(20,35,20,2,'#f4f4f4')+r(19,40,22,2,'#f4f4f4')+r(20,45,20,2,'#f4f4f4')+r(22,50,16,2,'#f4f4f4')+r(11,34,2,18,'#f4f4f4')+r(47,34,2,18,'#f4f4f4')+r(24,58,2,21,'#f4f4f4')+r(35,58,2,21,'#f4f4f4');
   if(c.id==='astro')s+=r(15,5,30,27,'#f4f4f4')+r(19,10,22,16,'#f2a41e')+r(16,31,28,3,'#8a8f96')+r(24,37,12,8,'#8a8f96')+r(26,39,3,3,'#c0262d')+r(31,39,3,3,'#2a5db0')+r(8,37,8,3,'#c0262d')+r(44,37,8,3,'#2a5db0')+r(16,54,28,3,'#8a8f96')+r(20,72,9,3,'#8a8f96')+r(31,72,9,3,'#8a8f96');
   if(c.id==='midas')s+=r(18,5,24,6,'#f2c12e')+r(18,0,5,6,'#f2c12e')+r(27.5,0,5,6,'#f2c12e')+r(37,0,5,6,'#f2c12e')+r(28.5,6,3,3,'#c0262d')+r(12,31,4,40,'#a0182a')+r(44,31,4,40,'#a0182a')+r(14,29,32,5,'#f4f4f4')+r(29,34,2,22,'#f2c12e')+r(16,52,28,4,'#f2c12e');
+  if(c.id==='iva')s+=r(19,6,22,6,'#e8c860')+r(19,10,3,8,'#e8c860')+r(38,10,3,8,'#e8c860')+r(25,31,10,15,'#fff')+r(28.5,33,3,16,'#0f1f4d')+r(29.2,41,1.6,1.6,'#f2c12e');
   if(c.id==='don')s+=r(19,7,22,6,'#2a1a10')+r(25,31,10,15,'#fff')+r(28.5,33,3,15,'#c0262d')+r(20,17,20,5,'#050505')+r(8,49,8,3,'#f2c12e');
   return s+'</svg>';
 }
