@@ -55,6 +55,7 @@ button{font:inherit}
 #cap{width:200px;margin:8px 0 0 2px;font-weight:700;font-size:13px;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 #cap b{display:block;height:7px;border-radius:4px;background:rgba(11,15,30,.6);margin-top:4px;overflow:hidden}
 #cap i{display:block;height:100%;width:0;background:var(--cash);transition:width .2s}
+#cap.dist{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);width:min(250px,40vw);margin:0;text-align:center;background:rgba(11,15,30,.75);border-radius:12px;padding:7px 10px 9px}
 #cap.full i{background:#ff5050}
 #m{font-weight:700;font-size:15px;margin:6px 0 0 4px;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 #btns{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;gap:8px;pointer-events:auto}
@@ -1062,7 +1063,7 @@ function reset(){
   el.cash.textContent=fmt(0);el.m.textContent='0 m';updCap();el.warn.classList.remove('on');el.lines.classList.remove('on');
   if(bag){bag.scale.setScalar(bag.userData.size);peek.visible=false;}
   updBoostBtn();
-  distI=0;distEarn=0;{const d=mode==='dist';if(bag)bag.visible=!d;el.cashP.classList.toggle('hide',d);el.cap.classList.toggle('hide',d);}
+  distI=0;distEarn=0;{const d=mode==='dist';if(bag)bag.visible=!d;el.cashP.classList.toggle('hide',d);el.cap.classList.toggle('dist',d);if(d)distBar();}
 }
 function hideScreens(){['start','over','paused','shop'].forEach(k=>el[k].classList.add('hide'));}
 /* Anonymous play counter: one hit per device ('players') and one per run ('runs'). No names or scores are sent. */
@@ -1072,6 +1073,9 @@ try{if(!IS_TEST&&!localStorage.getItem('cashrun-counted')){localStorage.setItem(
 let mode='cash',distI=0,distEarn=0;
 const DIST=[[2500,2500],[5000,5000],[7500,7500],[10000,10000],[15000,10000],[20000,10000],[25000,20000],[30000,20000],[40000,30000],[50000,50000],[75000,75000],[100000,1000000]];
 function distTick(){while(distI<DIST.length&&meters>=DIST[distI][0]){const [d,r]=DIST[distI++];distEarn+=r;save.bank+=r;persist();sfx.buy();toast(d.toLocaleString('en-US')+' m! +'+fmt(r));}}
+// the bag bar doubles as progress towards the next distance reward
+function distBar(){el.cap.classList.remove('full');if(distI>=DIST.length){el.capT.textContent='All rewards earned!';el.capI.style.width='100%';return;}
+  const a=distI?DIST[distI-1][0]:0,[b,r]=DIST[distI];el.capT.textContent=fmt(r)+' at '+b.toLocaleString('en-US')+' m';el.capI.style.width=(Math.max(0,Math.min(1,(meters-a)/(b-a)))*100).toFixed(1)+'%';}
 function start(m){if(typeof m==='string')mode=m;countHit('runs');initAudio();$('info').open=$('mis').open=false;if(shopOpen)closeShop();reset();state='play';hideScreens();el.hud.classList.remove('hide');camTo('play');}
 function goHome(){
   if(state==='paused'||state==='play'){bankRun();}
@@ -1259,7 +1263,7 @@ function update(dt){
       el.lines.classList.toggle('on',pw.turbo>0);
       tripTick(dt);
       while(nextZ>P.z-175){const tr=spawnRow(nextZ);nextZ-=22+spdBase()*.35+(tr?6:0);}
-      if(mode==='dist'){distTick();el.m.textContent=Math.floor(meters).toLocaleString('en-US')+' m'+(distI<DIST.length?' · '+fmt(DIST[distI][1])+' at '+DIST[distI][0].toLocaleString('en-US')+' m':'');}else el.m.textContent=Math.floor(meters)+' m';msCheck();
+      if(mode==='dist'){distTick();distBar();el.m.textContent=Math.floor(meters).toLocaleString('en-US')+' m';}else el.m.textContent=Math.floor(meters)+' m';msCheck();
     }
     chips();
   }else if(state==='dying'){deathT+=dt;const f0=floorAt(),fl=f0<=P.y+0.6?f0:0;if(P.y>fl){P.vy=Math.min(P.vy,0)-GR*dt;P.y=Math.max(fl,P.y+P.vy*dt);}if(deathT>1.7&&!overShown)showOver();}
