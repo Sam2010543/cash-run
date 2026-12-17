@@ -286,7 +286,10 @@ const MISSIONS=(()=>{
     {t:'puT',k:k2,n:pT[0],r:pT[1],lv:'Hard',txt:'Grab '+pT[0]+' '+PN[k2]+' in total',u:''}
   ]};
 })();
-const SAVE_KEY='cashrun-save';
+// The same file also runs as a test copy under /test/: own save (started from a copy of the real one), no play counter, a TEST badge.
+const IS_TEST=/\/test\//.test(location.pathname),SAVE_KEY=IS_TEST?'cashrun-save-test':'cashrun-save';
+if(IS_TEST){try{if(!localStorage.getItem(SAVE_KEY)&&localStorage.getItem('cashrun-save'))localStorage.setItem(SAVE_KEY,localStorage.getItem('cashrun-save'));}catch(e){}
+  const t=document.createElement('div');t.textContent='TEST';t.style.cssText='position:fixed;left:50%;top:max(6px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9;background:#e0302b;color:#fff;font:700 12px/1 Rubik,sans-serif;padding:5px 10px;border-radius:8px;pointer-events:none';document.body.appendChild(t);}
 let save={bank:0,best:0,bestM:0,chars:['rocky'],char:'rocky',bags:[0],bag:0,lighters:[],lighter:'',boosts:{},boost:''};
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s)save=Object.assign(save,s);else{save.best=+localStorage.getItem('cashrun-best')||0;save.bestM=+localStorage.getItem('cashrun-bestm')||0;}}catch(e){}
 if(!save.boosts||typeof save.boosts!=='object')save.boosts={};
@@ -1046,8 +1049,8 @@ function reset(){
 }
 function hideScreens(){['start','over','paused','shop'].forEach(k=>el[k].classList.add('hide'));}
 /* Anonymous play counter: one hit per device ('players') and one per run ('runs'). No names or scores are sent. */
-function countHit(k){if(location.protocol==='file:')return;try{fetch('https://abacus.jasoncameron.dev/hit/cashrun-4bba5005cf5e/'+k,{mode:'cors',keepalive:true}).catch(()=>{});}catch(e){}}
-try{if(!localStorage.getItem('cashrun-counted')){localStorage.setItem('cashrun-counted','1');countHit('players');}}catch(e){}
+function countHit(k){if(IS_TEST||location.protocol==='file:')return;try{fetch('https://abacus.jasoncameron.dev/hit/cashrun-4bba5005cf5e/'+k,{mode:'cors',keepalive:true}).catch(()=>{});}catch(e){}}
+try{if(!IS_TEST&&!localStorage.getItem('cashrun-counted')){localStorage.setItem('cashrun-counted','1');countHit('players');}}catch(e){}
 function start(){countHit('runs');initAudio();$('info').open=$('mis').open=false;if(shopOpen)closeShop();reset();state='play';hideScreens();el.hud.classList.remove('hide');camTo('play');}
 function goHome(){
   if(state==='paused'||state==='play'){bankRun();}
