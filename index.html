@@ -55,6 +55,7 @@ button{font:inherit}
 #cap{width:200px;margin:8px 0 0 2px;font-weight:700;font-size:13px;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 #cap b{display:block;height:7px;border-radius:4px;background:rgba(11,15,30,.6);margin-top:4px;overflow:hidden}
 #cap i{display:block;height:100%;width:0;background:var(--cash);transition:width .2s}
+#cap.dist{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);width:min(250px,40vw);margin:0;text-align:center;background:rgba(11,15,30,.75);border-radius:12px;padding:7px 10px 9px}
 #cap.full i{background:#ff5050}
 #m{font-weight:700;font-size:15px;margin:6px 0 0 4px;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 #btns{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;gap:8px;pointer-events:auto}
@@ -106,8 +107,8 @@ h1.red{color:#ff5050;text-shadow:0 6px 0 #6b0f16,0 14px 30px rgba(0,0,0,.45)}
 .total b{font:clamp(22px,5vw,30px)/1 Bungee,sans-serif;color:var(--gold)}
 .card{width:100%;max-width:560px}
 #start .card{padding-bottom:40px}
-.tops{position:relative;display:flex;gap:8px;justify-content:center;margin-bottom:12px;z-index:2}
-.dd summary{list-style:none;cursor:pointer;background:rgba(11,15,30,.8);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.tops{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px;z-index:2}
+.dd summary{list-style:none;cursor:pointer;background:rgba(11,15,30,.8);border-radius:12px;padding:10px 12px;min-height:44px;font-weight:700;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .dd summary::-webkit-details-marker{display:none}
 .dd summary::after{content:' ▾'}
 .dd[open] summary::after{content:' ▴'}
@@ -152,11 +153,11 @@ h1.red{color:#ff5050;text-shadow:0 6px 0 #6b0f16,0 14px 30px rgba(0,0,0,.45)}
       <div><svg viewBox="0 0 42 42"><path d="M9 8q12 26 24 0" fill="none" stroke="#f2c12e" stroke-width="3.5"/><rect x="16" y="24" width="10" height="12" rx="2" fill="#f2c12e"/><text x="21" y="34" font-size="10" font-weight="700" text-anchor="middle" fill="#0b0f1e">€</text></svg><b>Gold chain</b>Double cash</div>
       <div><svg viewBox="0 0 42 42"><rect x="18" y="3" width="6" height="4" fill="#f4f4f4"/><rect x="18.5" y="7" width="5" height="9" fill="#c44fd0"/><path d="M14 21q0-5 4.5-5h5q4.5 0 4.5 5v16q0 2-2 2H16q-2 0-2-2z" fill="#c44fd0"/><rect x="14" y="23" width="14" height="9" fill="#ffd9f5"/><rect x="17" y="26" width="8" height="3" fill="#8e44ad"/></svg><b>Lean</b>Jump onto trains</div>
     </div>
-    </details><details id="mis" class="dd"><summary id="misSum">Missions</summary><div class="mlist" id="misList"></div></details></div>
+    </details><details id="mis" class="dd"><summary id="misSum">Missions</summary><div class="mlist" id="misList"></div></details><details id="lb" class="dd"><summary>Scores</summary><div class="mlist"><div class="row" style="gap:6px"><button class="sb sel" id="lbCash" style="flex:1;margin:0">Cash run</button><button class="sb" id="lbDist" style="flex:1;margin:0">Distance</button></div><div id="lbList" class="mlist"></div></div></details></div>
   <h1>CASH RUN</h1>
     <div class="total"><span>Total<br>cash</span><b id="bank">€0</b></div></div>
   <div class="card">
-    <div class="row"><button class="go2" id="shopBtn">Shop</button><button class="go" id="go">Run!</button></div>
+    <div class="row"><button class="go2" id="shopBtn">Shop</button><button class="go" id="go">Run!</button><button class="go2 dark" id="goDist">Distance</button></div>
     <p class="best" id="bestTxt"></p>
   </div>
 </div>
@@ -306,7 +307,7 @@ function localWrite(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}c
 /* Voortgang: localStorage als snelle kopie op dit apparaat, plus een privé-document per speler in de artifact-database
    zodat geld en aankopen ook na afsluiten en op andere apparaten bewaard blijven. */
 let cloudDoc=null,cloudOK=false,cloudBusy=false,cloudDirty=false,cloudState='laden';
-const CLOUD_F=['bank','best','bestM','chars','char','bags','bag','lighters','lighter','boosts','boost','nick','ms','t'];
+const CLOUD_F=['bank','best','bestM','chars','char','bags','bag','lighters','lighter','boosts','boost','nick','bestD','ms','t'];
 function setSync(st){cloudState=st;const e=$('syncTxt');if(e)e.textContent=st==='ok'?'Progress is saved to your account.':st==='laden'?'Loading progress…':'Progress is saved on this device only.';}
 function persist(){save.t=Date.now();localWrite();pushCloud();}
 async function pushCloud(){
@@ -333,6 +334,7 @@ async function initCloud(){
         if(!save.nick&&c.nick){save.nick=c.nick;$('nick').classList.add('hide');}
         save.chars=uni(save.chars,c.chars);save.bags=uni(save.bags,c.bags);save.lighters=uni(save.lighters,c.lighters);
         if(c.ms&&c.ms.set===MISSIONS.id)MISSIONS.list.forEach((q,i)=>{save.ms.p[i]=Math.max(save.ms.p[i]||0,+(c.ms.p||[])[i]||0);if((c.ms.d||[])[i])save.ms.d[i]=1;});
+        if((+c.bestD||0)>(save.bestD||0))save.bestD=+c.bestD;
         if((+c.best||0)>save.best){save.best=+c.best;save.bestM=+c.bestM||0;}
         if(save.chars.includes(c.char))save.char=c.char;if(save.bags.includes(c.bag))save.bag=c.bag;if(save.lighters.includes(c.lighter))save.lighter=c.lighter;
         save.sync=c.t;save.syncBank=+c.bank||0;save.t=Date.now();localWrite();
@@ -986,7 +988,7 @@ showTotals();
 if(!save.nick){$('nick').classList.remove('hide');setTimeout(()=>$('nickIn').focus(),300);}
 $('nickForm').addEventListener('submit',e=>{e.preventDefault();const v=$('nickIn').value.trim().replace(/\s+/g,' ');
   if(!/^[A-Za-z0-9_ .-]{2,14}$/.test(v)){$('nickErr').textContent='Use 2 to 14 letters or numbers.';return;}
-  save.nick=v;persist();$('nick').classList.add('hide');showTotals();});
+  save.nick=v;persist();$('nick').classList.add('hide');showTotals();sendScore();});
 
 const PUT=20,TRIP=PUT-1.4; // every power-up lasts 20 s (the other world: 1.4 s fade-in + 18.6 s)
 let state='menu',T=0,spdNow=0,meters=0,cash=0,phase=0,chPhase=0,deathT=0,overShown=false,stumbleT=0,shake=0,turboAmt=0,runT=0,camH=0,warnedFull=false,shopOpen=false;
@@ -1013,7 +1015,8 @@ function setTheme(t){
 }
 
 function addObs(type,lane,z,ramp){const zn=type==='train'?0:zoneAt(z),m=type==='low'?mkLow(zn):type==='high'?mkHigh(zn):mkTrain(ramp);const x=LANES[lane];m.position.set(x,0,z);S.add(m);obs.push({type,lane,x,z,len:type==='train'?14:0.3,ramp:!!ramp,m,dead:false,vx:0,vy:0});}
-function addCash(x,y,z){const m=mkCash();m.position.set(x,y,z);S.add(m);cashes.push({m,x,y,z,ph:Math.random()*6,got:false,t:0});}
+function addCash(x,y,z){if(mode==='dist')return; // distance mode: no bag, so no cash on the track
+  const m=mkCash();m.position.set(x,y,z);S.add(m);cashes.push({m,x,y,z,ph:Math.random()*6,got:false,t:0});}
 function addPU(k,x,y,z){const m=mkPU(k);m.position.set(x,y,z);S.add(m);pus.push({k,m,x,y,z,got:false});}
 
 const JV=11.8,GR=32,AIR=2*JV/GR;
@@ -1038,11 +1041,11 @@ function spawnRow(z){
   const extra=free.filter(i=>i!==lane&&!k[i]);if(extra.length&&Math.random()<.45)cashLine(pick(extra),0,z,sp);
   obs.forEach(o=>{if(o.z===z&&o.ramp&&Math.random()<.85)for(let i=0;i<5;i++)addCash(o.x,TH+0.9,z+5-i*2.6);});
   // Christmas gifts at fixed distances; the money goes straight to the total balance
-  if(giftI<GIFTS.length&&meters+(P.z-z)>=GIFTS[giftI][0]){addPU('gift',LANES[lane],1.15,z+11);pus[pus.length-1].v=GIFTS[giftI][1];giftI++;}
+  if(mode!=='dist'&&giftI<GIFTS.length&&meters+(P.z-z)>=GIFTS[giftI][0]){addPU('gift',LANES[lane],1.15,z+11);pus[pus.length-1].v=GIFTS[giftI][1];giftI++;}
   distPU+=30;
   if(d>200&&distPU>=nextPU){
     const pl2=free.filter(i=>!k[i]||k[i]==='low');const pl3=pl2.length?pick(pl2):lane;
-    let opts=['turbo','turbo','magnet','magnet','trip','trip','slow','slow','fire','fire','x2','x2','lean','lean'];if(trip.phase!=='none')opts=opts.filter(o=>o!=='trip');
+    let opts=['turbo','turbo','magnet','magnet','trip','trip','slow','slow','fire','fire','x2','x2','lean','lean'];if(trip.phase!=='none')opts=opts.filter(o=>o!=='trip');if(mode==='dist')opts=opts.filter(o=>o!=='magnet'&&o!=='x2');
     addPU(pick(opts),LANES[pl3],1.15,z+17);distPU=0;nextPU=rnd(309,471);
   }
   return k.includes('train');
@@ -1060,17 +1063,39 @@ function reset(){
   el.cash.textContent=fmt(0);el.m.textContent='0 m';updCap();el.warn.classList.remove('on');el.lines.classList.remove('on');
   if(bag){bag.scale.setScalar(bag.userData.size);peek.visible=false;}
   updBoostBtn();
+  distI=0;distEarn=0;{const d=mode==='dist';if(bag)bag.visible=!d;el.cashP.classList.toggle('hide',d);el.cap.classList.toggle('dist',d);if(d)distBar();}
 }
 function hideScreens(){['start','over','paused','shop'].forEach(k=>el[k].classList.add('hide'));}
 /* Anonymous play counter: one hit per device ('players') and one per run ('runs'). No names or scores are sent. */
 function countHit(k){if(IS_TEST||location.protocol==='file:')return;try{fetch('https://abacus.jasoncameron.dev/hit/cashrun-4bba5005cf5e/'+k,{mode:'cors',keepalive:true}).catch(()=>{});}catch(e){}}
 try{if(!IS_TEST&&!localStorage.getItem('cashrun-counted')){localStorage.setItem('cashrun-counted','1');countHit('players');}}catch(e){}
-function start(){countHit('runs');initAudio();$('info').open=$('mis').open=false;if(shopOpen)closeShop();reset();state='play';hideScreens();el.hud.classList.remove('hide');camTo('play');}
+/* Online leaderboard: nickname, best cash run and best distance. Nothing else is sent. */
+const LB_URL='https://qcisbzepzlhntblcubjb.supabase.co/rest/v1/',LB_KEY='sb_publishable_F5jfsDnFJl-s0C4ta3Rbzg_gT2U8xhO',LB_H={apikey:LB_KEY,Authorization:'Bearer '+LB_KEY,'Content-Type':'application/json'};
+function sendScore(){if(!save.nick||location.protocol==='file:'||!(save.best>0||save.bestD>0))return;
+  if(!save.uid){save.uid=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^Math.random()*16>>c/4).toString(16));localWrite();}
+  try{fetch(LB_URL+'rpc/submit_score',{method:'POST',headers:LB_H,keepalive:true,body:JSON.stringify({p_id:save.uid,p_nick:save.nick,p_best:save.best|0,p_m:save.bestM|0,p_d:save.bestD|0})}).catch(()=>{});}catch(e){}}
+let lbTab='best';
+async function loadBoard(){const L=$('lbList'),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('lbCash').classList.toggle('sel',lbTab==='best');$('lbDist').classList.toggle('sel',lbTab!=='best');L.innerHTML='<div class="mi">Loading…</div>';
+  try{const r=await fetch(LB_URL+'scores?select=nick,best,best_m,best_d&'+lbTab+'=gt.0&order='+lbTab+'.desc&limit=10',{headers:LB_H});if(!r.ok)throw 0;const rows=await r.json();
+    L.innerHTML=rows.length?rows.map((q,i)=>{const me=q.nick===save.nick&&(lbTab==='best'?q.best===save.best:q.best_d===(save.bestD||0));
+      return `<div class="mi"${me?' style="outline:2px solid var(--gold)"':''}><div class="h"><span>${i+1}. ${esc(q.nick)}</span><b>${lbTab==='best'?fmt(q.best):q.best_d.toLocaleString('en-US')+' m'}</b></div>${lbTab==='best'?`<small>${q.best_m.toLocaleString('en-US')} m</small>`:''}</div>`;}).join(''):'<div class="mi">No scores yet. Be the first!</div>';}
+  catch(e){L.innerHTML='<div class="mi">The leaderboard is not available right now.</div>';}}
+$('lb').addEventListener('toggle',()=>{if($('lb').open){$('info').open=$('mis').open=false;loadBoard();}});
+$('lbCash').addEventListener('click',()=>{lbTab='best';loadBoard();});$('lbDist').addEventListener('click',()=>{lbTab='best_d';loadBoard();});
+/* Distance mode: the same run without a bag. No cash to grab; rewards are paid out at fixed distances. */
+let mode='cash',distI=0,distEarn=0;
+const DIST=[[2500,2500],[5000,5000],[7500,7500],[10000,10000],[15000,10000],[20000,10000],[25000,20000],[30000,20000],[40000,30000],[50000,50000],[75000,75000],[100000,1000000]];
+function distTick(){while(distI<DIST.length&&meters>=DIST[distI][0]){const [d,r]=DIST[distI++];distEarn+=r;save.bank+=r;persist();sfx.buy();toast(d.toLocaleString('en-US')+' m! +'+fmt(r));}}
+// the bag bar doubles as progress towards the next distance reward
+function distBar(){el.cap.classList.remove('full');if(distI>=DIST.length){el.capT.textContent='All rewards earned!';el.capI.style.width='100%';return;}
+  const a=distI?DIST[distI-1][0]:0,[b,r]=DIST[distI];el.capT.textContent=fmt(r)+' at '+b.toLocaleString('en-US')+' m';el.capI.style.width=(Math.max(0,Math.min(1,(meters-a)/(b-a)))*100).toFixed(1)+'%';}
+function start(m){if(typeof m==='string')mode=m;countHit('runs');initAudio();$('info').open=$('mis').open=$('lb').open=false;if(shopOpen)closeShop();reset();state='play';hideScreens();el.hud.classList.remove('hide');camTo('play');}
 function goHome(){
-  if(state==='paused'||state==='play'){bankRun();}
-  reset();state='menu';hideScreens();el.hud.classList.add('hide');el.start.classList.remove('hide');showTotals();camTo('menu');
+  if(state==='paused'||state==='play'){bankRun();sendScore();}
+  mode='cash';reset();state='menu';hideScreens();el.hud.classList.add('hide');el.start.classList.remove('hide');showTotals();camTo('menu');
 }
-function bankRun(){save.run=0;save.bank+=cash;const m=Math.floor(meters);if(cash>save.best||(cash===save.best&&m>save.bestM)){save.best=cash;save.bestM=m;}persist();}
+function bankRun(){save.run=0;save.bank+=cash;const m=Math.floor(meters);if(mode==='dist'){if(m>(save.bestD||0))save.bestD=m;persist();return;}if(cash>save.best||(cash===save.best&&m>save.bestM)){save.best=cash;save.bestM=m;}persist();}
 function pause(){if(state!=='play')return;state='paused';renderMissions();$('pMisList').classList.add('hide');el.paused.classList.remove('hide');}
 let cdTO=null;
 // after a pause: 3-2-1 with a little tune, then the run continues
@@ -1095,8 +1120,9 @@ function stumble(){
 }
 function die(){state='dying';deathT=0;overShown=false;spdNow=0;sfx.die();shake=0.5;camTo('death');el.warn.classList.add('on');el.lines.classList.remove('on');}
 function showOver(){
-  overShown=true;bankRun();
-  $('oCash').textContent=fmt(cash);$('oM').textContent=Math.floor(meters)+' m';$('oBest').textContent=fmt(save.best);$('oBank').textContent=fmt(save.bank);
+  overShown=true;bankRun();sendScore();
+  {const d=mode==='dist';$('oCash').previousElementSibling.textContent=d?'Rewards this run':'Loot this run';$('oBest').previousElementSibling.textContent=d?'Best distance':'Best run';
+   $('oCash').textContent=fmt(d?distEarn:cash);$('oM').textContent=Math.floor(meters)+' m';$('oBest').textContent=d?(save.bestD||0).toLocaleString('en-US')+' m':fmt(save.best);}$('oBank').textContent=fmt(save.bank);
   el.hud.classList.add('hide');el.over.classList.remove('hide');state='over';el.warn.classList.remove('on');
 }
 function smash(o){o.dead=true;o.vy=9;o.vx=(o.x-P.x||rnd(-1,1))*3+rnd(-2,2);sfx.smash();shake=0.12;}
@@ -1251,7 +1277,7 @@ function update(dt){
       el.lines.classList.toggle('on',pw.turbo>0);
       tripTick(dt);
       while(nextZ>P.z-175){const tr=spawnRow(nextZ);nextZ-=22+spdBase()*.35+(tr?6:0);}
-      el.m.textContent=Math.floor(meters)+' m';msCheck();
+      if(mode==='dist'){distTick();distBar();el.m.textContent=Math.floor(meters).toLocaleString('en-US')+' m';}else el.m.textContent=Math.floor(meters)+' m';msCheck();
     }
     chips();
   }else if(state==='dying'){deathT+=dt;const f0=floorAt(),fl=f0<=P.y+0.6?f0:0;if(P.y>fl){P.vy=Math.min(P.vy,0)-GR*dt;P.y=Math.max(fl,P.y+P.vy*dt);}if(deathT>1.7&&!overShown)showOver();}
@@ -1375,7 +1401,7 @@ addEventListener('keydown',e=>{
   else if(state==='paused'){if(k==='p'||k==='P'||k==='Escape')resume();}
   else if(shopOpen){if(k==='Escape')closeShop();}
   else if(!$('nick').classList.contains('hide')){}
-  else if(state==='menu'||state==='over'){if((k===' '||k==='Enter')&&!e.target.closest('button,summary,input'))start();}
+  else if(state==='menu'||state==='over'){if((k===' '||k==='Enter')&&!e.target.closest('button,summary,input'))start(state==='menu'?'cash':undefined);}
 });
 const gameEl=$('game');let sx=0,sy=0,sw=false;
 gameEl.addEventListener('pointerdown',e=>{if(state!=='play'||e.target.closest('button'))return;sx=e.clientX;sy=e.clientY;sw=true;});
@@ -1384,7 +1410,7 @@ let tapT=0,tapX=0,tapY=0; // double-tap anywhere uses the equipped boost
 gameEl.addEventListener('pointerup',e=>{if(state!=='play'||!sw)return;const n=performance.now();if(n-tapT<350&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<70){tapT=0;useBoost();}else{tapT=n;tapX=e.clientX;tapY=e.clientY;}});
 $('boostBtn').addEventListener('click',useBoost);
 addEventListener('pointerup',()=>sw=false);addEventListener('pointercancel',()=>sw=false);
-$('go').addEventListener('click',start);$('again').addEventListener('click',start);
+$('go').addEventListener('click',()=>start('cash'));$('goDist').addEventListener('click',()=>start('dist'));$('again').addEventListener('click',()=>start());
 $('pz').addEventListener('click',pause);$('resume').addEventListener('click',resume);
 $('home1').addEventListener('click',goHome);$('home2').addEventListener('click',goHome);
 $('pMis').addEventListener('click',()=>$('pMisList').classList.toggle('hide'));
