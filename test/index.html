@@ -156,7 +156,7 @@ h1.red{color:#ff5050;text-shadow:0 6px 0 #6b0f16,0 14px 30px rgba(0,0,0,.45)}
   <h1>CASH RUN</h1>
     <div class="total"><span>Total<br>cash</span><b id="bank">€0</b></div></div>
   <div class="card">
-    <div class="row"><button class="go2" id="shopBtn">Shop</button><button class="go" id="go">Run!</button></div>
+    <div class="row"><button class="go2" id="shopBtn">Shop</button><button class="go" id="go">Run!</button><button class="go2 dark" id="goDist">Distance</button></div>
     <p class="best" id="bestTxt"></p>
   </div>
 </div>
@@ -306,7 +306,7 @@ function localWrite(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}c
 /* Voortgang: localStorage als snelle kopie op dit apparaat, plus een privé-document per speler in de artifact-database
    zodat geld en aankopen ook na afsluiten en op andere apparaten bewaard blijven. */
 let cloudDoc=null,cloudOK=false,cloudBusy=false,cloudDirty=false,cloudState='laden';
-const CLOUD_F=['bank','best','bestM','chars','char','bags','bag','lighters','lighter','boosts','boost','nick','ms','t'];
+const CLOUD_F=['bank','best','bestM','chars','char','bags','bag','lighters','lighter','boosts','boost','nick','bestD','ms','t'];
 function setSync(st){cloudState=st;const e=$('syncTxt');if(e)e.textContent=st==='ok'?'Progress is saved to your account.':st==='laden'?'Loading progress…':'Progress is saved on this device only.';}
 function persist(){save.t=Date.now();localWrite();pushCloud();}
 async function pushCloud(){
@@ -333,6 +333,7 @@ async function initCloud(){
         if(!save.nick&&c.nick){save.nick=c.nick;$('nick').classList.add('hide');}
         save.chars=uni(save.chars,c.chars);save.bags=uni(save.bags,c.bags);save.lighters=uni(save.lighters,c.lighters);
         if(c.ms&&c.ms.set===MISSIONS.id)MISSIONS.list.forEach((q,i)=>{save.ms.p[i]=Math.max(save.ms.p[i]||0,+(c.ms.p||[])[i]||0);if((c.ms.d||[])[i])save.ms.d[i]=1;});
+        if((+c.bestD||0)>(save.bestD||0))save.bestD=+c.bestD;
         if((+c.best||0)>save.best){save.best=+c.best;save.bestM=+c.bestM||0;}
         if(save.chars.includes(c.char))save.char=c.char;if(save.bags.includes(c.bag))save.bag=c.bag;if(save.lighters.includes(c.lighter))save.lighter=c.lighter;
         save.sync=c.t;save.syncBank=+c.bank||0;save.t=Date.now();localWrite();
@@ -1013,7 +1014,8 @@ function setTheme(t){
 }
 
 function addObs(type,lane,z,ramp){const zn=type==='train'?0:zoneAt(z),m=type==='low'?mkLow(zn):type==='high'?mkHigh(zn):mkTrain(ramp);const x=LANES[lane];m.position.set(x,0,z);S.add(m);obs.push({type,lane,x,z,len:type==='train'?14:0.3,ramp:!!ramp,m,dead:false,vx:0,vy:0});}
-function addCash(x,y,z){const m=mkCash();m.position.set(x,y,z);S.add(m);cashes.push({m,x,y,z,ph:Math.random()*6,got:false,t:0});}
+function addCash(x,y,z){if(mode==='dist')return; // distance mode: no bag, so no cash on the track
+  const m=mkCash();m.position.set(x,y,z);S.add(m);cashes.push({m,x,y,z,ph:Math.random()*6,got:false,t:0});}
 function addPU(k,x,y,z){const m=mkPU(k);m.position.set(x,y,z);S.add(m);pus.push({k,m,x,y,z,got:false});}
 
 const JV=11.8,GR=32,AIR=2*JV/GR;
@@ -1038,11 +1040,11 @@ function spawnRow(z){
   const extra=free.filter(i=>i!==lane&&!k[i]);if(extra.length&&Math.random()<.45)cashLine(pick(extra),0,z,sp);
   obs.forEach(o=>{if(o.z===z&&o.ramp&&Math.random()<.85)for(let i=0;i<5;i++)addCash(o.x,TH+0.9,z+5-i*2.6);});
   // Christmas gifts at fixed distances; the money goes straight to the total balance
-  if(giftI<GIFTS.length&&meters+(P.z-z)>=GIFTS[giftI][0]){addPU('gift',LANES[lane],1.15,z+11);pus[pus.length-1].v=GIFTS[giftI][1];giftI++;}
+  if(mode!=='dist'&&giftI<GIFTS.length&&meters+(P.z-z)>=GIFTS[giftI][0]){addPU('gift',LANES[lane],1.15,z+11);pus[pus.length-1].v=GIFTS[giftI][1];giftI++;}
   distPU+=30;
   if(d>200&&distPU>=nextPU){
     const pl2=free.filter(i=>!k[i]||k[i]==='low');const pl3=pl2.length?pick(pl2):lane;
-    let opts=['turbo','turbo','magnet','magnet','trip','trip','slow','slow','fire','fire','x2','x2','lean','lean'];if(trip.phase!=='none')opts=opts.filter(o=>o!=='trip');
+    let opts=['turbo','turbo','magnet','magnet','trip','trip','slow','slow','fire','fire','x2','x2','lean','lean'];if(trip.phase!=='none')opts=opts.filter(o=>o!=='trip');if(mode==='dist')opts=opts.filter(o=>o!=='magnet'&&o!=='x2');
     addPU(pick(opts),LANES[pl3],1.15,z+17);distPU=0;nextPU=rnd(309,471);
   }
   return k.includes('train');
@@ -1060,17 +1062,22 @@ function reset(){
   el.cash.textContent=fmt(0);el.m.textContent='0 m';updCap();el.warn.classList.remove('on');el.lines.classList.remove('on');
   if(bag){bag.scale.setScalar(bag.userData.size);peek.visible=false;}
   updBoostBtn();
+  distI=0;distEarn=0;{const d=mode==='dist';if(bag)bag.visible=!d;el.cashP.classList.toggle('hide',d);el.cap.classList.toggle('hide',d);}
 }
 function hideScreens(){['start','over','paused','shop'].forEach(k=>el[k].classList.add('hide'));}
 /* Anonymous play counter: one hit per device ('players') and one per run ('runs'). No names or scores are sent. */
 function countHit(k){if(IS_TEST||location.protocol==='file:')return;try{fetch('https://abacus.jasoncameron.dev/hit/cashrun-4bba5005cf5e/'+k,{mode:'cors',keepalive:true}).catch(()=>{});}catch(e){}}
 try{if(!IS_TEST&&!localStorage.getItem('cashrun-counted')){localStorage.setItem('cashrun-counted','1');countHit('players');}}catch(e){}
-function start(){countHit('runs');initAudio();$('info').open=$('mis').open=false;if(shopOpen)closeShop();reset();state='play';hideScreens();el.hud.classList.remove('hide');camTo('play');}
+/* Distance mode: the same run without a bag. No cash to grab; rewards are paid out at fixed distances. */
+let mode='cash',distI=0,distEarn=0;
+const DIST=[[2500,2500],[5000,5000],[7500,7500],[10000,10000],[15000,10000],[20000,10000],[25000,20000],[30000,20000],[40000,30000],[50000,50000],[75000,75000],[100000,1000000]];
+function distTick(){while(distI<DIST.length&&meters>=DIST[distI][0]){const [d,r]=DIST[distI++];distEarn+=r;save.bank+=r;persist();sfx.buy();toast(d.toLocaleString('en-US')+' m! +'+fmt(r));}}
+function start(m){if(typeof m==='string')mode=m;countHit('runs');initAudio();$('info').open=$('mis').open=false;if(shopOpen)closeShop();reset();state='play';hideScreens();el.hud.classList.remove('hide');camTo('play');}
 function goHome(){
   if(state==='paused'||state==='play'){bankRun();}
-  reset();state='menu';hideScreens();el.hud.classList.add('hide');el.start.classList.remove('hide');showTotals();camTo('menu');
+  mode='cash';reset();state='menu';hideScreens();el.hud.classList.add('hide');el.start.classList.remove('hide');showTotals();camTo('menu');
 }
-function bankRun(){save.run=0;save.bank+=cash;const m=Math.floor(meters);if(cash>save.best||(cash===save.best&&m>save.bestM)){save.best=cash;save.bestM=m;}persist();}
+function bankRun(){save.run=0;save.bank+=cash;const m=Math.floor(meters);if(mode==='dist'){if(m>(save.bestD||0))save.bestD=m;persist();return;}if(cash>save.best||(cash===save.best&&m>save.bestM)){save.best=cash;save.bestM=m;}persist();}
 function pause(){if(state!=='play')return;state='paused';renderMissions();$('pMisList').classList.add('hide');el.paused.classList.remove('hide');}
 let cdTO=null;
 // after a pause: 3-2-1 with a little tune, then the run continues
@@ -1096,7 +1103,8 @@ function stumble(){
 function die(){state='dying';deathT=0;overShown=false;spdNow=0;sfx.die();shake=0.5;camTo('death');el.warn.classList.add('on');el.lines.classList.remove('on');}
 function showOver(){
   overShown=true;bankRun();
-  $('oCash').textContent=fmt(cash);$('oM').textContent=Math.floor(meters)+' m';$('oBest').textContent=fmt(save.best);$('oBank').textContent=fmt(save.bank);
+  {const d=mode==='dist';$('oCash').previousElementSibling.textContent=d?'Rewards this run':'Loot this run';$('oBest').previousElementSibling.textContent=d?'Best distance':'Best run';
+   $('oCash').textContent=fmt(d?distEarn:cash);$('oM').textContent=Math.floor(meters)+' m';$('oBest').textContent=d?(save.bestD||0).toLocaleString('en-US')+' m':fmt(save.best);}$('oBank').textContent=fmt(save.bank);
   el.hud.classList.add('hide');el.over.classList.remove('hide');state='over';el.warn.classList.remove('on');
 }
 function smash(o){o.dead=true;o.vy=9;o.vx=(o.x-P.x||rnd(-1,1))*3+rnd(-2,2);sfx.smash();shake=0.12;}
@@ -1251,7 +1259,7 @@ function update(dt){
       el.lines.classList.toggle('on',pw.turbo>0);
       tripTick(dt);
       while(nextZ>P.z-175){const tr=spawnRow(nextZ);nextZ-=22+spdBase()*.35+(tr?6:0);}
-      el.m.textContent=Math.floor(meters)+' m';msCheck();
+      if(mode==='dist'){distTick();el.m.textContent=Math.floor(meters).toLocaleString('en-US')+' m'+(distI<DIST.length?' · '+fmt(DIST[distI][1])+' at '+DIST[distI][0].toLocaleString('en-US')+' m':'');}else el.m.textContent=Math.floor(meters)+' m';msCheck();
     }
     chips();
   }else if(state==='dying'){deathT+=dt;const f0=floorAt(),fl=f0<=P.y+0.6?f0:0;if(P.y>fl){P.vy=Math.min(P.vy,0)-GR*dt;P.y=Math.max(fl,P.y+P.vy*dt);}if(deathT>1.7&&!overShown)showOver();}
@@ -1375,7 +1383,7 @@ addEventListener('keydown',e=>{
   else if(state==='paused'){if(k==='p'||k==='P'||k==='Escape')resume();}
   else if(shopOpen){if(k==='Escape')closeShop();}
   else if(!$('nick').classList.contains('hide')){}
-  else if(state==='menu'||state==='over'){if((k===' '||k==='Enter')&&!e.target.closest('button,summary,input'))start();}
+  else if(state==='menu'||state==='over'){if((k===' '||k==='Enter')&&!e.target.closest('button,summary,input'))start(state==='menu'?'cash':undefined);}
 });
 const gameEl=$('game');let sx=0,sy=0,sw=false;
 gameEl.addEventListener('pointerdown',e=>{if(state!=='play'||e.target.closest('button'))return;sx=e.clientX;sy=e.clientY;sw=true;});
@@ -1384,7 +1392,7 @@ let tapT=0,tapX=0,tapY=0; // double-tap anywhere uses the equipped boost
 gameEl.addEventListener('pointerup',e=>{if(state!=='play'||!sw)return;const n=performance.now();if(n-tapT<350&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<70){tapT=0;useBoost();}else{tapT=n;tapX=e.clientX;tapY=e.clientY;}});
 $('boostBtn').addEventListener('click',useBoost);
 addEventListener('pointerup',()=>sw=false);addEventListener('pointercancel',()=>sw=false);
-$('go').addEventListener('click',start);$('again').addEventListener('click',start);
+$('go').addEventListener('click',()=>start('cash'));$('goDist').addEventListener('click',()=>start('dist'));$('again').addEventListener('click',()=>start());
 $('pz').addEventListener('click',pause);$('resume').addEventListener('click',resume);
 $('home1').addEventListener('click',goHome);$('home2').addEventListener('click',goHome);
 $('pMis').addEventListener('click',()=>$('pMisList').classList.toggle('hide'));
