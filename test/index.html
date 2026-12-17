@@ -107,8 +107,8 @@ h1.red{color:#ff5050;text-shadow:0 6px 0 #6b0f16,0 14px 30px rgba(0,0,0,.45)}
 .total b{font:clamp(22px,5vw,30px)/1 Bungee,sans-serif;color:var(--gold)}
 .card{width:100%;max-width:560px}
 #start .card{padding-bottom:40px}
-.tops{position:relative;display:flex;gap:8px;justify-content:center;margin-bottom:12px;z-index:2}
-.dd summary{list-style:none;cursor:pointer;background:rgba(11,15,30,.8);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.tops{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px;z-index:2}
+.dd summary{list-style:none;cursor:pointer;background:rgba(11,15,30,.8);border-radius:12px;padding:10px 12px;min-height:44px;font-weight:700;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .dd summary::-webkit-details-marker{display:none}
 .dd summary::after{content:' ▾'}
 .dd[open] summary::after{content:' ▴'}
@@ -153,7 +153,7 @@ h1.red{color:#ff5050;text-shadow:0 6px 0 #6b0f16,0 14px 30px rgba(0,0,0,.45)}
       <div><svg viewBox="0 0 42 42"><path d="M9 8q12 26 24 0" fill="none" stroke="#f2c12e" stroke-width="3.5"/><rect x="16" y="24" width="10" height="12" rx="2" fill="#f2c12e"/><text x="21" y="34" font-size="10" font-weight="700" text-anchor="middle" fill="#0b0f1e">€</text></svg><b>Gold chain</b>Double cash</div>
       <div><svg viewBox="0 0 42 42"><rect x="18" y="3" width="6" height="4" fill="#f4f4f4"/><rect x="18.5" y="7" width="5" height="9" fill="#c44fd0"/><path d="M14 21q0-5 4.5-5h5q4.5 0 4.5 5v16q0 2-2 2H16q-2 0-2-2z" fill="#c44fd0"/><rect x="14" y="23" width="14" height="9" fill="#ffd9f5"/><rect x="17" y="26" width="8" height="3" fill="#8e44ad"/></svg><b>Lean</b>Jump onto trains</div>
     </div>
-    </details><details id="mis" class="dd"><summary id="misSum">Missions</summary><div class="mlist" id="misList"></div></details></div>
+    </details><details id="mis" class="dd"><summary id="misSum">Missions</summary><div class="mlist" id="misList"></div></details><details id="lb" class="dd"><summary>Scores</summary><div class="mlist"><div class="row" style="gap:6px"><button class="sb sel" id="lbCash" style="flex:1;margin:0">Cash run</button><button class="sb" id="lbDist" style="flex:1;margin:0">Distance</button></div><div id="lbList" class="mlist"></div></div></details></div>
   <h1>CASH RUN</h1>
     <div class="total"><span>Total<br>cash</span><b id="bank">€0</b></div></div>
   <div class="card">
@@ -988,7 +988,7 @@ showTotals();
 if(!save.nick){$('nick').classList.remove('hide');setTimeout(()=>$('nickIn').focus(),300);}
 $('nickForm').addEventListener('submit',e=>{e.preventDefault();const v=$('nickIn').value.trim().replace(/\s+/g,' ');
   if(!/^[A-Za-z0-9_ .-]{2,14}$/.test(v)){$('nickErr').textContent='Use 2 to 14 letters or numbers.';return;}
-  save.nick=v;persist();$('nick').classList.add('hide');showTotals();});
+  save.nick=v;persist();$('nick').classList.add('hide');showTotals();sendScore();});
 
 const PUT=20,TRIP=PUT-1.4; // every power-up lasts 20 s (the other world: 1.4 s fade-in + 18.6 s)
 let state='menu',T=0,spdNow=0,meters=0,cash=0,phase=0,chPhase=0,deathT=0,overShown=false,stumbleT=0,shake=0,turboAmt=0,runT=0,camH=0,warnedFull=false,shopOpen=false;
@@ -1069,6 +1069,20 @@ function hideScreens(){['start','over','paused','shop'].forEach(k=>el[k].classLi
 /* Anonymous play counter: one hit per device ('players') and one per run ('runs'). No names or scores are sent. */
 function countHit(k){if(IS_TEST||location.protocol==='file:')return;try{fetch('https://abacus.jasoncameron.dev/hit/cashrun-4bba5005cf5e/'+k,{mode:'cors',keepalive:true}).catch(()=>{});}catch(e){}}
 try{if(!IS_TEST&&!localStorage.getItem('cashrun-counted')){localStorage.setItem('cashrun-counted','1');countHit('players');}}catch(e){}
+/* Online leaderboard: nickname, best cash run and best distance. Nothing else is sent. */
+const LB_URL='https://qcisbzepzlhntblcubjb.supabase.co/rest/v1/',LB_KEY='sb_publishable_F5jfsDnFJl-s0C4ta3Rbzg_gT2U8xhO',LB_H={apikey:LB_KEY,Authorization:'Bearer '+LB_KEY,'Content-Type':'application/json'};
+function sendScore(){if(!save.nick||location.protocol==='file:'||!(save.best>0||save.bestD>0))return;
+  if(!save.uid){save.uid=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^Math.random()*16>>c/4).toString(16));localWrite();}
+  try{fetch(LB_URL+'rpc/submit_score',{method:'POST',headers:LB_H,keepalive:true,body:JSON.stringify({p_id:save.uid,p_nick:save.nick,p_best:save.best|0,p_m:save.bestM|0,p_d:save.bestD|0})}).catch(()=>{});}catch(e){}}
+let lbTab='best';
+async function loadBoard(){const L=$('lbList'),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('lbCash').classList.toggle('sel',lbTab==='best');$('lbDist').classList.toggle('sel',lbTab!=='best');L.innerHTML='<div class="mi">Loading…</div>';
+  try{const r=await fetch(LB_URL+'scores?select=nick,best,best_m,best_d&'+lbTab+'=gt.0&order='+lbTab+'.desc&limit=10',{headers:LB_H});if(!r.ok)throw 0;const rows=await r.json();
+    L.innerHTML=rows.length?rows.map((q,i)=>{const me=q.nick===save.nick&&(lbTab==='best'?q.best===save.best:q.best_d===(save.bestD||0));
+      return `<div class="mi"${me?' style="outline:2px solid var(--gold)"':''}><div class="h"><span>${i+1}. ${esc(q.nick)}</span><b>${lbTab==='best'?fmt(q.best):q.best_d.toLocaleString('en-US')+' m'}</b></div>${lbTab==='best'?`<small>${q.best_m.toLocaleString('en-US')} m</small>`:''}</div>`;}).join(''):'<div class="mi">No scores yet. Be the first!</div>';}
+  catch(e){L.innerHTML='<div class="mi">The leaderboard is not available right now.</div>';}}
+$('lb').addEventListener('toggle',()=>{if($('lb').open){$('info').open=$('mis').open=false;loadBoard();}});
+$('lbCash').addEventListener('click',()=>{lbTab='best';loadBoard();});$('lbDist').addEventListener('click',()=>{lbTab='best_d';loadBoard();});
 /* Distance mode: the same run without a bag. No cash to grab; rewards are paid out at fixed distances. */
 let mode='cash',distI=0,distEarn=0;
 const DIST=[[2500,2500],[5000,5000],[7500,7500],[10000,10000],[15000,10000],[20000,10000],[25000,20000],[30000,20000],[40000,30000],[50000,50000],[75000,75000],[100000,1000000]];
@@ -1076,9 +1090,9 @@ function distTick(){while(distI<DIST.length&&meters>=DIST[distI][0]){const [d,r]
 // the bag bar doubles as progress towards the next distance reward
 function distBar(){el.cap.classList.remove('full');if(distI>=DIST.length){el.capT.textContent='All rewards earned!';el.capI.style.width='100%';return;}
   const a=distI?DIST[distI-1][0]:0,[b,r]=DIST[distI];el.capT.textContent=fmt(r)+' at '+b.toLocaleString('en-US')+' m';el.capI.style.width=(Math.max(0,Math.min(1,(meters-a)/(b-a)))*100).toFixed(1)+'%';}
-function start(m){if(typeof m==='string')mode=m;countHit('runs');initAudio();$('info').open=$('mis').open=false;if(shopOpen)closeShop();reset();state='play';hideScreens();el.hud.classList.remove('hide');camTo('play');}
+function start(m){if(typeof m==='string')mode=m;countHit('runs');initAudio();$('info').open=$('mis').open=$('lb').open=false;if(shopOpen)closeShop();reset();state='play';hideScreens();el.hud.classList.remove('hide');camTo('play');}
 function goHome(){
-  if(state==='paused'||state==='play'){bankRun();}
+  if(state==='paused'||state==='play'){bankRun();sendScore();}
   mode='cash';reset();state='menu';hideScreens();el.hud.classList.add('hide');el.start.classList.remove('hide');showTotals();camTo('menu');
 }
 function bankRun(){save.run=0;save.bank+=cash;const m=Math.floor(meters);if(mode==='dist'){if(m>(save.bestD||0))save.bestD=m;persist();return;}if(cash>save.best||(cash===save.best&&m>save.bestM)){save.best=cash;save.bestM=m;}persist();}
@@ -1106,7 +1120,7 @@ function stumble(){
 }
 function die(){state='dying';deathT=0;overShown=false;spdNow=0;sfx.die();shake=0.5;camTo('death');el.warn.classList.add('on');el.lines.classList.remove('on');}
 function showOver(){
-  overShown=true;bankRun();
+  overShown=true;bankRun();sendScore();
   {const d=mode==='dist';$('oCash').previousElementSibling.textContent=d?'Rewards this run':'Loot this run';$('oBest').previousElementSibling.textContent=d?'Best distance':'Best run';
    $('oCash').textContent=fmt(d?distEarn:cash);$('oM').textContent=Math.floor(meters)+' m';$('oBest').textContent=d?(save.bestD||0).toLocaleString('en-US')+' m':fmt(save.best);}$('oBank').textContent=fmt(save.bank);
   el.hud.classList.add('hide');el.over.classList.remove('hide');state='over';el.warn.classList.remove('on');
