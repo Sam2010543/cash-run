@@ -218,7 +218,8 @@ const CHARS=[
   {id:'elf',name:'Elf',price:800000,top:0x2e8b57,legs:0xc0262d,shoe:0x1f6b3f,skin:0xe8b48c},
   {id:'chef',name:'Chef Tony',price:1000000,top:0xf4f4f4,legs:0x2a2d33,shoe:0x15151a,skin:0xd9a57c},
   {id:'don',name:'Don',price:1200000,top:0x1e2433,legs:0x1e2433,shoe:0x4a2e17,skin:0xe8b48c},
-  {id:'iva',name:'IVA Student',price:1400000,top:0x2456c8,legs:0x2456c8,shoe:0x4a2e17,skin:0xecc09a},
+  {id:'iva',name:'IVA Student',get price(){return Date.now()<1797513717199?1000:1500000;}, // temporary launch offer until that moment
+   top:0x2456c8,legs:0x2456c8,shoe:0x4a2e17,skin:0xecc09a},
   {id:'bones',name:'Bones',price:1600000,top:0x15151a,legs:0x15151a,shoe:0x15151a,skin:0xf4f4f4},
   {id:'kerstman',name:'Santa',price:2000000,top:0xc0262d,legs:0xc0262d,shoe:0x15151a,skin:0xe8b48c},
   {id:'astro',name:'Astro',price:2500000,top:0xf4f4f4,legs:0xf4f4f4,shoe:0x8a8f96,skin:0xdfe3e8},
