@@ -996,7 +996,10 @@ function reset(){
   if(bag){bag.scale.setScalar(bag.userData.size);peek.visible=false;}
 }
 function hideScreens(){['start','over','paused','shop'].forEach(k=>el[k].classList.add('hide'));}
-function start(){initAudio();$('info').open=$('mis').open=false;if(shopOpen)closeShop();reset();state='play';hideScreens();el.hud.classList.remove('hide');camTo('play');}
+/* Anonymous play counter: one hit per device ('players') and one per run ('runs'). No names or scores are sent. */
+function countHit(k){if(location.protocol==='file:')return;try{fetch('https://abacus.jasoncameron.dev/hit/cashrun-4bba5005cf5e/'+k,{mode:'cors',keepalive:true}).catch(()=>{});}catch(e){}}
+try{if(!localStorage.getItem('cashrun-counted')){localStorage.setItem('cashrun-counted','1');countHit('players');}}catch(e){}
+function start(){countHit('runs');initAudio();$('info').open=$('mis').open=false;if(shopOpen)closeShop();reset();state='play';hideScreens();el.hud.classList.remove('hide');camTo('play');}
 function goHome(){
   if(state==='paused'||state==='play'){bankRun();}
   reset();state='menu';hideScreens();el.hud.classList.add('hide');el.start.classList.remove('hide');showTotals();camTo('menu');
