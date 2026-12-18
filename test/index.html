@@ -99,6 +99,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <style>
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(4vh,env(safe-area-inset-top)) 16px max(3vh,env(safe-area-inset-bottom));background:linear-gradient(rgba(11,15,30,.4),rgba(11,15,30,0) 30%,rgba(11,15,30,0) 45%,rgba(11,15,30,.9));overflow:auto;text-align:center}
 .screen.center{justify-content:center;background:rgba(11,15,30,.72)}
+
+.ttl{position:relative;display:inline-block}
+.spinb{position:absolute;left:100%;top:-4px;margin-left:8px;width:48px;height:48px;padding:5px;border:0;border-radius:12px;background:var(--gold);box-shadow:0 4px 0 #a8820c;cursor:pointer}
+.spinb:active{transform:translateY(3px);box-shadow:0 1px 0 #a8820c}
+.spinb svg{width:100%;height:100%;display:block}
+.spinb i{position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;background:#ff3b3b;border:2px solid #fff}
+.spinb i.hide{display:none}
+.wheelWrap{position:relative;width:min(320px,78vw,48vh);margin:14px auto 6px;aspect-ratio:1}
+#wheel{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 6px var(--gold),0 10px 30px rgba(0,0,0,.6)}
+.wptr{position:absolute;left:50%;top:-14px;margin-left:-13px;border:13px solid transparent;border-top:24px solid #fff;border-bottom:0;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}
+#spinGo:disabled{background:#3a3f55;color:#aab0c4;box-shadow:0 6px 0 #23273a;cursor:default}
 h1{font:clamp(46px,12vw,88px)/.95 Bungee,sans-serif;margin:0;color:var(--gold);text-shadow:0 6px 0 #1b7a45,0 14px 30px rgba(0,0,0,.45)}
 h1.red{color:#ff5050;text-shadow:0 6px 0 #6b0f16,0 14px 30px rgba(0,0,0,.45)}
 .sub{max-width:440px;margin:10px auto 0;font-size:16px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
@@ -156,7 +167,7 @@ h1.red{color:#ff5050;text-shadow:0 6px 0 #6b0f16,0 14px 30px rgba(0,0,0,.45)}
       <div><svg viewBox="0 0 42 42"><rect x="18" y="3" width="6" height="4" fill="#f4f4f4"/><rect x="18.5" y="7" width="5" height="9" fill="#c44fd0"/><path d="M14 21q0-5 4.5-5h5q4.5 0 4.5 5v16q0 2-2 2H16q-2 0-2-2z" fill="#c44fd0"/><rect x="14" y="23" width="14" height="9" fill="#ffd9f5"/><rect x="17" y="26" width="8" height="3" fill="#8e44ad"/></svg><b>Lean</b>Jump onto trains</div>
     </div>
     </details><details id="mis" class="dd"><summary id="misSum">Missions</summary><div class="mlist" id="misList"></div></details><details id="lb" class="dd"><summary>Scores</summary><div class="mlist"><div class="row" style="gap:6px"><button class="sb sel" id="lbCash" style="flex:1;margin:0">Cash run</button><button class="sb" id="lbDist" style="flex:1;margin:0">Distance</button></div><div id="lbList" class="mlist"></div></div></details></div>
-  <h1>CASH RUN</h1>
+  <div class="ttl"><h1>CASH RUN</h1><button class="spinb" id="spinBtn" aria-label="Daily spin"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="16" fill="#0b0f1e"/><g stroke="#0b0f1e" stroke-width="1"><path d="M20 21V6A15 15 0 0 1 33 13.5z" fill="#ffd23f"/><path d="M20 21 33 13.5A15 15 0 0 1 33 28.5z" fill="#2fbf71"/><path d="M20 21 33 28.5A15 15 0 0 1 20 36z" fill="#ff5a5a"/><path d="M20 21V36A15 15 0 0 1 7 28.5z" fill="#ffd23f"/><path d="M20 21 7 28.5A15 15 0 0 1 7 13.5z" fill="#2fbf71"/><path d="M20 21 7 13.5A15 15 0 0 1 20 6z" fill="#ff5a5a"/></g><circle cx="20" cy="21" r="3.5" fill="#fff"/><path d="M15.5 1h9L20 9z" fill="#fff"/></svg><i id="spinDot"></i></button></div>
     <div class="total"><span>Total<br>cash</span><b id="bank">€0</b></div></div>
   <div class="card">
     <div class="row"><button class="go2" id="shopBtn">Shop</button><button class="go" id="go">Run!</button><button class="go2 dark" id="goDist">Distance</button></div>
@@ -170,6 +181,13 @@ h1.red{color:#ff5050;text-shadow:0 6px 0 #6b0f16,0 14px 30px rgba(0,0,0,.45)}
     <div class="stats"><div><span>Loot this run</span><b id="oCash"></b></div><div><span>Distance</span><b id="oM"></b></div><div><span>Best run</span><b id="oBest"></b></div></div>
     <div class="row"><button class="go2 dark" id="home1">Main menu</button><button class="go" id="again">Run again</button></div>
   </div>
+</div>
+
+<div id="spin" class="screen center hide" style="z-index:4;background:rgba(11,15,30,.92)">
+  <div class="card" style="max-width:420px"><h1 style="font-size:clamp(30px,8vw,48px)">DAILY SPIN</h1>
+    <div class="wheelWrap"><canvas id="wheel" width="640" height="640"></canvas><div class="wptr"></div></div>
+    <p class="best" id="spinTxt" aria-live="polite"></p>
+    <div class="row"><button class="go2 dark" id="spinClose">Back</button><button class="go" id="spinGo">Spin!</button></div></div>
 </div>
 
 <div id="nick" class="screen center hide" style="z-index:5;background:rgba(11,15,30,.9)">
@@ -243,7 +261,11 @@ const CHARS=[
   {id:'bones',name:'Bones',price:1600000,top:0x15151a,legs:0x15151a,shoe:0x15151a,skin:0xf4f4f4},
   {id:'kerstman',name:'Santa',price:2000000,top:0xc0262d,legs:0xc0262d,shoe:0x15151a,skin:0xe8b48c},
   {id:'astro',name:'Astro',price:2500000,top:0xf4f4f4,legs:0xf4f4f4,shoe:0x8a8f96,skin:0xdfe3e8},
-  {id:'midas',name:'King Midas',price:5000000,top:0x5b2a86,legs:0x5b2a86,shoe:0xf2c12e,skin:0xf2c12e,gold:true}
+  {id:'midas',name:'King Midas',price:5000000,top:0x5b2a86,legs:0x5b2a86,shoe:0xf2c12e,skin:0xf2c12e,gold:true},
+  // only from the daily spin
+  {id:'lucky',name:'Lucky',price:0,spin:'common',top:0xf4f4f4,legs:0x15151a,shoe:0x15151a,skin:0xe0ac7e},
+  {id:'disco',name:'Disco Dave',price:0,spin:'common',top:0x9b30ff,legs:0xf4f4f4,shoe:0xf2c12e,skin:0x8d5a3b},
+  {id:'neon',name:'Neon',price:0,spin:'rare',top:0x0b0f1e,legs:0x0b0f1e,shoe:0x2fffe0,skin:0x15151a}
 ];
 // k = fixed key in the save data (the order here is the order in the shop). Each bag costs 1 million more than the one before.
 const BAGS=[
@@ -309,7 +331,7 @@ function localWrite(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}c
 /* Voortgang: localStorage als snelle kopie op dit apparaat, plus een privé-document per speler in de artifact-database
    zodat geld en aankopen ook na afsluiten en op andere apparaten bewaard blijven. */
 let cloudDoc=null,cloudOK=false,cloudBusy=false,cloudDirty=false,cloudState='laden';
-const CLOUD_F=['bank','best','bestM','chars','char','bags','bag','lighters','lighter','boosts','boost','nick','bestD','ms','t'];
+const CLOUD_F=['bank','best','bestM','chars','char','bags','bag','lighters','lighter','boosts','boost','nick','bestD','ms','spinDay','t'];
 function setSync(st){cloudState=st;const e=$('syncTxt');if(e)e.textContent=st==='ok'?'Progress is saved to your account.':st==='laden'?'Loading progress…':'Progress is saved on this device only.';}
 function persist(){save.t=Date.now();localWrite();pushCloud();}
 async function pushCloud(){
@@ -736,6 +758,21 @@ function buildPlayer(ci,bi){
       bx(0.84,0.14,0.5,W,0,0.56,0),bx(0.8,1.2,0.05,0xa0182a,0,-0.08,0.27),bx(0.08,0.76,0.02,G,0,0.14,-0.215),bx(0.74,0.1,0.44,G,0,-0.2,0),bx(0.14,0.14,0.03,G,0,0.36,-0.22));
     [pl.armL,pl.armR].forEach(a=>a.add(bx(0.24,0.08,0.26,G,0,-0.6,0)));
   }
+  if(c.id==='lucky'){const R=0xc0262d,G=0x1f8a4c; // croupier: red waistcoat, bow tie and a green visor
+    b.add(bx(0.27,0.7,0.02,R,-0.225,0.14,-0.215),bx(0.27,0.7,0.02,R,0.225,0.14,-0.215),bx(0.74,0.7,0.02,R,0,0.14,0.215),bx(0.2,0.08,0.03,0x15151a,0,0.52,-0.225),
+      bx(0.05,0.05,0.02,0xf2c12e,-0.13,0.2,-0.23),bx(0.05,0.05,0.02,0xf2c12e,-0.13,0,-0.23),bx(0.48,0.1,0.48,0x2a1a10,0,1.11,0),bx(0.5,0.07,0.5,G,0,1.04,0),bx(0.5,0.04,0.28,G,0,1.02,-0.37));
+    [pl.armL,pl.armR].forEach(a=>a.add(bx(0.24,0.06,0.26,0x15151a,0,-0.3,0)));
+  }
+  if(c.id==='disco'){const G=0xf2c12e,W=0xf4f4f4; // disco dancer: afro, gold shades, open collar and flared trousers
+    b.add(bx(0.72,0.44,0.66,0x1b1210,0,1.2,0.04),bx(0.46,0.1,0.03,G,0,0.86,-0.245),bx(0.28,0.34,0.02,0x8d5a3b,0,0.4,-0.215),bx(0.1,0.34,0.02,W,-0.19,0.4,-0.22),bx(0.1,0.34,0.02,W,0.19,0.4,-0.22),
+      bx(0.1,0.1,0.03,G,0,0.3,-0.225),bx(0.74,0.1,0.44,G,0,-0.2,0));
+    [pl.legL,pl.legR].forEach(l=>l.add(bx(0.38,0.22,0.4,W,0,-0.62,0)));[pl.armL,pl.armR].forEach(a=>a.add(bx(0.28,0.14,0.3,0x9b30ff,0,-0.58,0)));
+  }
+  if(c.id==='neon'){const C=new THREE.MeshBasicMaterial({color:0x2fffe0}),K=new THREE.MeshBasicMaterial({color:0xff2fd0}); // glowing outlines on a black suit
+    b.add(bx(0.48,0.1,0.03,C,0,0.86,-0.245),bx(0.08,0.3,0.4,K,0,1.16,0),bx(0.05,0.8,0.02,C,-0.3,0.17,-0.215),bx(0.05,0.8,0.02,C,0.3,0.17,-0.215),bx(0.4,0.05,0.02,K,0,0.42,-0.215),
+      bx(0.26,0.05,0.02,K,0,0.28,-0.215),bx(0.74,0.06,0.44,C,0,-0.2,0),bx(0.05,0.8,0.02,K,0,0.17,0.215));
+    [pl.armL,pl.armR].forEach((a,i)=>a.add(bx(0.03,0.62,0.26,C,i?0.115:-0.115,-0.33,0)));[pl.legL,pl.legR].forEach((l,i)=>l.add(bx(0.03,0.74,0.32,K,i?0.145:-0.145,-0.39,0)));
+  }
   buildBag(bi);buildLighter(pvLighter??lighterIdx());
   pl.capM=new THREE.Group();pl.capM.add(bx(0.54,0.17,0.54,0x1f5a3a,0,1.14,0),bx(0.55,0.05,0.55,0xc0262d,0,1.12,0),bx(0.5,0.05,0.3,0x1f5a3a,0,1.07,-0.4));pl.capM.visible=false;pl.body.add(pl.capM);pl.root.add(bikeG);
 }
@@ -926,6 +963,8 @@ const fxw=fn=>(...a)=>{if(ac&&!muted&&sfxBus)try{fn(ac.currentTime,...a);}catch(
 let combo=0,lastCash=0;
 const PUJ={turbo:[[77,0],[80,.06],[84,.12],[89,.18],[92,.24]],magnet:[[84,0],[79,.09],[84,.18],[79,.27],[91,.36]],trip:[[84,0],[80,.16],[77,.32],[73,.48],[68,.66]],slow:[[72,0],[68,.14],[65,.3],[60,.5]],fire:[[65,0],[72,.08],[77,.16],[84,.3]],x2:[[84,0],[84,.11],[91,.24],[96,.36]],lean:[[60,0],[67,.1],[72,.2],[79,.32],[84,.46]]};
 const sfx={
+  tick:fxw(t=>{vo(sfxBus,'square',1500,t,.025,.035,900);nz(sfxBus,t,.02,.05,'highpass',3500);}), // pin of the wheel
+  win:fxw((t,big)=>{const n=big?[72,76,79,84,88,91,96,100]:[72,76,79,84,88];n.forEach((m,i)=>bell(440*Math.pow(2,(m-69)/12),t+i*.09,i===n.length-1?.9:.22,.07));nz(sfxBus,t+n.length*.09,.5,.04,'highpass',6000);if(big)[84,91,96].forEach(m=>bell(440*Math.pow(2,(m-69)/12),t+.95,1.2,.06));}),
   cash:fxw(t=>{combo=t-lastCash<.45?Math.min(combo+1,9):0;lastCash=t;const f=1568*Math.pow(2,combo/12);nz(sfxBus,t,.03,.0475,'highpass',6000);bell(f,t,.16,.0475);bell(f*1.5,t+.05,.22,.0428);}), // ka-ching, loopt op bij een rijtje
   jump:fxw(t=>{vo(sfxBus,'sine',260,t,.16,.06,520);nz(sfxBus,t,.14,.03,'bandpass',800,2400,1);}),
   roll:fxw(t=>{nz(sfxBus,t,.2,.06,'lowpass',1800,300);vo(sfxBus,'sine',180,t,.14,.05,90);}),
@@ -1346,6 +1385,9 @@ function charSVG(c){
   if(c.id==='bones')s+=r(22,16,6,7,'#050505')+r(32,16,6,7,'#050505')+r(29,24,2,3,'#050505')+r(24,28,12,2,'#050505')+r(29,33,2,23,'#f4f4f4')+r(20,35,20,2,'#f4f4f4')+r(19,40,22,2,'#f4f4f4')+r(20,45,20,2,'#f4f4f4')+r(22,50,16,2,'#f4f4f4')+r(11,34,2,18,'#f4f4f4')+r(47,34,2,18,'#f4f4f4')+r(24,58,2,21,'#f4f4f4')+r(35,58,2,21,'#f4f4f4');
   if(c.id==='astro')s+=r(15,5,30,27,'#f4f4f4')+r(19,10,22,16,'#f2a41e')+r(16,31,28,3,'#8a8f96')+r(24,37,12,8,'#8a8f96')+r(26,39,3,3,'#c0262d')+r(31,39,3,3,'#2a5db0')+r(8,37,8,3,'#c0262d')+r(44,37,8,3,'#2a5db0')+r(16,54,28,3,'#8a8f96')+r(20,72,9,3,'#8a8f96')+r(31,72,9,3,'#8a8f96');
   if(c.id==='midas')s+=r(18,5,24,6,'#f2c12e')+r(18,0,5,6,'#f2c12e')+r(27.5,0,5,6,'#f2c12e')+r(37,0,5,6,'#f2c12e')+r(28.5,6,3,3,'#c0262d')+r(12,31,4,40,'#a0182a')+r(44,31,4,40,'#a0182a')+r(14,29,32,5,'#f4f4f4')+r(29,34,2,22,'#f2c12e')+r(16,52,28,4,'#f2c12e');
+  if(c.id==='lucky')s+=r(16,31,9,27,'#c0262d')+r(35,31,9,27,'#c0262d')+r(27,32,6,3,'#15151a')+r(19,6,22,4,'#2a1a10')+r(17,10,26,3,'#1f8a4c')+r(13,12,18,3,'#1f8a4c')+r(8,44,8,3,'#15151a')+r(44,44,8,3,'#15151a');
+  if(c.id==='disco')s+=r(13,0,34,14,'#1b1210')+r(13,10,6,12,'#1b1210')+r(41,10,6,12,'#1b1210')+r(21,17,18,5,'#f2c12e')+r(26,31,8,12,'#8d5a3b')+r(22,31,4,12,'#f4f4f4')+r(34,31,4,12,'#f4f4f4')+r(16,54,28,3,'#f2c12e')+r(17,72,14,9,'#f4f4f4')+r(29,72,14,9,'#f4f4f4');
+  if(c.id==='neon')s+=r(28,2,4,9,'#ff2fd0')+r(20,17,20,4,'#2fffe0')+r(18,32,2,25,'#2fffe0')+r(40,32,2,25,'#2fffe0')+r(24,38,12,2,'#ff2fd0')+r(26,43,8,2,'#ff2fd0')+r(8,32,2,22,'#2fffe0')+r(50,32,2,22,'#2fffe0')+r(20,56,2,25,'#ff2fd0')+r(38,56,2,25,'#ff2fd0')+r(16,54,28,2,'#2fffe0');
   if(c.id==='iva')s+=r(19,6,22,6,'#e8c860')+r(19,10,3,8,'#e8c860')+r(38,10,3,8,'#e8c860')+r(25,31,10,15,'#fff')+r(28.5,33,3,16,'#0f1f4d')+r(29.2,41,1.6,1.6,'#f2c12e');
   if(c.id==='don')s+=r(19,7,22,6,'#2a1a10')+r(25,31,10,15,'#fff')+r(28.5,33,3,15,'#c0262d')+r(20,17,20,5,'#050505')+r(8,49,8,3,'#f2c12e');
   return s+'</svg>';
@@ -1363,7 +1405,7 @@ function renderShop(){
     return `<div class="it${sel?' pv':''}">${boostSVG(b.id)}<b>${b.name}</b><em>${b.desc}</em><span>Owned: ${n}</span><button class="sb buy" data-a="bq" data-i="${i}"${save.bank<b.price?' disabled':''}>Buy ${fmt(b.price)}</button>${n>0?`<button class="sb${sel?' sel':''}" data-a="sq" data-i="${i}">${sel?'Equipped':'Equip'}</button>`:''}</div>`;}).join('');
   const ci=pvChar??charIdx(),bi=pvBag??bagIdx();
   $('sChars').innerHTML=CHARS.map((c,i)=>{const own=save.chars.includes(c.id),sel=save.char===c.id;
-    const btn=sel?'<button class="sb sel" disabled>Selected</button>':own?`<button class="sb" data-a="pc" data-i="${i}">Select</button>`:`<button class="sb buy" data-a="bc" data-i="${i}"${save.bank<c.price?' disabled':''}>Buy ${fmt(c.price)}</button>`;
+    const btn=sel?'<button class="sb sel" disabled>Selected</button>':own?`<button class="sb" data-a="pc" data-i="${i}">Select</button>`:c.spin?'<button class="sb buy" disabled>Daily spin only</button>':`<button class="sb buy" data-a="bc" data-i="${i}"${save.bank<c.price?' disabled':''}>Buy ${fmt(c.price)}</button>`;
     return `<div class="it${ci===i?' pv':''}" data-a="vc" data-i="${i}">${charSVG(c)}<b>${c.name}</b>${btn}</div>`;}).join('');
   $('sBags').innerHTML=BAGS.map((b,i)=>{const own=save.bags.includes(b.k),sel=save.bag===b.k;
     const btn=sel?'<button class="sb sel" disabled>Selected</button>':own?`<button class="sb" data-a="pb" data-i="${i}">Select</button>`:`<button class="sb buy" data-a="bb" data-i="${i}"${save.bank<b.price?' disabled':''}>Buy ${fmt(b.price)}</button>`;
@@ -1381,7 +1423,7 @@ el.shop.addEventListener('click',e=>{
   else if(a==='vb'){pvBag=i;buildBag(i);}
   else if(a==='pc'){save.char=CHARS[i].id;pvChar=null;persist();buildPlayer(i,pvBag??bagIdx());}
   else if(a==='pb'){save.bag=BAGS[i].k;pvBag=null;persist();buildBag(i);}
-  else if(a==='bc'){const c=CHARS[i];if(save.bank<c.price)return;initAudio();save.bank-=c.price;save.chars.push(c.id);save.char=c.id;pvChar=null;persist();buildPlayer(i,pvBag??bagIdx());sfx.buy();toast(c.name+' bought!');}
+  else if(a==='bc'){const c=CHARS[i];if(c.spin||save.bank<c.price)return;initAudio();save.bank-=c.price;save.chars.push(c.id);save.char=c.id;pvChar=null;persist();buildPlayer(i,pvBag??bagIdx());sfx.buy();toast(c.name+' bought!');}
   else if(a==='bb'){const b=BAGS[i];if(save.bank<b.price)return;initAudio();save.bank-=b.price;save.bags.push(b.k);save.bag=b.k;pvBag=null;persist();buildBag(i);sfx.buy();toast(b.name+' bought!');}
   else if(a==='bq'){const b=BOOSTS[i];if(save.bank<b.price)return;initAudio();save.bank-=b.price;save.boosts[b.id]=(save.boosts[b.id]||0)+1;if(!boostLeft())save.boost=b.id;persist();sfx.buy();toast(b.name+' bought!');}
   else if(a==='sq'){save.boost=save.boost===BOOSTS[i].id?'':BOOSTS[i].id;persist();}
@@ -1390,6 +1432,44 @@ el.shop.addEventListener('click',e=>{
   else if(a==='bl'){const L=LIGHTERS[i];if(save.bank<L.price)return;initAudio();save.bank-=L.price;save.lighters.push(L.id);save.lighter=L.id;pvLighter=null;persist();buildLighter(i);sfx.buy();toast(L.name+' bought!');}
   renderShop();
 });
+
+/* ---------- daily spin ---------- */
+// w = chance in percent (they add up to 100). A character you already own pays cash instead.
+const SPIN=[
+  {t:'cash',v:25000,w:20,l:'€25K',c:'#2fbf71'},{t:'boost',id:'cig',n:5,w:8,l:'5 CIGS',c:'#2f62d8'},
+  {t:'cash',v:250000,w:7,l:'€250K',c:'#1b7a45'},{t:'char',id:'lucky',dup:150000,w:2.75,l:'LUCKY',c:'#8e44ad'},
+  {t:'cash',v:50000,w:16,l:'€50K',c:'#2fbf71'},{t:'boost',id:'snk',n:5,w:7,l:'5 SNEAKERS',c:'#2f62d8'},
+  {t:'cash',v:1000000,w:1.5,l:'€1M',c:'#d4a62a'},{t:'boost',id:'bike',n:1,w:1.5,l:'FATBIKE',c:'#ff7a1a'},
+  {t:'cash',v:75000,w:12,l:'€75K',c:'#2fbf71'},{t:'char',id:'disco',dup:150000,w:2.75,l:'DISCO DAVE',c:'#8e44ad'},
+  {t:'cash',v:500000,w:3.5,l:'€500K',c:'#1b7a45'},{t:'boost',id:'cap',n:5,w:6,l:'5 CAPS',c:'#2f62d8'},
+  {t:'cash',v:100000,w:11,l:'€100K',c:'#2fbf71'},{t:'char',id:'neon',dup:1000000,w:1,l:'NEON',c:'#ff2fd0'}
+];
+const SEG=Math.PI*2/SPIN.length,spinToday=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();};
+const canSpin=()=>IS_TEST||save.spinDay!==spinToday();
+let spinOpen=false,spinning=false,spinRot=0;
+function drawWheel(){const cv=$('wheel'),x=cv.getContext('2d'),R=cv.width/2;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.translate(R,R);x.rotate(spinRot-Math.PI/2);
+  SPIN.forEach((q,i)=>{x.save();x.rotate(i*SEG);x.beginPath();x.moveTo(0,0);x.arc(0,0,R,-SEG/2,SEG/2);x.closePath();x.fillStyle=q.c;x.fill();x.strokeStyle='#0b0f1e';x.lineWidth=4;x.stroke();
+    x.fillStyle='#fff';x.font='700 '+(q.l.length>8?24:30)+'px Rubik,sans-serif';x.textAlign='right';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=4;x.fillText(q.l,R-18,2);x.restore();});
+  x.beginPath();x.arc(0,0,34,0,7);x.fillStyle='#ffd23f';x.fill();x.lineWidth=5;x.strokeStyle='#0b0f1e';x.stroke();}
+function spinUI(){$('spinDot').classList.toggle('hide',!canSpin());$('spinGo').disabled=spinning||!canSpin();$('spinGo').textContent=canSpin()||spinning?'Spin!':'Tomorrow';
+  if(!spinning&&!canSpin()&&!$('spinTxt').textContent)$('spinTxt').textContent='Come back tomorrow for a new spin.';}
+function openSpin(){initAudio();spinOpen=true;$('info').open=$('mis').open=$('lb').open=false;$('spinTxt').textContent='';$('spin').classList.remove('hide');drawWheel();spinUI();}
+function closeSpin(){if(spinning)return;spinOpen=false;$('spin').classList.add('hide');showTotals();}
+function spinPrize(q){let big=false,msg;
+  if(q.t==='cash'){save.bank+=q.v;big=q.v>=500000;msg='You won '+fmt(q.v)+'!';}
+  else if(q.t==='boost'){const b=BOOSTS.find(o=>o.id===q.id);save.boosts[q.id]=(save.boosts[q.id]||0)+q.n;if(!save.boost)save.boost=q.id;big=q.id==='bike';msg='You won '+q.n+'× '+b.name+'!';}
+  else{const i=CHARS.findIndex(o=>o.id===q.id),c=CHARS[i];big=c.spin==='rare';
+    if(save.chars.includes(c.id)){save.bank+=q.dup;msg='You already own '+c.name+': '+fmt(q.dup)+' instead!';}
+    else{save.chars.push(c.id);save.char=c.id;buildPlayer(i,bagIdx());msg=(big?'RARE! ':'')+'New character: '+c.name+'!';}}
+  persist();sfx.win(big);$('spinTxt').textContent=msg;showTotals();}
+function doSpin(){if(spinning||!canSpin())return;initAudio();
+  let r=Math.random()*SPIN.reduce((a,q)=>a+q.w,0),k=0;while(k<SPIN.length-1&&(r-=SPIN[k].w)>=0)k++;
+  save.spinDay=spinToday();persist();spinning=true;$('spinTxt').textContent='';spinUI();
+  const from=spinRot,turn=Math.PI*2,to=Math.ceil(from/turn)*turn+turn*6-k*SEG+(Math.random()-.5)*SEG*.7,t0=performance.now(),D=5600;let seg=Math.floor(from/SEG+.5);
+  (function frame(now){const u=Math.min(1,(now-t0)/D);spinRot=from+(to-from)*(1-Math.pow(1-u,4));const s2=Math.floor(spinRot/SEG+.5);if(s2!==seg){seg=s2;sfx.tick();}drawWheel();
+    if(u<1)requestAnimationFrame(frame);else{spinning=false;spinPrize(SPIN[k]);spinUI();}})(t0);}
+$('spinBtn').addEventListener('click',openSpin);$('spinClose').addEventListener('click',closeSpin);$('spinGo').addEventListener('click',doSpin);spinUI();
+if(IS_TEST)window.SPINDBG={SPIN,doSpin,get rot(){return spinRot},seg:SEG};
 
 /* ---------- invoer ---------- */
 addEventListener('keydown',e=>{
@@ -1401,6 +1481,7 @@ addEventListener('keydown',e=>{
     else if(k==='e'||k==='E')useBoost();
     else if(k==='p'||k==='P'||k==='Escape')pause();}
   else if(state==='paused'){if(k==='p'||k==='P'||k==='Escape')resume();}
+  else if(spinOpen){if(k==='Escape')closeSpin();}
   else if(shopOpen){if(k==='Escape')closeShop();}
   else if(!$('nick').classList.contains('hide')){}
   else if(state==='menu'||state==='over'){if((k===' '||k==='Enter')&&!e.target.closest('button,summary,input'))start(state==='menu'?'cash':undefined);}
