@@ -107,14 +107,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @keyframes hatp{50%{transform:scale(1.07)}}
 .lootbag{display:block;width:min(300px,76vw,44vh);margin:10px auto 0;padding:0;border:0;background:none;cursor:pointer}
 .lootbag svg{width:100%;display:block;overflow:visible}
-.lootbag .glow{opacity:0;transition:opacity .5s .9s}
-.lootbag .flap{transform-origin:120px 62px;transform-box:view-box;transition:transform .6s .7s cubic-bezier(.3,1.4,.5,1)}
-.lootbag .lock{transition:transform .5s .45s,opacity .4s .55s}
+.lootbag .glow{opacity:0;transition:opacity .4s .75s}
+.lootbag .fl,.lootbag .fr{transform-box:view-box;transition:transform .55s .6s cubic-bezier(.4,0,.2,1)}
+.lootbag .fl{transform-origin:42px 100px}.lootbag .fr{transform-origin:198px 100px}
+.lootbag .lock{transition:transform .5s .35s,opacity .35s .5s}
 .lootbag .shk{transform-origin:134px 118px;transform-box:view-box;transition:transform .3s}
+.lootbag .prize{transform:translate(120px,112px) scale(.15);opacity:0;transition:transform .7s 1.2s cubic-bezier(.2,1.3,.4,1),opacity .25s 1.2s}
 .lootbag.open .shk{transform:rotate(38deg)}
-.lootbag.open .lock{transform:translateY(70px) rotate(20deg);opacity:0}
-.lootbag.open .flap{transform:scaleY(-.55)}
+.lootbag.open .lock{transform:translateY(80px) rotate(20deg);opacity:0}
+.lootbag.open .fl,.lootbag.open .fr{transform:scaleX(.1)}
 .lootbag.open .glow{opacity:1}
+.lootbag.open .prize{transform:translate(120px,26px) scale(1);opacity:1}
 .lootbag:not(.open){animation:hatp 1.2s ease-in-out infinite}
 .ttl{position:relative;display:inline-block}
 .spinb{position:absolute;left:100%;top:-4px;margin-left:8px;width:48px;height:48px;padding:5px;border:0;border-radius:12px;background:var(--gold);box-shadow:0 4px 0 #a8820c;cursor:pointer}
@@ -209,13 +212,19 @@ h1.red{color:#ff5050;text-shadow:0 6px 0 #6b0f16,0 14px 30px rgba(0,0,0,.45)}
 
 <div id="loot" class="screen center hide" style="z-index:4;background:rgba(11,15,30,.92)">
   <div class="card" style="max-width:420px"><h1 style="font-size:clamp(30px,8vw,48px)">HAT BAG</h1>
-    <button id="lootBag" class="lootbag" aria-label="Open the bag"><svg viewBox="0 0 240 200" aria-hidden="true">
-      <ellipse cx="120" cy="182" rx="92" ry="10" fill="rgba(0,0,0,.45)"/>
-      <g class="glow"><circle cx="120" cy="84" r="60" fill="#ffd23f" opacity=".55"/><circle cx="120" cy="84" r="34" fill="#fff6c0"/></g>
-      <path d="M78 70Q120 6 162 70" fill="none" stroke="#111316" stroke-width="10" stroke-linecap="round"/>
-      <rect x="22" y="84" width="196" height="92" rx="34" fill="#c0262d"/>
-      <rect x="62" y="84" width="16" height="92" fill="#fff"/><rect x="162" y="84" width="16" height="92" fill="#fff"/>
-      <g class="flap"><path d="M30 104Q30 62 72 62h96q42 0 42 42z" fill="#d6312b"/><path d="M34 100h172" stroke="#f2c12e" stroke-width="5" stroke-dasharray="6 5"/><rect x="30" y="96" width="180" height="10" rx="5" fill="#fff"/></g>
+    <button id="lootBag" class="lootbag" aria-label="Open the bag"><svg viewBox="0 0 240 220" aria-hidden="true">
+      <defs><radialGradient id="lootIn" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff6c0"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#6b4a00"/></radialGradient>
+        <clipPath id="lootFr"><path d="M20 115 42 100A78 26 0 0 0 198 100l22 15q0 79-55 79H75q-55 0-55-79z"/></clipPath></defs>
+      <ellipse cx="120" cy="202" rx="96" ry="11" fill="rgba(0,0,0,.5)"/>
+      <path d="M66 86Q120 4 174 86" fill="none" stroke="#f2c12e" stroke-width="13" stroke-linecap="round"/><path d="M66 86Q120 4 174 86" fill="none" stroke="#15151a" stroke-width="8" stroke-linecap="round"/>
+      <rect x="20" y="62" width="200" height="132" rx="55" fill="#15151a" stroke="#f2c12e" stroke-width="4"/>
+      <ellipse cx="120" cy="100" rx="78" ry="26" fill="#050507"/><ellipse class="glow" cx="120" cy="100" rx="78" ry="26" fill="url(#lootIn)"/>
+      <g class="prize"><rect x="-66" y="-23" width="132" height="46" rx="23" fill="#ffd23f" stroke="#fff" stroke-width="4"/><text id="lootLbl" x="0" y="7" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="19" fill="#0b0f1e"></text></g>
+      <path d="M20 115 42 100A78 26 0 0 0 198 100l22 15q0 79-55 79H75q-55 0-55-79z" fill="#1d1d24"/>
+      <g clip-path="url(#lootFr)"><rect x="54" y="96" width="16" height="100" fill="#f2c12e"/><rect x="170" y="96" width="16" height="100" fill="#f2c12e"/></g>
+      <path d="M20 115 42 100A78 26 0 0 0 198 100l22 15q0 79-55 79H75q-55 0-55-79z" fill="none" stroke="#f2c12e" stroke-width="4" stroke-linejoin="round"/>
+      <g class="fl"><path d="M121 74A78 26 0 0 0 42 100 78 26 0 0 0 121 126z" fill="#24242c" stroke="#f2c12e" stroke-width="4" stroke-linejoin="round"/><path d="M114 78v44" stroke="#f2c12e" stroke-width="3" stroke-dasharray="4 4"/></g>
+      <g class="fr"><path d="M119 74A78 26 0 0 1 198 100 78 26 0 0 1 119 126z" fill="#24242c" stroke="#f2c12e" stroke-width="4" stroke-linejoin="round"/><path d="M126 78v44" stroke="#f2c12e" stroke-width="3" stroke-dasharray="4 4"/></g>
       <g class="lock"><path class="shk" d="M106 118v-12a14 14 0 0 1 28 0v12" fill="none" stroke="#dfe3e8" stroke-width="7" stroke-linecap="round"/><rect x="96" y="116" width="48" height="40" rx="8" fill="#f2c12e" stroke="#a8820c" stroke-width="3"/><circle cx="120" cy="132" r="5" fill="#0b0f1e"/><rect x="117.5" y="132" width="5" height="12" fill="#0b0f1e"/></g>
     </svg></button>
     <p class="best" id="lootTxt" aria-live="polite"></p>
@@ -1521,8 +1530,8 @@ function openLoot(){if((save.hats||0)<HATS)return;initAudio();lootOpen=true;loot
 function closeLoot(){if(lootBusy)return;lootOpen=false;$('loot').classList.add('hide');showTotals();}
 function crackLoot(){if(lootBusy||$('lootBag').classList.contains('open')||(save.hats||0)<HATS)return;initAudio();lootBusy=true;
   let r=Math.random()*SPIN.reduce((a,q)=>a+q.w,0),k=0;while(k<SPIN.length-1&&(r-=SPIN[k].w)>=0)k++;
-  save.hats=0;persist();$('lootTxt').textContent='';$('lootBag').classList.add('open');sfx.lock();setTimeout(()=>sfx.zip(),650);
-  setTimeout(()=>{lootBusy=false;spinPrize(SPIN[k],$('lootTxt'));},1500);}
+  save.hats=0;persist();$('lootTxt').textContent='';$('lootLbl').textContent=SPIN[k].l;$('lootBag').classList.add('open');sfx.lock();setTimeout(()=>sfx.zip(),600);
+  setTimeout(()=>{lootBusy=false;spinPrize(SPIN[k],$('lootTxt'));},1900);}
 $('hatBtn').addEventListener('click',openLoot);$('lootBag').addEventListener('click',crackLoot);$('lootClose').addEventListener('click',closeLoot);
 $('spinBtn').addEventListener('click',openSpin);$('spinClose').addEventListener('click',closeSpin);$('spinGo').addEventListener('click',doSpin);spinUI();
 if(IS_TEST)window.SPINDBG={SPIN,doSpin,setHats(n){save.hats=n;persist();showTotals();},get rot(){return spinRot},seg:SEG};
