@@ -1301,12 +1301,12 @@ function takePU(u){u.got=true;S.remove(u.m);if(u.k==='hat'){save.hats=Math.min(H
   else if(u.k==='fire'){pw.fire=PUT;toast('BEER! Smash through barriers','#e8a54a');}
   else if(u.k==='lean'){pw.lean=PUT;toast('LEAN! Jump onto the trains','#b26bff');}
   else if(u.k==='x2'){pw.x2=PUT;toast('DOUBLE CASH!','#ffd23f');}
-  else{if(trip.phase==='on')trip.t=0;else if(trip.phase==='none'){trip.phase='in';trip.t=0;ghostT=Math.max(ghostT,1.9);}toast('Welcome to the other world','#ff9af5');}
+  else{if(trip.phase==='on')trip.t=0;else if(trip.phase==='none'){trip.phase='in';trip.t=0;ghostT=Math.max(ghostT,2.9);}toast('Welcome to the other world','#ff9af5');}
 }
 function tripTick(dt){
   if(trip.phase==='none')return;trip.t+=dt;
   if(trip.phase==='in'){if(trip.t>=0.7&&!tripWorld)setTheme(true);if(trip.t>=1.4){trip.phase='on';trip.t=0;}}
-  else if(trip.phase==='on'){if(trip.t>=TRIP){trip.phase='out';trip.t=0;ghostT=Math.max(ghostT,1.9);toast('Back in the real world','#ffd23f');}}
+  else if(trip.phase==='on'){if(trip.t>=TRIP){trip.phase='out';trip.t=0;ghostT=Math.max(ghostT,2.9);toast('Back in the real world','#ffd23f');}}
   else if(trip.t>=0.7&&tripWorld)setTheme(false);
   if(trip.phase==='out'&&trip.t>=1.4)trip.phase='none';
 }
