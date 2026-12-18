@@ -439,7 +439,7 @@ const ZL=[800,600,600,600,600],ZT=3200,ZN=['Back downtown','The slums','The indu
 let zoneO=0,curZone=0,mixed=false,zseq=[];
 // Every run starts downtown; after that the zones follow in a random order, never the same one twice in a row.
 const zoneAt=z=>{const d=zoneO-z;if(d<=0)return 0;
-  while(!zseq.length||zseq[zseq.length-1].e<=d){const l=zseq[zseq.length-1];let n=0;if(l){do n=Math.random()*5|0;while(n===l.z);}if(IS_TEST&&zseq.length===1)n=4;zseq.push({z:n,e:(l?l.e:0)+(IS_TEST&&!l?150:ZL[n])}); // the test copy goes to Christmas land right after a short start}
+  while(!zseq.length||zseq[zseq.length-1].e<=d){const l=zseq[zseq.length-1];let n=0;if(l){do n=Math.random()*5|0;while(n===l.z);}if(IS_TEST&&zseq.length===1)n=4;zseq.push({z:n,e:(l?l.e:0)+(IS_TEST&&!l?150:ZL[n])});}
   for(const q of zseq)if(d<q.e){if(q.z)mixed=true;return q.z;}return 0;};
 const FOGC=[0xcfeaff,0xa9adb3,0xc4b8a2,0xd8f2ff,0xeef5ff].map(c=>new THREE.Color(c));
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
