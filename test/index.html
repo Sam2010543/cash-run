@@ -1183,7 +1183,7 @@ $('lb').addEventListener('toggle',()=>{if($('lb').open){$('info').open=$('mis').
 $('lbCash').addEventListener('click',()=>{lbTab='best';loadBoard();});$('lbDist').addEventListener('click',()=>{lbTab='best_d';loadBoard();});
 /* Distance mode: the same run without a bag. No cash to grab; rewards are paid out at fixed distances. */
 let mode='cash',distI=0,distEarn=0;
-const DIST=[[2500,25000],[5000,50000],[7500,75000],[10000,100000],[15000,100000],[20000,100000],[25000,200000],[30000,200000],[40000,300000],[50000,500000],[75000,750000],[100000,10000000]];
+const DIST=[[2500,25000],[5000,50000],[7500,75000],[10000,100000],[15000,100000],[20000,100000],[25000,200000],[30000,200000],[40000,300000],[50000,500000],[75000,750000],[100000,1000000]];
 function distTick(){while(distI<DIST.length&&meters>=DIST[distI][0]){const [d,r]=DIST[distI++];distEarn+=r;save.bank+=r;persist();sfx.buy();toast(d.toLocaleString('en-US')+' m! +'+fmt(r));}}
 // the bag bar doubles as progress towards the next distance reward
 function distBar(){el.cap.classList.remove('full');if(distI>=DIST.length){el.capT.textContent='All rewards earned!';el.capI.style.width='100%';return;}
