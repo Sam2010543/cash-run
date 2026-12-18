@@ -327,7 +327,7 @@ const BOOSTS=[
   {id:'cig',name:'Cigarette',price:50000,t:30,desc:'Higher jumps for 30 s',ico:'🚬'},
   {id:'snk',name:'Sneakers',price:75000,t:30,desc:'Run faster for 30 s',ico:'👟'},
   {id:'cap',name:'Gucci cap',price:100000,t:30,desc:'Double cash for 30 s',ico:'🧢'},
-  {id:'bike',name:'Fatbike',price:10000000,t:40,desc:'Ride through everything for 40 s',ico:'🚲'}
+  {id:'bike',name:'Fatbike',price:2500000,t:40,desc:'Ride through everything for 40 s',ico:'🚲'}
 ];
 const LIGHTERS=[
   {id:'wegwerp',name:'Disposable lighter',price:750000,body:0x2fd3ff,cap:0xc9cfd6,flame:0xffa726},
@@ -1183,7 +1183,7 @@ $('lb').addEventListener('toggle',()=>{if($('lb').open){$('info').open=$('mis').
 $('lbCash').addEventListener('click',()=>{lbTab='best';loadBoard();});$('lbDist').addEventListener('click',()=>{lbTab='best_d';loadBoard();});
 /* Distance mode: the same run without a bag. No cash to grab; rewards are paid out at fixed distances. */
 let mode='cash',distI=0,distEarn=0;
-const DIST=[[2500,2500],[5000,5000],[7500,7500],[10000,10000],[15000,10000],[20000,10000],[25000,20000],[30000,20000],[40000,30000],[50000,50000],[75000,75000],[100000,1000000]];
+const DIST=[[2500,25000],[5000,50000],[7500,75000],[10000,100000],[15000,100000],[20000,100000],[25000,200000],[30000,200000],[40000,300000],[50000,500000],[75000,750000],[100000,10000000]];
 function distTick(){while(distI<DIST.length&&meters>=DIST[distI][0]){const [d,r]=DIST[distI++];distEarn+=r;save.bank+=r;persist();sfx.buy();toast(d.toLocaleString('en-US')+' m! +'+fmt(r));}}
 // the bag bar doubles as progress towards the next distance reward
 function distBar(){el.cap.classList.remove('full');if(distI>=DIST.length){el.capT.textContent='All rewards earned!';el.capI.style.width='100%';return;}
