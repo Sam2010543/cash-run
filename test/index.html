@@ -116,6 +116,8 @@ h1.red{color:#ff5050;text-shadow:0 6px 0 #6b0f16,0 14px 30px rgba(0,0,0,.45)}
 .dd>.legend,.dd>.mlist{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 24px));margin:8px 0 0;padding:8px;border-radius:16px;background:rgba(11,15,30,.94);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .dd .legend div{flex-basis:calc(33.33% - 6px);background:#1a2140}
 .mlist{display:flex;flex-direction:column;gap:6px;text-align:left}
+#lbList{max-height:min(402px,calc(100vh - 250px));max-height:min(402px,calc(100dvh - 250px));overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px}
+#lbList .mi{flex:none}
 .mi{background:#1a2140;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.3}
 .mi.done{opacity:.6}
 .mi .h{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
@@ -1077,9 +1079,9 @@ function sendScore(){if(IS_TEST||!save.nick||location.protocol==='file:'||!(save
 let lbTab='best';
 async function loadBoard(){const L=$('lbList'),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   $('lbCash').classList.toggle('sel',lbTab==='best');$('lbDist').classList.toggle('sel',lbTab!=='best');L.innerHTML='<div class="mi">Loading…</div>';
-  try{const r=await fetch(LB_URL+'scores?select=nick,best,best_m,best_d&'+lbTab+'=gt.0&order='+lbTab+'.desc&limit=10',{headers:LB_H});if(!r.ok)throw 0;const rows=await r.json();
+  try{const r=await fetch(LB_URL+'scores?select=nick,best,best_m,best_d&'+lbTab+'=gt.0&order='+lbTab+'.desc&limit=100',{headers:LB_H});if(!r.ok)throw 0;const rows=await r.json();
     L.innerHTML=rows.length?rows.map((q,i)=>{const me=q.nick===save.nick&&(lbTab==='best'?q.best===save.best:q.best_d===(save.bestD||0));
-      return `<div class="mi"${me?' style="outline:2px solid var(--gold)"':''}><div class="h"><span>${i+1}. ${esc(q.nick)}</span><b>${lbTab==='best'?fmt(q.best):q.best_d.toLocaleString('en-US')+' m'}</b></div>${lbTab==='best'?`<small>${q.best_m.toLocaleString('en-US')} m</small>`:''}</div>`;}).join(''):'<div class="mi">No scores yet. Be the first!</div>';}
+      return `<div class="mi"${me?' style="outline:2px solid var(--gold)"':''}><div class="h"><span>${i+1}. ${esc(q.nick)}</span><b>${lbTab==='best'?fmt(q.best)+' · '+q.best_m.toLocaleString('en-US')+' m':q.best_d.toLocaleString('en-US')+' m'}</b></div></div>`;}).join(''):'<div class="mi">No scores yet. Be the first!</div>';}
   catch(e){L.innerHTML='<div class="mi">The leaderboard is not available right now.</div>';}}
 $('lb').addEventListener('toggle',()=>{if($('lb').open){$('info').open=$('mis').open=false;loadBoard();}});
 $('lbCash').addEventListener('click',()=>{lbTab='best';loadBoard();});$('lbDist').addEventListener('click',()=>{lbTab='best_d';loadBoard();});
