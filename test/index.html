@@ -1138,7 +1138,7 @@ function spawnRow(z){
   if(d>150&&distHat>=nextHat&&(save.hats||0)<HATS){
     const tr=[0,1,2].filter(i=>k[i]==='train'),gr=free.filter(i=>!k[i]||k[i]==='low');
     if(tr.length&&(Math.random()<.4||!gr.length))addPU('hat',LANES[pick(tr)],TH+1.15,z+rnd(-4,4));else addPU('hat',LANES[gr.length?pick(gr):lane],1.15,z+8);
-    distHat=0;nextHat=rnd(250,390);
+    distHat=0;nextHat=rnd(650,950);
   }
   distPU+=30;
   if(d>200&&distPU>=nextPU){
@@ -1157,7 +1157,7 @@ function reset(){
   MISSIONS.list.forEach((q,i)=>{if(/1$/.test(q.t)&&!save.ms.d[i])save.ms.p[i]=0;});localWrite(); // missies 'in 1 run' beginnen elke run op nul
   ghostT=0;boostUsed=false;runPU={};msLastM=0;meters=0;cash=0;stumbleT=0;runT=0;camH=0;warnedFull=false;for(const k in pw)pw[k]=0;trip.phase='none';trip.t=0;if(tripWorld)setTheme(false);
   zoneO=P.z;zseq=[];if(mixed)rebuildWorld(); // every run starts downtown
-  giftI=0;curZone=0;runZ0=P.z;nextZ=P.z-45;distPU=0;nextPU=rnd(272,381);distHat=0;nextHat=rnd(180,300);spdNow=0;C.dist=2.8;C.y=0;hist=[];
+  giftI=0;curZone=0;runZ0=P.z;nextZ=P.z-45;distPU=0;nextPU=rnd(272,381);distHat=0;nextHat=rnd(400,700);spdNow=0;C.dist=2.8;C.y=0;hist=[];
   el.cash.textContent=fmt(0);el.m.textContent='0 m';updCap();el.warn.classList.remove('on');el.lines.classList.remove('on');
   if(bag){bag.scale.setScalar(bag.userData.size);peek.visible=false;}
   updBoostBtn();
