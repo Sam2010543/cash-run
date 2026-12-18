@@ -1567,7 +1567,10 @@ $('shopBtn').addEventListener('click',openShop);$('shopClose').addEventListener(
 $('snd').addEventListener('click',e=>{muted=!muted;const b=e.currentTarget;b.classList.toggle('off',muted);b.textContent=muted?'🔇':'🔊';b.setAttribute('aria-label',muted?'Sound is off, tap to unmute':'Sound is on, tap to mute');initAudio();if(!muted)sfx.cash();});
 // bij wegklikken of afsluiten midden in een run: buit alvast noteren zodat die niet verloren gaat
 function stashRun(){if(state==='play'||state==='paused'||state==='dying'){save.run=cash;localWrite();}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stashRun();pause();cancelCount();}iosUnlock();if(!document.hidden&&ac&&ac.state!=='running')ac.resume().catch(()=>{});});addEventListener('pagehide',stashRun);
+// screen locked or app in the background: stop every sound, otherwise the iPhone keeps playing it as media
+function audioSleep(){try{if(unlockEl)unlockEl.pause();if(ac&&ac.state==='running')ac.suspend();if(navigator.mediaSession)navigator.mediaSession.playbackState='none';}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stashRun();pause();cancelCount();audioSleep();return;}iosUnlock();if(ac&&ac.state!=='running')ac.resume().catch(()=>{});});
+addEventListener('pagehide',()=>{stashRun();audioSleep();});addEventListener('freeze',audioSleep);
 [$('info'),$('mis')].forEach((d,i,a)=>d.addEventListener('toggle',()=>{if(d.open)a[1-i].open=false;}));
 initCloud();
 
