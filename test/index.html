@@ -1265,7 +1265,7 @@ function resume(){if(state!=='paused'||cdTO)return;initAudio();el.paused.classLi
     else{cdTO=null;el.count.classList.add('hide');sfx.go();state='play';last=performance.now();}};tick();}
 function cancelCount(){if(cdTO){clearTimeout(cdTO);cdTO=null;el.count.classList.add('hide');el.paused.classList.remove('hide');}}
 
-function jump(){if(state!=='play')return;if(P.ground){P.vy=JV*(pw.lean>0||pw.cig>0?1.5:1);P.ground=false;P.roll=0;sfx.jump();}}
+function jump(){if(state!=='play')return;if(P.ground){P.vy=JV*(pw.lean>0||pw.cig>0?1.5:1);const f0=floorAt();P.jc=f0>0.02&&f0<TH-0.02?P.y+P.vy*P.vy/(2*GR):null;P.ground=false;P.roll=0;sfx.jump();}} // jc: on a slope the jump tops out as high above the take-off point as on flat ground
 function roll(){if(state!=='play')return;if(pw.bike>0){if(!P.ground){P.vy=-26;sfx.roll();}return;} // on the fatbike: drop fast, no rolling
   if(!P.ground){P.vy=-26;P.slam=true;}else P.roll=0.72;sfx.roll();}
 function move(d){if(state!=='play')return;const n=Math.max(0,Math.min(2,P.lane+d));if(n!==P.lane){P.prevLane=P.lane;P.lane=n;sfx.move();}}
@@ -1327,8 +1327,8 @@ function step(h){
   if(P.ground){if(fl<=P.y+0.6&&fl>=P.y-0.05){P.y=fl;P.fl=fl;}else if(fl<P.y-0.05){P.ground=false;P.vy=0;}}
   const hv=h*Math.max(.6,Math.min(1,spdNow/spdBase())); // slow motion for jumps and rolls when you run slower
   if(!P.ground){if(dfl>0&&dfl<0.5&&P.y-fl<2.6)P.y+=dfl; // a jump on a slope rides up with the slope, otherwise the rising ramp catches you at once
-    P.vy-=GR*hv;P.y+=P.vy*hv;const land=(fl>0&&py>=fl-0.6)?fl:0;
-    if(P.y<=land){P.y=land;P.fl=land;P.vy=0;P.ground=true;if(P.slam){P.slam=false;P.roll=0.6;}}}
+    P.vy-=GR*hv;P.y+=P.vy*hv;if(P.jc!=null&&P.y>P.jc){P.y=P.jc;if(P.vy>0)P.vy=0;}const land=(fl>0&&py>=fl-0.6)?fl:0;
+    if(P.y<=land){P.y=land;P.fl=land;P.vy=0;P.ground=true;P.jc=null;if(P.slam){P.slam=false;P.roll=0.6;}}}
   if(P.roll>0)P.roll-=hv;
   const rolling=P.roll>0||P.slam,ghost=ghostT>0||pw.bike>0; // ghost: nothing can hurt you (world change, fatbike)
   // ramps are closed at the sides: coming in from the side below the slope is like hitting a train
