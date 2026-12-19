@@ -43,12 +43,42 @@ h1{font:clamp(46px,12vw,88px)/.95 Bungee,sans-serif;margin:0;color:var(--gold);t
 .go2.dark{background:#2a3150;color:#fff;box-shadow:0 6px 0 #151a30}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #start .card{padding-bottom:24px}
-.comp{display:inline-flex;align-items:center;gap:10px;margin-top:10px;border:0;background:rgba(11,15,30,.8);border-radius:16px;padding:10px 18px;color:#fff;cursor:pointer;pointer-events:auto;max-width:100%}
-.comp span{font-size:13px;opacity:.85;text-align:left;line-height:1.2}
-.comp b{font:clamp(18px,4.5vw,24px)/1.1 Bungee,sans-serif;color:var(--gold);font-weight:400;overflow-wrap:anywhere}
 #nameIn{display:block;width:100%;max-width:420px;margin:22px auto 6px;padding:16px;border:3px solid var(--gold);border-radius:16px;background:rgba(11,15,30,.9);color:#fff;font:clamp(20px,5.5vw,28px)/1.1 Bungee,sans-serif;text-align:center}
 #nameIn::placeholder{color:#7d86a8}
 .cnt{font-size:13px;opacity:.75;margin:0 0 18px}
+.tops{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px;z-index:2;pointer-events:auto}
+.dd summary{list-style:none;cursor:pointer;background:rgba(11,15,30,.8);border-radius:12px;padding:10px 12px;min-height:44px;font-weight:700;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:' ▾'}
+.dd[open] summary::after{content:' ▴'}
+.dd summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dd>.mlist{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 24px));margin:8px 0 0;padding:8px;border-radius:16px;background:rgba(11,15,30,.94);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.mlist{display:flex;flex-direction:column;gap:6px;text-align:left}
+#coList{max-height:min(402px,calc(100vh - 250px));max-height:min(402px,calc(100dvh - 250px));overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:2px}
+.mi{flex:none;display:block;width:100%;border:0;color:#fff;text-align:left;background:#1a2140;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.3}
+button.mi{cursor:pointer}
+button.mi:active{background:#26305a}
+.mi .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.mi .h span{overflow-wrap:anywhere}
+.mi .h b{color:var(--gold);white-space:nowrap}
+.mi small{opacity:.85}
+#fade{position:fixed;inset:0;z-index:8;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .22s}
+#fade.on{opacity:1;pointer-events:auto}
+#pc{position:fixed;inset:0;pointer-events:none}
+#pcBack{position:absolute;left:14px;top:max(14px,env(safe-area-inset-top));font-size:16px;padding:12px 16px}
+/* the monitor's picture: an HTML layer laid exactly over the screen in the 3D scene; sizes follow the screen (cq units) */
+#pcScreen{position:absolute;container-type:size;overflow:hidden;pointer-events:auto;border-radius:4px;background:linear-gradient(160deg,#16204a,#0b0f1e 70%);box-shadow:0 0 40px rgba(143,196,255,.35)}
+.os{height:100%;display:flex;flex-direction:column;text-align:center;font-size:3.6cqmin}
+@container (max-aspect-ratio:1/1){.os{font-size:5.4cqmin}}
+.osbar{display:flex;justify-content:space-between;align-items:center;gap:.6em;padding:.6em 1em;background:rgba(11,15,30,.85);font:700 1em/1 Rubik,sans-serif}
+.osbar b{color:var(--gold);font:400 1.05em/1 Bungee,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.osbody{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.9em;padding:1.1em}
+.osbody small{font-size:1em;opacity:.8}
+.osbody h2{margin:0;font:400 min(3em,10cqw)/1 Bungee,sans-serif;color:var(--gold);text-shadow:0 .07em 0 #1b7a45;overflow-wrap:anywhere}
+.ostats{display:flex;gap:.7em;flex-wrap:wrap;justify-content:center}
+.ostats div{background:rgba(11,15,30,.8);border-radius:.7em;padding:.7em 1.1em;min-width:7em}
+.ostats span{display:block;font-size:.9em;opacity:.8}
+.ostats b{font:400 1.5em/1.2 Bungee,sans-serif;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -56,12 +86,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 
 <div id="start" class="screen">
   <div>
+    <div class="tops"><details id="co" class="dd"><summary id="coSum">Companies</summary><div class="mlist" id="coList"></div></details></div>
     <h1>BOSS MODE</h1>
     <div class="pills">
       <div class="total"><span>Total<br>cash</span><b id="bank">€0</b></div>
       <div class="total lvl"><span>Level</span><b id="lvl">1</b><div class="xp"><small id="xpTxt">0 / 100 XP</small><span class="bar"><i id="xpBar"></i></span></div></div>
     </div>
-    <div><button class="comp hide" id="compBtn" aria-label="Change company name"><span>Your<br>company</span><b id="compName"></b></button></div>
   </div>
   <div class="card"><div class="row"><button class="go" id="startCo">Start a company</button></div></div>
 </div>
@@ -76,6 +106,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
   </form>
 </div>
 
+<div id="pc" class="hide">
+  <div id="pcScreen"><div class="os">
+    <div class="osbar"><b id="pcName"></b><span id="pcClock"></span></div>
+    <div class="osbody"><small>Welcome back, boss</small><h2 id="pcTitle"></h2>
+      <div class="ostats"><div><span>Total cash</span><b id="pcCash"></b></div><div><span>Level</span><b id="pcLvl"></b></div></div></div>
+  </div></div>
+  <button class="go2 dark" id="pcBack">◂ Office</button>
+</div>
+<div id="fade"></div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 'use strict';
@@ -85,8 +125,10 @@ const $=id=>document.getElementById(id);
 // Under /test/ the file runs as a test copy: its own save and a TEST badge.
 const IS_TEST=/\/test\//.test(location.pathname),SAVE_KEY=IS_TEST?'bossmode-save-test':'bossmode-save';
 if(IS_TEST){const t=document.createElement('div');t.textContent='TEST';t.style.cssText='position:fixed;left:50%;top:max(6px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9;background:#e0302b;color:#fff;font:700 12px/1 Rubik,sans-serif;padding:5px 10px;border-radius:8px;pointer-events:none';document.body.appendChild(t);}
-let save={cash:0,level:1,xp:0,company:''};
+let save={cash:0,level:1,xp:0,companies:[]};
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s)save=Object.assign(save,s);}catch(e){}
+// an earlier test build kept one name; it becomes the first company in the list
+if(save.company){save.companies.push({id:1,name:save.company,t:Date.now()});}delete save.company;
 function localWrite(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 function fmtFull(n){return '€'+Math.floor(n).toLocaleString('en-US');}
 const xpNeed=l=>100*l;
@@ -96,22 +138,28 @@ function showStart(){
   const need=xpNeed(save.level);
   $('xpTxt').textContent=save.xp+' / '+need+' XP';
   $('xpBar').style.width=Math.min(100,save.xp/need*100)+'%';
-  // once the company exists its name takes the place of the start button; tapping the name renames it
-  $('compName').textContent=save.company;
-  $('compBtn').classList.toggle('hide',!save.company);
-  $('startCo').classList.toggle('hide',!!save.company);
+  // the companies drop down at the top, built like the Cash Run scoreboard: one row per company, tap a row to sit down at its computer
+  const n=save.companies.length,L=$('coList');L.textContent='';
+  $('coSum').textContent='Companies'+(n?' ('+n+')':'');
+  if(!n){const d=document.createElement('div');d.className='mi';d.innerHTML='<small>No companies yet. Start your first one below.</small>';L.appendChild(d);}
+  save.companies.forEach(c=>{const b=document.createElement('button');b.className='mi';
+    const h=document.createElement('div');h.className='h';const nm=document.createElement('span');nm.textContent=c.name;const go=document.createElement('b');go.textContent='Open ▸';h.append(nm,go);
+    const sm=document.createElement('small');sm.textContent='Founded '+new Date(c.t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    b.append(h,sm);b.onclick=()=>openPC(c);L.appendChild(b);});
 }
 showStart();
+addEventListener('pointerdown',e=>{const d=$('co');if(d.open&&!d.contains(e.target))d.open=false;});
 
 /* ---------- name your company ---------- */
 const nameIn=$('nameIn');
 function nameCheck(){const v=nameIn.value.trim();$('nameOk').disabled=!v;$('nameCnt').textContent=nameIn.value.length+' / 20';}
-function openName(){nameIn.value=save.company;nameCheck();$('name').classList.remove('hide');nameIn.focus();}
+function openName(){$('co').open=false;nameIn.value='';nameCheck();$('name').classList.remove('hide');nameIn.focus();}
 function closeName(){$('name').classList.add('hide');showStart();}
-$('startCo').onclick=$('compBtn').onclick=openName;
+$('startCo').onclick=openName;
 $('nameBack').onclick=closeName;
 nameIn.oninput=nameCheck;
-$('nameForm').onsubmit=e=>{e.preventDefault();const v=nameIn.value.trim().replace(/\s+/g,' ');if(!v)return;save.company=v;localWrite();closeName();};
+$('nameForm').onsubmit=e=>{e.preventDefault();const v=nameIn.value.trim().replace(/\s+/g,' ');if(!v)return;
+  save.companies.push({id:save.companies.reduce((m,c)=>Math.max(m,c.id),0)+1,name:v,t:Date.now()});localWrite();closeName();$('co').open=true;};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('name').classList.contains('hide'))closeName();});
 
 /* ---------- renderer ---------- */
@@ -210,15 +258,19 @@ const ROOM={x0:-6,x1:9,z0:-5,z1:9,h:3.5};
 }
 
 /* ---------- desk ---------- */
-const DESK_Y=0.78;
+const DESK_Y=0.78,MON={x:-0.12,z:1.1,sw:0.98,sh:0.54,cy:1.24};let setMonitor;
 {const wood=shiny(0x3a2616,70),dark=mat(0x24160c),gold=shiny(0xf2c12e,90);
   S.add(bx(2.9,0.08,1.25,wood,0,DESK_Y-0.04,0.95),bx(2.74,0.68,0.06,dark,0,0.36,1.5),bx(0.06,0.7,1.1,dark,-1.36,0.35,0.95),bx(0.06,0.7,1.1,dark,1.36,0.35,0.95));
   S.add(bx(2.9,0.025,0.02,gold,0,DESK_Y-0.03,1.58),bx(0.9,0.03,0.02,gold,0,0.5,1.535));
   // monitor, seen from its back
-  const mx=-0.12,mz=1.1,body=shiny(0x363b47,40),bodyD=mat(0x22252e);
-  S.add(bx(0.36,0.025,0.24,bodyD,mx,DESK_Y+0.012,mz),bx(0.07,0.3,0.05,bodyD,mx,DESK_Y+0.16,mz+0.03));
-  S.add(bx(1.04,0.6,0.045,body,mx,DESK_Y+0.46,mz),bx(0.56,0.32,0.05,bodyD,mx,DESK_Y+0.44,mz+0.035),bx(0.09,0.09,0.01,gold,mx,DESK_Y+0.5,mz+0.066));
-  const screen=new THREE.Mesh(new THREE.PlaneGeometry(0.98,0.54),new THREE.MeshBasicMaterial({color:0xa9d6ff}));screen.rotation.y=Math.PI;screen.position.set(mx,DESK_Y+0.46,mz-0.024);S.add(screen);
+  const mx=MON.x,mz=MON.z,body=shiny(0x363b47,40),bodyD=mat(0x22252e);
+  const neck=bx(0.07,0.3,0.05,bodyD,mx,0,mz+0.03),panel=bx(1,1,0.045,body,mx,0,mz),bulge=bx(1,1,0.05,bodyD,mx,0,mz+0.035),logo=bx(0.09,0.09,0.01,gold,mx,0,mz+0.066);
+  const screen=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xa9d6ff}));screen.rotation.y=Math.PI;
+  S.add(bx(0.36,0.025,0.18,bodyD,mx,DESK_Y+0.012,mz+0.02),neck,panel,bulge,logo,screen);
+  // on a phone held upright the monitor stands upright too, so its picture stays large
+  setMonitor=up=>{const w=up?0.54:0.98,h=up?0.98:0.54,cy=DESK_Y+(up?0.66:0.46);Object.assign(MON,{sw:w,sh:h,cy});
+    panel.scale.set(w+0.06,h+0.06,0.045);panel.position.y=cy;bulge.scale.set(w*0.57,h*0.6,0.05);bulge.position.y=cy-0.02;logo.position.y=cy+0.04;
+    neck.scale.y=cy-h/2-DESK_Y+0.1;neck.position.y=DESK_Y+neck.scale.y/2;screen.scale.set(w,h,1);screen.position.set(mx,cy,mz-0.024);glow.position.y=cy;};
   // keyboard, mouse, phone, mug, cash and a nameplate facing the room
   S.add(bx(0.62,0.025,0.2,0x15171d,0,DESK_Y+0.013,0.62),bx(0.09,0.03,0.13,0x15171d,0.5,DESK_Y+0.015,0.64));
   S.add(bx(0.26,0.05,0.2,0x15171d,-1.0,DESK_Y+0.025,0.75),bx(0.07,0.05,0.2,0x2a2d36,-1.08,DESK_Y+0.07,0.75));
@@ -264,34 +316,103 @@ const torso=new THREE.Group(),head=new THREE.Group(),armL=new THREE.Group(),armR
     if(s>0)fore.add(bx(0.175,0.175,0.05,shiny(0xf2c12e,90),0,0,0.43));});
 }
 
+/* ---------- the other end of the penthouse: what the boss sees past his monitor ---------- */
+{const wall=mat(0x2a1a10),gold=shiny(0xf2c12e,90),steel=shiny(0x9aa1a9,90),steelD=shiny(0x5a6068,70);
+  S.add(bx(15,ROOM.h,0.2,wall,1.5,ROOM.h/2,8.9),bx(15,0.14,0.24,0x150d07,1.5,0.07,8.86));
+  for(let x=-5.5;x<=8.5;x+=1)S.add(bx(0.04,ROOM.h-0.3,0.03,gold,x,ROOM.h/2,8.79));
+  const strip=new THREE.MeshBasicMaterial({color:0xfff0c8});
+  for(let i=0;i<4;i++)S.add(bx(3,0.03,0.12,strip,-3.6+i*2.4,ROOM.h-0.02,7.6));
+  const wl=new THREE.PointLight(0xffd28a,0.9,11);wl.position.set(0,2.9,6.6);S.add(wl);
+  // the vault (for the boss it is to the left of his monitor)
+  const v=new THREE.Group();v.position.set(3.25,1.55,8.74);S.add(v);
+  const disc=(r,d,m,z)=>{const o=cyl(r,d,m,0,0,z);o.rotation.x=Math.PI/2;return o;};
+  v.add(bx(2.7,3,0.1,steelD,0,0,0.02),disc(1.18,0.16,steel,-0.08),disc(1.02,0.1,steelD,-0.16),disc(0.92,0.08,steel,-0.2),disc(0.16,0.2,gold,-0.3));
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const b=disc(0.06,0.06,gold,-0.2);b.position.x=Math.cos(a)*1.1;b.position.y=Math.sin(a)*1.1;v.add(b);}
+  const wheel=new THREE.Group();wheel.position.z=-0.34;v.add(wheel);
+  for(let i=0;i<3;i++){const sp=bx(0.9,0.07,0.05,gold);sp.rotation.z=i*Math.PI/3;wheel.add(sp);}
+  for(let i=0;i<6;i++){const a=i/6*Math.PI*2;wheel.add(bx(0.13,0.13,0.07,gold,Math.cos(a)*0.45,Math.sin(a)*0.45,0));}
+  v.add(bx(0.16,0.5,0.14,steelD,1.2,0.6,-0.1),bx(0.16,0.5,0.14,steelD,1.2,-0.6,-0.1));
+  // bookcase with books and trophies, on the other side
+  const bk=new THREE.Group();bk.position.set(-3.5,0,8.6);S.add(bk);
+  bk.add(bx(2.3,2.9,0.06,0x150d07,0,1.45,0.17),bx(0.08,2.9,0.4,0x3a2616,-1.15,1.45,0),bx(0.08,2.9,0.4,0x3a2616,1.15,1.45,0));
+  const cols=[0xc0262d,0x2fbf71,0x2a5db0,0xf4f4f4,0xffd23f,0x8e44ad,0x1b7a45,0xe07a2b];
+  for(let r=0;r<6;r++){const y=0.04+r*0.57;bk.add(bx(2.3,0.06,0.4,0x3a2616,0,y,0));if(r===5)break;
+    let x=-1.05;while(x<1){if(Math.random()<.16){bk.add(cyl(0.09,0.08,gold,x+0.12,y+0.07,-0.02),cyl(0.035,0.14,gold,x+0.12,y+0.18,-0.02),cyl(0.11,0.14,gold,x+0.12,y+0.31,-0.02));x+=0.3;}
+      else{const w=rnd(0.05,0.1),h=rnd(0.3,0.46);bk.add(bx(w,h,0.26,pick(cols),x+w/2,y+0.03+h/2,-0.02));x+=w+0.012;}}}
+  // lounge: sofa, low table with cash, a second plant
+  const so=new THREE.Group();so.position.set(-3.4,0,6.3);so.rotation.y=Math.PI;S.add(so);
+  so.add(bx(2.4,0.3,0.9,0x1b7a45,0,0.3,0),bx(2.4,0.6,0.22,0x1b7a45,0,0.62,-0.4),bx(0.24,0.5,0.9,0x166339,-1.2,0.45,0),bx(0.24,0.5,0.9,0x166339,1.2,0.45,0),bx(0.5,0.3,0.14,0xffd23f,-0.7,0.62,-0.22));
+  S.add(bx(1.1,0.06,0.6,0x15171d,3.3,0.42,6.4),bx(0.9,0.36,0.4,gold,3.3,0.2,6.4),bx(0.3,0.05,0.15,0x2f9a55,3.2,0.47,6.4),bx(0.3,0.05,0.15,0x3fae62,3.22,0.52,6.42));
+  const p2=new THREE.Group();p2.position.set(5.2,0,8.2);p2.add(cyl(0.34,0.6,0xe9e4d8,0,0.3,0));
+  for(let i=0;i<9;i++){const a=i/9*Math.PI*2,l=bx(0.16,rnd(0.9,1.5),0.05,i%2?0x2e8b57:0x3e9a52);l.position.set(Math.cos(a)*0.16,1.1,Math.sin(a)*0.16);l.rotation.set(Math.sin(a)*0.45,a,-Math.cos(a)*0.45);p2.add(l);}
+  S.add(p2);
+}
+/* the boss's own arms, as he sees them: only shown at the computer */
+const povArms=new THREE.Group();povArms.visible=false;S.add(povArms);
+// each arm hangs from its hand on the keyboard; the sleeve runs back and outwards to an elbow below the picture
+[-1,1].forEach(s=>{const a=new THREE.Group();a.position.set(s*0.19,DESK_Y+0.065,0.6);a.rotation.y=-s*0.55;
+  a.add(bx(0.13,0.12,0.8,SUIT,0,0,-0.55),bx(0.135,0.125,0.05,WHITE,0,0,-0.14),bx(0.13,0.07,0.16,SKIN,0,-0.015,-0.04));
+  if(s>0)a.add(bx(0.145,0.135,0.045,shiny(0xf2c12e,90),0,0,-0.2));povArms.add(a);});
+
 /* ---------- camera: from his front left, so the back of the monitor and his left side show ---------- */
 const CAM={x:3.5,y:2.15,z:4.9},LOOK=new THREE.Vector3(-0.15,1.12,0.1);
-let portrait=false,camK=1;
+let portrait=false,camK=1,mode='office',pcCo=null,rect=null;
 function resize(){
   const w=view.clientWidth,h=view.clientHeight,a=w/h;R.setSize(w,h,false);cam.aspect=a;portrait=a<0.9;
-  // keep at least the whole desk in view on narrow screens
-  const hf=38*Math.PI/180;cam.fov=Math.min(66,Math.max(40,2*Math.atan(Math.tan(hf/2)/a)*180/Math.PI));
-  LOOK.y=portrait?1.3:1.12;camK=portrait?1.18:1;cam.updateProjectionMatrix();
+  setMonitor(portrait);
+  if(mode==='pc'){
+    // At the computer: look straight at the screen from the boss's seat, through a long lens. The screen fills FR of the height
+    // (or 90% of the width), sits above the middle, and the desk with keyboard and hands shows below it.
+    const FR=portrait?0.6:0.55,UP=portrait?0.12:0.14,D=2.2;
+    let k=Math.min(FR/MON.sh,0.9*a/MON.sw);          // screen pixels per metre, as a share of the view height
+    cam.fov=2*Math.atan(0.5/(k*D))*180/Math.PI;
+    cam.position.set(MON.x,MON.cy-UP/k,MON.z-D);cam.rotation.set(0,Math.PI,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+    const p=(x,y)=>new THREE.Vector3(x,y,MON.z-0.024).project(cam),A=p(MON.x+MON.sw/2,MON.cy+MON.sh/2),B=p(MON.x-MON.sw/2,MON.cy-MON.sh/2);
+    const st=$('pcScreen').style;st.left=(A.x+1)/2*w+'px';st.top=(1-A.y)/2*h+'px';st.width=(B.x-A.x)/2*w+'px';st.height=(A.y-B.y)/2*h+'px';
+  }else{
+    // keep at least the whole desk in view on narrow screens
+    const hf=38*Math.PI/180;cam.fov=Math.min(66,Math.max(40,2*Math.atan(Math.tan(hf/2)/a)*180/Math.PI));
+    LOOK.y=portrait?1.3:1.12;camK=portrait?1.18:1;cam.updateProjectionMatrix();
+  }
 }
-addEventListener('resize',resize);resize();
+addEventListener('resize',resize);
+
+/* ---------- at the computer ---------- */
+function setMode(m){mode=m;const pc=m==='pc';
+  man.visible=chair.visible=!pc;povArms.visible=pc;
+  $('start').classList.toggle('hide',pc);$('pc').classList.toggle('hide',!pc);resize();}
+function fadeTo(f){const F=$('fade');F.classList.add('on');setTimeout(()=>{f();requestAnimationFrame(()=>F.classList.remove('on'));},240);}
+function pcClock(){$('pcClock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+function openPC(c){pcCo=c;$('co').open=false;
+  fadeTo(()=>{$('pcName').textContent=$('pcTitle').textContent=c.name;$('pcCash').textContent=fmtFull(save.cash);$('pcLvl').textContent=save.level;pcClock();setMode('pc');});}
+function closePC(){fadeTo(()=>{pcCo=null;setMode('office');showStart();});}
+$('pcBack').onclick=closePC;setInterval(pcClock,20000);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pc'&&$('name').classList.contains('hide'))closePC();});
+resize();
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function frame(ms){
   const t=ms/1000;
   if(!still){
-    cam.position.set(CAM.x*camK+Math.sin(t*0.22)*0.14,CAM.y+(camK-1)*1.2+Math.sin(t*0.31)*0.04,CAM.z*camK+Math.cos(t*0.22)*0.1);
-    torso.scale.y=1+Math.sin(t*1.6)*0.006;
-    // typing in bursts, with a look at the screen and now and then out over the room
-    const burst=Math.sin(t*0.7)>-0.3?1:0;
-    armL.userData.fore.rotation.x=burst*Math.max(0,Math.sin(t*17))*0.07;
-    armR.userData.fore.rotation.x=burst*Math.max(0,Math.sin(t*17+2.1))*0.07;
-    const look=Math.max(0,Math.sin(t*0.33)-0.8)*5;
-    head.rotation.y=look*0.5+Math.sin(t*0.9)*0.03;head.rotation.x=0.07-look*0.07;
-    chair.rotation.y=man.rotation.y=Math.sin(t*0.4)*0.02;
     glow.intensity=0.85+Math.sin(t*9)*0.04+Math.sin(t*2.3)*0.06;
     beacons.forEach(b=>b.visible=Math.sin(t*2.4+b.userData.p)>0);
-  }else cam.position.set(CAM.x*camK,CAM.y+(camK-1)*1.2,CAM.z*camK);
-  cam.lookAt(LOOK);
+  }
+  if(mode==='pc'){
+    if(!still)povArms.children.forEach((a,i)=>a.position.y=DESK_Y+0.065+(Math.sin(t*0.7)>-0.3?Math.max(0,Math.sin(t*17+i*2.1))*0.012:0));
+  }else{
+    if(!still){
+      cam.position.set(CAM.x*camK+Math.sin(t*0.22)*0.14,CAM.y+(camK-1)*1.2+Math.sin(t*0.31)*0.04,CAM.z*camK+Math.cos(t*0.22)*0.1);
+      torso.scale.y=1+Math.sin(t*1.6)*0.006;
+      // typing in bursts, with a look at the screen and now and then out over the room
+      const burst=Math.sin(t*0.7)>-0.3?1:0;
+      armL.userData.fore.rotation.x=burst*Math.max(0,Math.sin(t*17))*0.07;
+      armR.userData.fore.rotation.x=burst*Math.max(0,Math.sin(t*17+2.1))*0.07;
+      const look=Math.max(0,Math.sin(t*0.33)-0.8)*5;
+      head.rotation.y=look*0.5+Math.sin(t*0.9)*0.03;head.rotation.x=0.07-look*0.07;
+      chair.rotation.y=man.rotation.y=Math.sin(t*0.4)*0.02;
+    }else cam.position.set(CAM.x*camK,CAM.y+(camK-1)*1.2,CAM.z*camK);
+    cam.lookAt(LOOK);
+  }
   R.render(S,cam);
   requestAnimationFrame(frame);
 }
