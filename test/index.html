@@ -469,7 +469,7 @@ const MISSIONS=(()=>{
   return{id,list:[
     {t:'m1',n:m1[0],r:m1[1],lv:m1[0]>=2000?'Medium':'Easy',txt:'Run '+nf(m1[0])+' m in one run',u:'m'},
     {t:'mT',n:mT[0],r:mT[1],lv:'Easy',txt:'Run '+nf(mT[0])+' m in total',u:'m'},
-    {t:'c1',n:c1[0],r:c1[1],lv:c1[0]>=80000?'Hard':'Medium',txt:'Grab €'+nf(c1[0])+' in one run',u:'€'},
+    {t:'c1',n:c1[0],r:c1[1],lv:c1[0]>=80000?'Hard':'Medium',txt:'Grab '+fmt(c1[0])+' in one run',u:'€'},
     {t:'pu1',k:k1,n:p1[0],r:p1[1],lv:p1[2],txt:'Grab '+p1[0]+' '+PN[k1]+' in one run',u:''},
     {t:'puT',k:k2,n:pT[0],r:pT[1],lv:'Hard',txt:'Grab '+pT[0]+' '+PN[k2]+' in total',u:''}
   ]};
@@ -530,7 +530,8 @@ if(save.run>0){save.bank+=save.run;save.run=0;persist();} // buit van een run di
 const charIdx=()=>Math.max(0,CHARS.findIndex(c=>c.id===save.char));
 const bagIdx=()=>Math.max(0,BAGS.findIndex(b=>b.k===save.bag));
 const lighterIdx=()=>LIGHTERS.findIndex(l=>l.id===save.lighter);
-const fmt=n=>'€'+n.toLocaleString('en-US');
+function fmtFull(n){return '€'+n.toLocaleString('en-US');}
+function fmt(n){n=Math.floor(n);if(n>=1e6)return '€'+(Math.floor(n/1e4)/100)+'M';if(n>=1e3)return '€'+(Math.floor(n/100)/10)+'K';return '€'+n;}
 const hx=n=>'#'+n.toString(16).padStart(6,'0');
 
 /* ---------- renderer ---------- */
@@ -1246,7 +1247,7 @@ function msCheck(){const M=save.ms,dM=meters-msLastM;msLastM=meters;let ch=false
   if(ch)persist();}
 const HATS=50;
 function hatUI(){const n=Math.min(HATS,save.hats||0),full=n>=HATS,t=full?'Open your bag!':n+'/'+HATS;$('hatN').textContent=t;$('hatBtn').classList.toggle('full',full);$('hatBtn').disabled=!full;$('pHat').textContent='Santa hats: '+n+'/'+HATS+(full?' · open your bag in the main menu':'');}
-function showTotals(){hatUI();renderMissions();el.bank.textContent=fmt(save.bank);$('bestTxt').textContent=(save.nick?save.nick+(save.best?' · ':''):'')+(save.best?'Best run: '+fmt(save.best)+' · '+save.bestM+' m':'');}
+function showTotals(){hatUI();renderMissions();el.bank.textContent=fmtFull(save.bank);$('bestTxt').textContent=(save.nick?save.nick+(save.best?' · ':''):'')+(save.best?'Best run: '+fmt(save.best)+' · '+save.bestM+' m':'');}
 showTotals();
 // first start: ask for a nickname (only a nickname, no personal details)
 if(!save.nick){$('nick').classList.remove('hide');setTimeout(()=>$('nickIn').focus(),300);}
