@@ -68,8 +68,7 @@ button.mi:active{background:#26305a}
 #pcBack{position:absolute;left:14px;top:max(14px,env(safe-area-inset-top));font-size:16px;padding:12px 16px}
 /* the monitor's picture: an HTML layer laid exactly over the screen in the 3D scene; sizes follow the screen (cq units) */
 #pcScreen{position:absolute;container-type:size;overflow:hidden;pointer-events:auto;border-radius:4px;background:linear-gradient(160deg,#16204a,#0b0f1e 70%);box-shadow:0 0 40px rgba(143,196,255,.35)}
-.os{height:100%;display:flex;flex-direction:column;text-align:center;font-size:3.6cqmin}
-@container (max-aspect-ratio:1/1){.os{font-size:5.4cqmin}}
+.os{height:100%;display:flex;flex-direction:column;text-align:center;font-size:4.4cqmin}
 .osbar{display:flex;justify-content:space-between;align-items:center;gap:.6em;padding:.6em 1em;background:rgba(11,15,30,.85);font:700 1em/1 Rubik,sans-serif}
 .osbar b{color:var(--gold);font:400 1.05em/1 Bungee,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .osbody{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.9em;padding:1.1em}
@@ -267,10 +266,9 @@ const DESK_Y=0.78,MON={x:-0.12,z:1.1,sw:0.98,sh:0.54,cy:1.24};let setMonitor;
   const neck=bx(0.07,0.3,0.05,bodyD,mx,0,mz+0.03),panel=bx(1,1,0.045,body,mx,0,mz),bulge=bx(1,1,0.05,bodyD,mx,0,mz+0.035),logo=bx(0.09,0.09,0.01,gold,mx,0,mz+0.066);
   const screen=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xa9d6ff}));screen.rotation.y=Math.PI;
   S.add(bx(0.36,0.025,0.18,bodyD,mx,DESK_Y+0.012,mz+0.02),neck,panel,bulge,logo,screen);
-  // on a phone held upright the monitor stands upright too, so its picture stays large
   setMonitor=up=>{const w=up?0.54:0.98,h=up?0.98:0.54,cy=DESK_Y+(up?0.66:0.46);Object.assign(MON,{sw:w,sh:h,cy});
     panel.scale.set(w+0.06,h+0.06,0.045);panel.position.y=cy;bulge.scale.set(w*0.57,h*0.6,0.05);bulge.position.y=cy-0.02;logo.position.y=cy+0.04;
-    neck.scale.y=cy-h/2-DESK_Y+0.1;neck.position.y=DESK_Y+neck.scale.y/2;screen.scale.set(w,h,1);screen.position.set(mx,cy,mz-0.024);glow.position.y=cy;};
+    neck.scale.y=cy-h/2-DESK_Y+0.1;neck.position.y=DESK_Y+neck.scale.y/2;screen.scale.set(w,h,1);screen.position.set(mx,cy,mz-0.024);glow.position.y=cy;};setMonitor(false);
   // keyboard, mouse, phone, mug, cash and a nameplate facing the room
   S.add(bx(0.62,0.025,0.2,0x15171d,0,DESK_Y+0.013,0.62),bx(0.09,0.03,0.13,0x15171d,0.5,DESK_Y+0.015,0.64));
   S.add(bx(0.26,0.05,0.2,0x15171d,-1.0,DESK_Y+0.025,0.75),bx(0.07,0.05,0.2,0x2a2d36,-1.08,DESK_Y+0.07,0.75));
@@ -323,6 +321,13 @@ const torso=new THREE.Group(),head=new THREE.Group(),armL=new THREE.Group(),armR
   const strip=new THREE.MeshBasicMaterial({color:0xfff0c8});
   for(let i=0;i<4;i++)S.add(bx(3,0.03,0.12,strip,-3.6+i*2.4,ROOM.h-0.02,7.6));
   const wl=new THREE.PointLight(0xffd28a,0.9,11);wl.position.set(0,2.9,6.6);S.add(wl);
+  // a lit sign in the middle of the wall; on an upright phone it shows above the monitor
+  const sign=tex(512,160,(x,w,h)=>{x.fillStyle='#0b0f1e';x.fillRect(0,0,w,h);x.strokeStyle='#ffd23f';x.lineWidth=8;x.strokeRect(8,8,w-16,h-16);});
+  const drawSign=()=>{const x=sign.image.getContext('2d');x.fillStyle='#0b0f1e';x.fillRect(20,20,472,120);x.fillStyle='#ffd23f';x.font='64px Bungee,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CASH IS KING',256,84,440);sign.needsUpdate=true;};
+  drawSign();document.fonts&&document.fonts.load('64px Bungee').then(drawSign);
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(3,0.94),new THREE.MeshBasicMaterial({map:sign}));sg.rotation.y=Math.PI;sg.position.set(MON.x,2.5,8.76);S.add(sg);
+  // three pendant lamps over the lounge
+  for(let i=-1;i<2;i++)S.add(bx(0.02,0.7,0.02,0x0d0f18,MON.x+i*1.1,ROOM.h-0.35,5.2),cyl(0.2,0.2,gold,MON.x+i*1.1,ROOM.h-0.78,5.2),cyl(0.15,0.03,strip,MON.x+i*1.1,ROOM.h-0.895,5.2));
   // the vault (for the boss it is to the left of his monitor)
   const v=new THREE.Group();v.position.set(3.25,1.55,8.74);S.add(v);
   const disc=(r,d,m,z)=>{const o=cyl(r,d,m,0,0,z);o.rotation.x=Math.PI/2;return o;};
@@ -359,14 +364,14 @@ const CAM={x:3.5,y:2.15,z:4.9},LOOK=new THREE.Vector3(-0.15,1.12,0.1);
 let portrait=false,camK=1,mode='office',pcCo=null,rect=null;
 function resize(){
   const w=view.clientWidth,h=view.clientHeight,a=w/h;R.setSize(w,h,false);cam.aspect=a;portrait=a<0.9;
-  setMonitor(portrait);
   if(mode==='pc'){
     // At the computer: look straight at the screen from the boss's seat, through a long lens. The screen fills FR of the height
-    // (or 90% of the width), sits above the middle, and the desk with keyboard and hands shows below it.
-    const FR=portrait?0.6:0.55,UP=portrait?0.12:0.14,D=2.2;
-    let k=Math.min(FR/MON.sh,0.9*a/MON.sw);          // screen pixels per metre, as a share of the view height
+    // (or, on a narrow screen, nearly the whole width, which makes everything smaller), sits above the middle, and the desk with keyboard and hands shows below it.
+    const FR=0.55,UP=0.14,D=portrait?2.6:2.2;
+    let k=Math.min(FR/MON.sh,(portrait?0.88:0.9)*a/MON.sw);          // screen pixels per metre, as a share of the view height
     cam.fov=2*Math.atan(0.5/(k*D))*180/Math.PI;
-    cam.position.set(MON.x,MON.cy-UP/k,MON.z-D);cam.rotation.set(0,Math.PI,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+    // upright phone: from eye height, so the screen sits lower with the desk under it and the far wall above
+    cam.position.set(MON.x,portrait?1.47:MON.cy-UP/k,MON.z-D);cam.rotation.set(0,Math.PI,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();
     const p=(x,y)=>new THREE.Vector3(x,y,MON.z-0.024).project(cam),A=p(MON.x+MON.sw/2,MON.cy+MON.sh/2),B=p(MON.x-MON.sw/2,MON.cy-MON.sh/2);
     const st=$('pcScreen').style;st.left=(A.x+1)/2*w+'px';st.top=(1-A.y)/2*h+'px';st.width=(B.x-A.x)/2*w+'px';st.height=(A.y-B.y)/2*h+'px';
   }else{
