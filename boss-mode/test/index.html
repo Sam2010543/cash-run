@@ -54,6 +54,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .dd summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .dd>.mlist{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 24px));margin:8px 0 0;padding:8px;border-radius:16px;background:rgba(11,15,30,.94);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .mlist{display:flex;flex-direction:column;gap:6px;text-align:left}
+#co summary{background:var(--gold);color:var(--ink);font:18px/1 Bungee,sans-serif;text-decoration:none;padding:14px 20px;border-radius:14px;box-shadow:0 5px 0 #a8820c;min-width:220px}
+#co summary:active{transform:translateY(3px);box-shadow:0 2px 0 #a8820c}
+#co>.mlist{margin-top:12px}
 #coList{max-height:min(402px,calc(100vh - 250px));max-height:min(402px,calc(100dvh - 250px));overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:2px}
 .mi{flex:none;display:block;width:100%;border:0;color:#fff;text-align:left;background:#1a2140;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.3}
 button.mi{cursor:pointer}
@@ -97,12 +100,12 @@ button.mi:active{background:#26305a}
 
 <div id="start" class="screen">
   <div>
-    <div class="tops"><details id="co" class="dd"><summary id="coSum">Companies</summary><div class="mlist" id="coList"></div></details></div>
     <h1>BOSS MODE</h1>
     <div class="pills">
       <div class="total"><span>Total<br>cash</span><b id="bank">€0</b></div>
       <div class="total lvl"><span>Level</span><b id="lvl">1</b><div class="xp"><small id="xpTxt">0 / 100 XP</small><span class="bar"><i id="xpBar"></i></span></div></div>
     </div>
+    <div class="tops" style="margin:10px 0 0"><details id="co" class="dd"><summary id="coSum">Companies</summary><div class="mlist" id="coList"></div></details></div>
   </div>
   <div class="card"><div class="row"><button class="go" id="startCo">Start a company</button></div></div>
 </div>
