@@ -353,11 +353,14 @@ const torso=new THREE.Group(),head=new THREE.Group(),armL=new THREE.Group(),armR
   S.add(p2);
 }
 /* the boss's own arms, as he sees them: only shown at the computer */
-const povArms=new THREE.Group();povArms.visible=false;S.add(povArms);
-// each arm hangs from its hand on the keyboard; the sleeve runs back and outwards to an elbow below the picture
-[-1,1].forEach(s=>{const a=new THREE.Group();a.position.set(s*0.19,DESK_Y+0.065,0.6);a.rotation.y=-s*0.55;
-  a.add(bx(0.13,0.12,0.8,SUIT,0,0,-0.55),bx(0.135,0.125,0.05,WHITE,0,0,-0.14),bx(0.13,0.07,0.16,SKIN,0,-0.015,-0.04));
-  if(s>0)a.add(bx(0.145,0.135,0.045,shiny(0xf2c12e,90),0,0,-0.2));povArms.add(a);});
+const povArms=new THREE.Group();povArms.visible=false;povArms.position.x=-0.07;S.add(povArms);
+// each arm: the hand on the keyboard, a forearm running back and outwards to the elbow, and from there the upper arm straight back
+[-1,1].forEach(s=>{const w=new THREE.Group();w.position.y=DESK_Y+0.065;povArms.add(w);
+  const A=0.42,F=0.27,a=new THREE.Group();a.position.set(s*0.2,0,0.6);a.rotation.y=-s*A;w.add(a);
+  a.add(bx(0.13,0.12,F,SUIT,0,0,-0.12-F/2),bx(0.135,0.125,0.05,WHITE,0,0,-0.14),bx(0.13,0.07,0.16,SKIN,0,-0.015,-0.04));
+  if(s>0)a.add(bx(0.145,0.135,0.045,shiny(0xf2c12e,90),0,0,-0.2));
+  const ex=s*(0.2+Math.sin(A)*(0.12+F)),ez=0.6-Math.cos(A)*(0.12+F);
+  w.add(bx(0.14,0.13,0.14,SUIT,ex,0,ez),bx(0.13,0.12,0.7,SUIT,ex,0,ez-0.35));});
 
 /* ---------- camera: from his front left, so the back of the monitor and his left side show ---------- */
 const CAM={x:3.5,y:2.15,z:4.9},LOOK=new THREE.Vector3(-0.15,1.12,0.1);
