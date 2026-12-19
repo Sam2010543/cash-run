@@ -31,6 +31,24 @@ h1{font:clamp(46px,12vw,88px)/.95 Bungee,sans-serif;margin:0;color:var(--gold);t
 .lvl small{display:block;font-size:12px;opacity:.85;line-height:1.2}
 .lvl .bar{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:5px;overflow:hidden}
 .lvl .bar i{display:block;height:100%;width:0;background:var(--cash);transition:width .3s}
+.screen.center{justify-content:center;background:rgba(11,15,30,.82);pointer-events:auto;z-index:4}
+.card{width:100%;max-width:560px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sub{max-width:440px;margin:10px auto 0;font-size:16px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.go{font:26px/1 Bungee,sans-serif;padding:16px 38px;border:0;border-radius:16px;background:var(--cash);color:#fff;box-shadow:0 6px 0 #1b7a45;cursor:pointer;pointer-events:auto}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #1b7a45}
+.go:disabled{background:#3a3f55;color:#aab0c4;box-shadow:0 6px 0 #23273a;cursor:default;transform:none}
+.go2{font:20px/1 Bungee,sans-serif;padding:16px 24px;border:0;border-radius:16px;background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #a8820c;cursor:pointer;pointer-events:auto}
+.go2:active{transform:translateY(4px);box-shadow:0 2px 0 #a8820c}
+.go2.dark{background:#2a3150;color:#fff;box-shadow:0 6px 0 #151a30}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#start .card{padding-bottom:24px}
+.comp{display:inline-flex;align-items:center;gap:10px;margin-top:10px;border:0;background:rgba(11,15,30,.8);border-radius:16px;padding:10px 18px;color:#fff;cursor:pointer;pointer-events:auto;max-width:100%}
+.comp span{font-size:13px;opacity:.85;text-align:left;line-height:1.2}
+.comp b{font:clamp(18px,4.5vw,24px)/1.1 Bungee,sans-serif;color:var(--gold);font-weight:400;overflow-wrap:anywhere}
+#nameIn{display:block;width:100%;max-width:420px;margin:22px auto 6px;padding:16px;border:3px solid var(--gold);border-radius:16px;background:rgba(11,15,30,.9);color:#fff;font:clamp(20px,5.5vw,28px)/1.1 Bungee,sans-serif;text-align:center}
+#nameIn::placeholder{color:#7d86a8}
+.cnt{font-size:13px;opacity:.75;margin:0 0 18px}
 </style>
 </head>
 <body>
@@ -43,8 +61,19 @@ h1{font:clamp(46px,12vw,88px)/.95 Bungee,sans-serif;margin:0;color:var(--gold);t
       <div class="total"><span>Total<br>cash</span><b id="bank">€0</b></div>
       <div class="total lvl"><span>Level</span><b id="lvl">1</b><div class="xp"><small id="xpTxt">0 / 100 XP</small><span class="bar"><i id="xpBar"></i></span></div></div>
     </div>
+    <div><button class="comp hide" id="compBtn" aria-label="Change company name"><span>Your<br>company</span><b id="compName"></b></button></div>
   </div>
-  <div></div>
+  <div class="card"><div class="row"><button class="go" id="startCo">Start a company</button></div></div>
+</div>
+
+<div id="name" class="screen center hide">
+  <form class="card" id="nameForm" style="max-width:460px" autocomplete="off">
+    <h1 style="font-size:clamp(30px,8vw,48px)">NAME YOUR COMPANY</h1>
+    <p class="sub">Every empire starts with a name.</p>
+    <input id="nameIn" type="text" maxlength="20" placeholder="Company name" aria-label="Company name" enterkeyhint="done" autocapitalize="words" spellcheck="false">
+    <p class="cnt" id="nameCnt">0 / 20</p>
+    <div class="row"><button type="button" class="go2 dark" id="nameBack">Back</button><button type="submit" class="go" id="nameOk" disabled>Start</button></div>
+  </form>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -56,7 +85,7 @@ const $=id=>document.getElementById(id);
 // Under /test/ the file runs as a test copy: its own save and a TEST badge.
 const IS_TEST=/\/test\//.test(location.pathname),SAVE_KEY=IS_TEST?'bossmode-save-test':'bossmode-save';
 if(IS_TEST){const t=document.createElement('div');t.textContent='TEST';t.style.cssText='position:fixed;left:50%;top:max(6px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9;background:#e0302b;color:#fff;font:700 12px/1 Rubik,sans-serif;padding:5px 10px;border-radius:8px;pointer-events:none';document.body.appendChild(t);}
-let save={cash:0,level:1,xp:0};
+let save={cash:0,level:1,xp:0,company:''};
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s)save=Object.assign(save,s);}catch(e){}
 function localWrite(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 function fmtFull(n){return '€'+Math.floor(n).toLocaleString('en-US');}
@@ -67,8 +96,23 @@ function showStart(){
   const need=xpNeed(save.level);
   $('xpTxt').textContent=save.xp+' / '+need+' XP';
   $('xpBar').style.width=Math.min(100,save.xp/need*100)+'%';
+  // once the company exists its name takes the place of the start button; tapping the name renames it
+  $('compName').textContent=save.company;
+  $('compBtn').classList.toggle('hide',!save.company);
+  $('startCo').classList.toggle('hide',!!save.company);
 }
 showStart();
+
+/* ---------- name your company ---------- */
+const nameIn=$('nameIn');
+function nameCheck(){const v=nameIn.value.trim();$('nameOk').disabled=!v;$('nameCnt').textContent=nameIn.value.length+' / 20';}
+function openName(){nameIn.value=save.company;nameCheck();$('name').classList.remove('hide');nameIn.focus();}
+function closeName(){$('name').classList.add('hide');showStart();}
+$('startCo').onclick=$('compBtn').onclick=openName;
+$('nameBack').onclick=closeName;
+nameIn.oninput=nameCheck;
+$('nameForm').onsubmit=e=>{e.preventDefault();const v=nameIn.value.trim().replace(/\s+/g,' ');if(!v)return;save.company=v;localWrite();closeName();};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('name').classList.contains('hide'))closeName();});
 
 /* ---------- renderer ---------- */
 const view=$('view'),cv=$('c');
