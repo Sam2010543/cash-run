@@ -208,6 +208,8 @@ const torso=new THREE.Group(),head=new THREE.Group(),armL=new THREE.Group(),armR
   head.position.set(0,0.74,0);torso.add(head);
   head.add(bx(0.4,0.4,0.4,SKIN,0,0.2,0),bx(0.42,0.11,0.43,HAIR,0,0.41,-0.005),bx(0.42,0.3,0.07,HAIR,0,0.26,-0.185),bx(0.02,0.16,0.3,HAIR,-0.202,0.3,-0.06),bx(0.02,0.16,0.3,HAIR,0.202,0.3,-0.06));
   head.add(bx(0.07,0.06,0.02,0x1b1b1f,-0.1,0.24,0.2),bx(0.07,0.06,0.02,0x1b1b1f,0.1,0.24,0.2),bx(0.1,0.025,0.02,HAIR,-0.1,0.3,0.2),bx(0.1,0.025,0.02,HAIR,0.1,0.3,0.2),bx(0.04,0.1,0.06,SKIN,-0.21,0.2,0.02),bx(0.04,0.1,0.06,SKIN,0.21,0.2,0.02));
+  // nose and mouth
+  head.add(bx(0.07,0.11,0.06,0xd99f78,0,0.165,0.22),bx(0.16,0.03,0.02,0x8a3a32,0,0.075,0.2),bx(0.03,0.03,0.02,0x8a3a32,0.085,0.09,0.2));
   // arms: shoulder pivots, forearms reach for the keyboard. His left arm is at +x, the side the camera sees.
   [[armL,1],[armR,-1]].forEach(([a,s])=>{a.position.set(s*0.375,0.58,0);torso.add(a);
     const up=bx(0.17,0.42,0.2,SUIT,0,-0.16,0.06);up.rotation.x=-0.35;a.add(up);
