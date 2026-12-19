@@ -71,7 +71,19 @@ button.mi:active{background:#26305a}
 .os{height:100%;display:flex;flex-direction:column;text-align:center;font-size:4.4cqmin}
 .osbar{display:flex;justify-content:space-between;align-items:center;gap:.6em;padding:.6em 1em;background:rgba(11,15,30,.85);font:700 1em/1 Rubik,sans-serif}
 .osbar b{color:var(--gold);font:400 1.05em/1 Bungee,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.osbody{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.9em;padding:1.1em}
+.osbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:.8em;padding:1.6em 1.1em 1.1em}
+.osgo{margin-top:.5em;border:0;border-radius:.6em;padding:.55em 1.6em;background:var(--cash);color:#fff;font:400 1.7em/1 Bungee,sans-serif;box-shadow:0 .22em 0 #1b7a45;cursor:pointer}
+.osgo:active{transform:translateY(.15em);box-shadow:0 .07em 0 #1b7a45}
+.osback{border:0;border-radius:.5em;padding:.35em .7em;background:#2a3150;color:#fff;font:700 1em/1 Rubik,sans-serif;cursor:pointer}
+#osMenu{padding:.9em}
+.tiles{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.8em}
+.tile{position:relative;display:flex;align-items:center;gap:.9em;border:0;border-radius:.9em;padding:.6em 1em;background:#1a2140;color:#fff;text-align:left;cursor:pointer;box-shadow:0 .25em 0 #0d1126;overflow:hidden}
+.tile:active{transform:translateY(.15em);box-shadow:0 .1em 0 #0d1126}
+.tile svg{flex:none;height:70%;max-height:4.4em;aspect-ratio:1}
+.tile b{display:block;font:400 1.45em/1.05 Bungee,sans-serif;color:var(--gold)}
+.tile span{display:block;font-size:.9em;opacity:.85;line-height:1.2;margin-top:.25em}
+.tile i{position:absolute;right:.6em;top:.5em;font:700 .75em/1 Rubik,sans-serif;font-style:normal;background:var(--gold);color:var(--ink);border-radius:.5em;padding:.3em .5em;opacity:0;transition:opacity .2s}
+.tile.soon i{opacity:1}
 .osbody small{font-size:1em;opacity:.8}
 .osbody h2{margin:0;font:400 min(3em,10cqw)/1 Bungee,sans-serif;color:var(--gold);text-shadow:0 .07em 0 #1b7a45;overflow-wrap:anywhere}
 .ostats{display:flex;gap:.7em;flex-wrap:wrap;justify-content:center}
@@ -107,9 +119,16 @@ button.mi:active{background:#26305a}
 
 <div id="pc" class="hide">
   <div id="pcScreen"><div class="os">
-    <div class="osbar"><b id="pcName"></b><span id="pcClock"></span></div>
-    <div class="osbody"><small>Welcome back, boss</small><h2 id="pcTitle"></h2>
-      <div class="ostats"><div><span>Total cash</span><b id="pcCash"></b></div><div><span>Level</span><b id="pcLvl"></b></div></div></div>
+    <div class="osbar"><button class="osback hide" id="osBack">◂ Back</button><b id="pcName"></b><span id="pcClock"></span></div>
+    <div class="osbody" id="osHome"><small>Welcome back, boss</small><h2 id="pcTitle"></h2>
+      <div class="ostats"><div><span>Total cash</span><b id="pcCash"></b></div><div><span>Level</span><b id="pcLvl"></b></div></div>
+      <button class="osgo" id="osGo">Start</button></div>
+    <div class="osbody hide" id="osMenu"><div class="tiles">
+      <button class="tile"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 36 13v3H4v-3z" fill="#ffd23f"/><g fill="#f4f4f4"><rect x="7" y="18" width="5" height="13"/><rect x="17.5" y="18" width="5" height="13"/><rect x="28" y="18" width="5" height="13"/></g><rect x="4" y="32" width="32" height="4" fill="#ffd23f"/></svg><div><b>Bank</b><span>Save, borrow and earn interest</span></div><i>Coming soon</i></button>
+      <button class="tile"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#2a3150"><rect x="5" y="24" width="6" height="11"/><rect x="14" y="19" width="6" height="16"/><rect x="23" y="22" width="6" height="13"/><rect x="32" y="14" width="4" height="21"/></g><path d="M5 22 15 13l8 5L34 6" fill="none" stroke="#2fbf71" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 5h8v8z" fill="#2fbf71"/></svg><div><b>Stock Market</b><span>Buy low, sell high</span></div><i>Coming soon</i></button>
+      <button class="tile"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="5" width="17" height="31" fill="#9fb4c9"/><rect x="23" y="15" width="12" height="21" fill="#7f93aa"/><g fill="#ffd23f"><rect x="9" y="9" width="4" height="4"/><rect x="16" y="9" width="4" height="4"/><rect x="9" y="16" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/><rect x="9" y="23" width="4" height="4"/><rect x="26" y="19" width="4" height="4"/><rect x="26" y="26" width="4" height="4"/></g><rect x="15" y="29" width="5" height="7" fill="#0b0f1e"/></svg><div><b>Real Estate</b><span>Buy buildings, collect rent</span></div><i>Coming soon</i></button>
+      <button class="tile"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 7h18l8 10-17 18L3 17z" fill="#9fd0ff"/><path d="M11 7 3 17h34L29 7z" fill="#dff0ff"/><path d="M3 17h34M11 7l4 10 5 18 5-18 4-10M15 17l5-10 5 10" fill="none" stroke="#2a5db0" stroke-width="1.5" stroke-linejoin="round"/></svg><div><b>Luxury</b><span>Cars, yachts and jets</span></div><i>Coming soon</i></button>
+    </div></div>
   </div></div>
   <button class="go2 dark" id="pcBack">◂ Office</button>
 </div>
@@ -398,8 +417,12 @@ function setMode(m){mode=m;const pc=m==='pc';
 function fadeTo(f){const F=$('fade');F.classList.add('on');setTimeout(()=>{f();requestAnimationFrame(()=>F.classList.remove('on'));},240);}
 function pcClock(){$('pcClock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
 function openPC(c){pcCo=c;$('co').open=false;
-  fadeTo(()=>{$('pcName').textContent=$('pcTitle').textContent=c.name;$('pcCash').textContent=fmtFull(save.cash);$('pcLvl').textContent=save.level;pcClock();setMode('pc');});}
+  fadeTo(()=>{$('pcName').textContent=$('pcTitle').textContent=c.name;$('pcCash').textContent=fmtFull(save.cash);$('pcLvl').textContent=save.level;pcClock();osShow(false);setMode('pc');});}
 function closePC(){fadeTo(()=>{pcCo=null;setMode('office');showStart();});}
+// on the computer: the welcome page, and behind Start the menu with the four parts of the game
+function osShow(menu){$('osHome').classList.toggle('hide',menu);$('osMenu').classList.toggle('hide',!menu);$('osBack').classList.toggle('hide',!menu);}
+$('osGo').onclick=()=>osShow(true);$('osBack').onclick=()=>osShow(false);
+document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{t.classList.add('soon');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('soon'),1400);});
 $('pcBack').onclick=closePC;setInterval(pcClock,20000);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pc'&&$('name').classList.contains('hide'))closePC();});
 resize();
