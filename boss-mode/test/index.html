@@ -366,7 +366,6 @@ const DESK_Y=0.78,MON={x:-0.12,z:1.1,sw:0.98,sh:0.54,cy:1.24};let setMonitor;
   S.add(bx(0.62,0.025,0.2,0x15171d,0,DESK_Y+0.013,0.62),bx(0.09,0.03,0.13,0x15171d,0.5,DESK_Y+0.015,0.64));
   S.add(bx(0.26,0.05,0.2,0x15171d,-1.0,DESK_Y+0.025,0.75),bx(0.07,0.05,0.2,0x2a2d36,-1.08,DESK_Y+0.07,0.75));
   S.add(cyl(0.055,0.11,0xf4f4f4,0.95,DESK_Y+0.055,0.72),cyl(0.045,0.01,0x3a2010,0.95,DESK_Y+0.111,0.72));
-  for(let i=0;i<3;i++)S.add(bx(0.3,0.045,0.15,i%2?0x3fae62:0x2f9a55,0.92+i*0.01,DESK_Y+0.023+i*0.046,1.25),bx(0.06,0.047,0.152,0xf2c12e,0.92+i*0.01,DESK_Y+0.023+i*0.046,1.25));
   const plate=tex(256,64,(x,w,h)=>{x.fillStyle='#f2c12e';x.fillRect(0,0,w,h);x.fillStyle='#0b0f1e';x.font='40px Bungee,Rubik,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('THE BOSS',w/2,h/2+3);});
   const pm=new THREE.MeshBasicMaterial({map:plate}),np=new THREE.Mesh(BOX,[dark,dark,dark,dark,pm,dark]);np.scale.set(0.52,0.12,0.05);np.position.set(0.75,DESK_Y+0.06,1.48);np.rotation.x=-0.25;S.add(np);
   document.fonts&&document.fonts.load('40px Bungee').then(()=>{const c=plate.image,x=c.getContext('2d');x.fillStyle='#f2c12e';x.fillRect(0,0,256,64);x.fillStyle='#0b0f1e';x.font='40px Bungee,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('THE BOSS',128,35);plate.needsUpdate=true;});
@@ -460,6 +459,20 @@ const armParts=[];
 function setArms(up){armParts.forEach(({s,A,fore,elbow,upper})=>{const F=up?0.85:0.4;
   fore.scale.z=F;fore.position.z=-0.12-F/2;elbow.visible=upper.visible=!up;
   const ex=s*(0.2+Math.sin(A)*(0.12+F)),ez=0.6-Math.cos(A)*(0.12+F);elbow.position.set(ex,0,ez);upper.position.set(ex,0,ez-0.35);});}
+
+/* ---------- the cash pile: it grows with the total cash ----------
+   Nothing below 10,000. From there bundles stack up on the desk, two piles that are full at about a million.
+   From a million a heap builds up on the floor beside the desk, which is complete at about 100 million. */
+const pileDesk=[],pileFloor=[];let pileKey=-1;
+{const jit=i=>((i*7919)%13-6)/6; // a fixed bit of disorder per bundle
+  const bundle=(list,i,x,y,z,k)=>{const g=new THREE.Group();g.add(bx(0.3,0.045,0.15,i%2?0x3fae62:0x2f9a55),bx(0.06,0.047,0.152,0xf2c12e));
+    g.scale.setScalar(k);g.position.set(x+jit(i)*0.012*k,y,z+jit(i+5)*0.01*k);g.rotation.y=jit(i+3)*0.09;g.visible=false;S.add(g);list.push(g);};
+  for(let i=0;i<16;i++)bundle(pileDesk,i,1.06,DESK_Y+0.023+(i>>1)*0.046,i%2?1.02:1.24,1);
+  let i=0;for(let y=0;y<8;y++){const nx=Math.max(1,3-(y>>1)),nz=Math.max(1,6-(y>>1));
+    for(let a=0;a<nx;a++)for(let b=0;b<nz;b++)bundle(pileFloor,i++,2.25+(a-(nx-1)/2)*0.5,0.036+y*0.07,0.35+(b-(nz-1)/2)*0.25,1.55);}
+}
+function pileUpdate(){const L=save.cash>=1e4?Math.log10(save.cash):0,d=L?Math.min(16,1+Math.floor((L-4)/2*15)):0,f=L>6?Math.min(pileFloor.length,Math.floor((L-6)/2*pileFloor.length)):0;
+  if(d*1000+f===pileKey)return;pileKey=d*1000+f;pileDesk.forEach((g,i)=>g.visible=i<d);pileFloor.forEach((g,i)=>g.visible=i<f);}
 
 /* ---------- luxury: what the boss buys shows up around him ---------- */
 const luxObj=[];let jet=null;
@@ -645,7 +658,7 @@ resize();
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function frame(ms){
-  const t=ms/1000;
+  const t=ms/1000;pileUpdate();
   if(!still){
     glow.intensity=0.85+Math.sin(t*9)*0.04+Math.sin(t*2.3)*0.06;
     beacons.forEach(b=>b.visible=Math.sin(t*2.4+b.userData.p)>0);
