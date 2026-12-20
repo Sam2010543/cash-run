@@ -157,7 +157,7 @@ button.mi:active{background:#26305a}
   #start .total.lvl>span{width:100%}
   #start .lvl small{white-space:nowrap}
   #start .total span br{display:none}
-  #start .tops{grid-column:1/-1}
+  #start .tops{grid-column:1/-1;margin-top:-2px!important}
 }
 /* a phone held sideways: little height, so the title, pills and buttons shrink and leave the room in view */
 @media (max-height:500px){
@@ -166,7 +166,7 @@ button.mi:active{background:#26305a}
   .pills{margin-top:6px;gap:6px}
   .total{padding:5px 12px!important;border-radius:12px;gap:2px!important}.total b{font-size:17px}.total span{font-size:11px}
   .lvl .xp{width:90px}
-  .tops{margin-top:6px!important;margin-bottom:0}
+  .tops{margin-top:0!important;margin-bottom:0}
   #co summary{font-size:13px;padding:8px 14px;min-width:0;min-height:0;border-radius:10px;box-shadow:0 3px 0 #a8820c}
   #co>.mlist{margin-top:6px}
   #coList{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}
@@ -202,7 +202,7 @@ button.mi:active{background:#26305a}
       <div class="total"><span>Total <br>cash</span><b id="bank">€0</b></div>
       <div class="total lvl"><span>Level</span><b id="lvl">1</b><div class="xp"><small id="xpTxt">0 / 100 XP</small><span class="bar"><i id="xpBar"></i></span></div></div>
     </div>
-    <div class="tops" style="margin:10px 0 0"><details id="co" class="dd"><summary id="coSum">Companies</summary><div class="mlist" id="coList"></div></details></div>
+    <div class="tops" style="margin:6px 0 0"><details id="co" class="dd"><summary id="coSum">Companies</summary><div class="mlist" id="coList"></div></details></div>
   </div>
   <div class="card"><div class="row"><button class="go" id="startCo">Start a company</button></div></div>
 </div>
@@ -570,10 +570,20 @@ const luxObj=[];let jet=null;
   car.add(bx(0.2,0.07,0.5,0xd6221d,0,0.075,0),bx(0.18,0.06,0.22,0x1b1b1f,0,0.135,-0.03),bx(0.2,0.02,0.06,0xd6221d,0,0.13,-0.22));
   [[-0.1,0.15],[0.1,0.15],[-0.1,-0.15],[0.1,-0.15]].forEach(([x,z])=>{const w=cyl(0.045,0.04,0x0d0e12,x,0.045,z);w.rotation.z=Math.PI/2;car.add(w);});
   const yacht=new THREE.Group();yacht.position.set(0.62,1.215,0);yacht.rotation.y=Math.PI/2;yacht.scale.setScalar(2.0);disp.add(yacht);
-  yacht.add(bx(0.06,0.1,0.06,0x3a2616,0,0.05,-0.15),bx(0.06,0.1,0.06,0x3a2616,0,0.05,0.15),bx(0.16,0.09,0.62,0xf4f4f4,0,0.145,0),bx(0.16,0.03,0.62,0x2a5db0,0,0.1,0),bx(0.12,0.07,0.3,0xf4f4f4,0,0.225,-0.06),bx(0.1,0.05,0.16,0x9fd0ff,0,0.285,-0.08),bx(0.015,0.16,0.015,gold,0,0.34,-0.08));
+  yacht.add(bx(0.06,0.1,0.06,0x3a2616,0,0.05,-0.15),bx(0.06,0.1,0.06,0x3a2616,0,0.05,0.15),bx(0.16,0.09,0.62,0xf4f4f4,0,0.145,0),bx(0.164,0.03,0.624,0x2a5db0,0,0.085,0),bx(0.12,0.07,0.3,0xf4f4f4,0,0.225,-0.06),bx(0.1,0.05,0.16,0x9fd0ff,0,0.285,-0.08),bx(0.015,0.16,0.015,gold,0,0.34,-0.08));
   // a private jet that keeps passing over the skyline
-  jet=G();const wh=new THREE.MeshBasicMaterial({color:0xffffff,fog:false}),gd=new THREE.MeshBasicMaterial({color:0xffd23f,fog:false});
-  jet.add(bx(2.2,2.2,17,wh),bx(22,0.5,4.2,wh,0,-0.3,0.5),bx(7.5,0.4,2.4,wh,0,0.9,7.6),bx(0.5,3.6,2.8,gd,0,2.2,7.4),bx(1.3,1.3,3.4,gd,2.4,0.6,5.2),bx(1.3,1.3,3.4,gd,-2.4,0.6,5.2));
+  jet=G();{const jm=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:e,fog:false}),wh=jm(0xffffff,0.45),gy=jm(0xb9c0cc,0.35),gd=jm(0xffd23f,0.5),dk=jm(0x1a2238,0.2),J=(m,w,h,d,x,y,z,ry)=>{const b=bx(w,h,d,m,x,y,z);if(ry)b.rotation.y=ry;jet.add(b);};
+  // fuselage: the nose (towards -z) tapers in three steps, the tail lifts
+  J(wh,2.4,2.4,15,0,0,0.5);J(wh,1.9,1.9,2,0,-0.1,-7.8);J(wh,1.3,1.3,1.6,0,-0.25,-9.4);J(dk,0.8,0.8,1,0,-0.35,-10.5);
+  J(wh,1.8,1.8,3,0,0.35,9);J(gy,2.42,0.7,15,0,-0.9,0.5); // grey belly
+  J(dk,2.0,0.75,1.5,0,0.72,-7.6); // cockpit glass
+  for(let k=0;k<6;k++){J(dk,2.46,0.55,0.8,0,0.35,-4.6+k*1.7);} // cabin windows on both sides
+  J(gd,2.46,0.28,15,0,-0.3,0.5); // gold line along the body
+  // swept wings with upturned gold tips
+  [1,-1].forEach(sd=>{J(wh,11,0.4,3.6,sd*6.2,-0.7,2.2,-sd*0.42);J(gd,0.4,1.9,1.8,sd*11.6,0.1,4.7);
+    J(gy,1.5,1.5,4,sd*2.3,0.9,6.2);J(dk,1.2,1.2,0.4,sd*2.3,0.9,4.1); // engines on the tail
+    J(wh,4.4,0.3,1.9,sd*2.2,4.5,10.4,-sd*0.35);}); // T-tail
+  J(gd,0.5,4.6,3,0,2.4,9.6);}
   jet.scale.setScalar(1.7);
   luxObj.push(null,null,bull,car,yacht,jet,disp);
 }
@@ -786,7 +796,7 @@ function frame(ms){
   if(!still){
     glow.intensity=0.85+Math.sin(t*9)*0.04+Math.sin(t*2.3)*0.06;
     beacons.forEach(b=>b.visible=Math.sin(t*2.4+b.userData.p)>0);
-    if(jet.visible){const u=(t%26)/26;jet.position.set(-250+u*230,(portrait?4:11)+Math.sin(u*Math.PI)*5,-30-u*230);jet.rotation.y=Math.PI/4;}
+    if(jet.visible){const u=(t%26)/26;jet.position.set(-250+u*230,(portrait?4:6)+Math.sin(u*Math.PI)*4,-30-u*230);jet.rotation.y=-Math.PI/4;jet.rotation.z=-0.12;}
   }
   if(mode==='pc'){
     if(!still)povArms.children.forEach((a,i)=>a.position.y=DESK_Y+0.065+(Math.sin(t*0.7)>-0.3?Math.max(0,Math.sin(t*17+i*2.1))*0.012:0));
