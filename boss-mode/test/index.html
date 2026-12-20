@@ -461,15 +461,20 @@ function setArms(up){armParts.forEach(({s,A,fore,elbow,upper})=>{const F=up?0.85
   const ex=s*(0.2+Math.sin(A)*(0.12+F)),ez=0.6-Math.cos(A)*(0.12+F);elbow.position.set(ex,0,ez);upper.position.set(ex,0,ez-0.35);});}
 
 /* ---------- the cash pile: it grows with the total cash ----------
-   Nothing below 10,000. From there bundles stack up on the desk, two piles that are full at about a million.
-   From a million a heap builds up on the floor beside the desk, which is complete at about 100 million. */
+   Nothing below 10,000. From there bundles stack up at the end of the desk, two piles that are full at about a million.
+   From a million the money runs off the desk: bundles tip over the edge and a heap builds up on the floor against the side of the
+   desk, highest at the desk and sloping away from it. It is complete at about 100 million. */
 const pileDesk=[],pileFloor=[];let pileKey=-1;
 {const jit=i=>((i*7919)%13-6)/6; // a fixed bit of disorder per bundle
-  const bundle=(list,i,x,y,z,k)=>{const g=new THREE.Group();g.add(bx(0.3,0.045,0.15,i%2?0x3fae62:0x2f9a55),bx(0.06,0.047,0.152,0xf2c12e));
-    g.scale.setScalar(k);g.position.set(x+jit(i)*0.012*k,y,z+jit(i+5)*0.01*k);g.rotation.y=jit(i+3)*0.09;g.visible=false;S.add(g);list.push(g);};
-  for(let i=0;i<16;i++)bundle(pileDesk,i,1.06,DESK_Y+0.023+(i>>1)*0.046,i%2?1.02:1.24,1);
-  let i=0;for(let y=0;y<8;y++){const nx=Math.max(1,3-(y>>1)),nz=Math.max(1,6-(y>>1));
-    for(let a=0;a<nx;a++)for(let b=0;b<nz;b++)bundle(pileFloor,i++,2.25+(a-(nx-1)/2)*0.5,0.036+y*0.07,0.35+(b-(nz-1)/2)*0.25,1.55);}
+  const bundle=(list,i,x,y,z,k,ry,rz)=>{const g=new THREE.Group();g.add(bx(0.3,0.045,0.15,i%2?0x3fae62:0x2f9a55),bx(0.06,0.047,0.152,0xf2c12e));
+    g.scale.setScalar(k);g.position.set(x,y,z);g.rotation.set(0,ry,rz);g.visible=false;S.add(g);list.push(g);};
+  for(let i=0;i<16;i++)bundle(pileDesk,i,1.2+jit(i)*0.012,DESK_Y+0.023+(i>>1)*0.046,(i%2?0.72:0.96)+jit(i+5)*0.01,1,jit(i+3)*0.09,0);
+  // over the edge: three tipping on the corner of the desk top, three on their way down
+  [[1.4,DESK_Y+0.05,0.7,-0.5],[1.43,DESK_Y+0.03,0.98,-0.75],[1.41,DESK_Y+0.09,0.84,-0.35],[1.56,0.62,0.76,-1.2],[1.6,0.47,0.95,-1.45],[1.58,0.3,0.68,-1.0]]
+    .forEach(([x,y,z,rz],i)=>bundle(pileFloor,i,x,y,z,1.2,jit(i)*0.4,rz));
+  // the heap on the floor: columns of layers, the tallest against the desk
+  const slots=[];[10,6,3].forEach((H,c)=>{for(let y=0;y<H;y++){const nz=Math.max(2,5-Math.floor(y/3));for(let b=0;b<nz;b++)slots.push([y,c,b,nz]);}});
+  slots.sort((p,q)=>p[0]-q[0]||p[1]-q[1]).forEach(([y,c,b,nz],i)=>bundle(pileFloor,i,1.72+c*0.46+jit(i)*0.05,0.036+y*0.07,0.82+(b-(nz-1)/2)*0.25+jit(i+5)*0.03,1.55,jit(i+3)*0.35,-0.06-jit(i+1)*0.05));
 }
 function pileUpdate(){const L=save.cash>=1e4?Math.log10(save.cash):0,d=L?Math.min(16,1+Math.floor((L-4)/2*15)):0,f=L>6?Math.min(pileFloor.length,Math.floor((L-6)/2*pileFloor.length)):0;
   if(d*1000+f===pileKey)return;pileKey=d*1000+f;pileDesk.forEach((g,i)=>g.visible=i<d);pileFloor.forEach((g,i)=>g.visible=i<f);}
