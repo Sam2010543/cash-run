@@ -107,7 +107,20 @@ button.mi:active{background:#26305a}
 .bkb.alt{background:#2a3150;box-shadow:0 .2em 0 #151a30}
 .bkb:active{transform:translateY(.12em)}
 .bkb:disabled{background:#3a3f55;color:#8d93a8;box-shadow:0 .2em 0 #23273a;cursor:default;transform:none}
-#bkMsg{min-height:1.2em;font-size:.9em;font-weight:700;color:var(--gold);text-align:center}
+#bkMsg,#skMsg{min-height:1.2em;font-size:.9em;font-weight:700;color:var(--gold);text-align:center}
+#osStock{padding:.7em .9em .5em;gap:.45em;align-items:stretch}
+.sklist{flex:1;min-height:0;display:grid;grid-template-rows:repeat(5,1fr);gap:.35em}
+.skr{display:grid;grid-template-columns:2.1fr 1.1fr 1.25fr 1.5fr 2.3fr;align-items:center;gap:.6em;background:#1a2140;border-radius:.6em;padding:0 .6em;text-align:left;min-height:0}
+.skr .nm b{display:block;font:400 1.05em/1.05 Bungee,sans-serif;color:var(--gold)}
+.skr .nm span{display:block;font-size:.78em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skr svg{width:100%;height:70%;max-height:2.4em;display:block;overflow:visible}
+.skr .pr{text-align:right;line-height:1.1}
+.skr .pr b{display:block;font:700 1.05em/1.1 Rubik,sans-serif}
+.skr .pr span,.skr .ow span{font-size:.8em;font-weight:700}
+.skr .ow{line-height:1.1;font-size:.95em;font-weight:700}
+.skr .ow span{display:block}
+.up{color:#3ddc84}.dn{color:#ff6060}.fl{opacity:.6}
+.skr .bkb{padding:.5em .1em;font-size:.9em}
 .osbody small{font-size:1em;opacity:.8}
 .osbody h2{margin:0;font:400 min(3em,10cqw)/1 Bungee,sans-serif;color:var(--gold);text-shadow:0 .07em 0 #1b7a45;overflow-wrap:anywhere}
 .ostats{display:flex;gap:.7em;flex-wrap:wrap;justify-content:center}
@@ -149,7 +162,7 @@ button.mi:active{background:#26305a}
       <button class="osgo" id="osGo">Start</button></div>
     <div class="osbody hide" id="osMenu"><div class="tiles">
       <button class="tile" id="tBank"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 36 13v3H4v-3z" fill="#ffd23f"/><g fill="#f4f4f4"><rect x="7" y="18" width="5" height="13"/><rect x="17.5" y="18" width="5" height="13"/><rect x="28" y="18" width="5" height="13"/></g><rect x="4" y="32" width="32" height="4" fill="#ffd23f"/></svg><div><b>Bank</b><span>Save, borrow and earn interest</span></div></button>
-      <button class="tile"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#2a3150"><rect x="5" y="24" width="6" height="11"/><rect x="14" y="19" width="6" height="16"/><rect x="23" y="22" width="6" height="13"/><rect x="32" y="14" width="4" height="21"/></g><path d="M5 22 15 13l8 5L34 6" fill="none" stroke="#2fbf71" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 5h8v8z" fill="#2fbf71"/></svg><div><b>Stock Market</b><span>Buy low, sell high</span></div><i>Coming soon</i></button>
+      <button class="tile" id="tStock"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#2a3150"><rect x="5" y="24" width="6" height="11"/><rect x="14" y="19" width="6" height="16"/><rect x="23" y="22" width="6" height="13"/><rect x="32" y="14" width="4" height="21"/></g><path d="M5 22 15 13l8 5L34 6" fill="none" stroke="#2fbf71" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 5h8v8z" fill="#2fbf71"/></svg><div><b>Stock Market</b><span>Buy low, sell high</span></div></button>
       <button class="tile"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="5" width="17" height="31" fill="#9fb4c9"/><rect x="23" y="15" width="12" height="21" fill="#7f93aa"/><g fill="#ffd23f"><rect x="9" y="9" width="4" height="4"/><rect x="16" y="9" width="4" height="4"/><rect x="9" y="16" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/><rect x="9" y="23" width="4" height="4"/><rect x="26" y="19" width="4" height="4"/><rect x="26" y="26" width="4" height="4"/></g><rect x="15" y="29" width="5" height="7" fill="#0b0f1e"/></svg><div><b>Real Estate</b><span>Buy buildings, collect rent</span></div><i>Coming soon</i></button>
       <button class="tile"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 7h18l8 10-17 18L3 17z" fill="#9fd0ff"/><path d="M11 7 3 17h34L29 7z" fill="#dff0ff"/><path d="M3 17h34M11 7l4 10 5 18 5-18 4-10M15 17l5-10 5 10" fill="none" stroke="#2a5db0" stroke-width="1.5" stroke-linejoin="round"/></svg><div><b>Luxury</b><span>Cars, yachts and jets</span></div><i>Coming soon</i></button>
     </div></div>
@@ -161,6 +174,12 @@ button.mi:active{background:#26305a}
         <div class="bkc" id="bkLoanC"><h3>Loan</h3><b id="bkLoan"></b><small id="bkLoanI"></small><div class="bkrow"><button class="bkb" id="bkBor">Borrow</button><button class="bkb alt" id="bkRep">Repay</button></div></div>
       </div>
       <div id="bkMsg" aria-live="polite"></div>
+    </div>
+    <div class="osbody hide" id="osStock">
+      <div class="bktop"><div style="display:flex;gap:.4em"><div class="bkcash"><span>Cash</span><b id="skCash"></b></div><div class="bkcash"><span>Shares</span><b id="skWorth"></b></div></div>
+        <div class="chips" id="skChips"><small>Shares</small><button class="chip sel" data-a="1">1</button><button class="chip" data-a="10">10</button><button class="chip" data-a="100">100</button><button class="chip" data-a="max">Max</button></div></div>
+      <div class="sklist" id="skList"></div>
+      <div id="skMsg" aria-live="polite"></div>
     </div>
   </div></div>
   <button class="go2 dark" id="pcBack">◂ Office</button>
@@ -176,7 +195,7 @@ const $=id=>document.getElementById(id);
 // Under /test/ the file runs as a test copy: its own save and a TEST badge.
 const IS_TEST=/\/test\//.test(location.pathname),SAVE_KEY=IS_TEST?'bossmode-save-test':'bossmode-save';
 if(IS_TEST){const t=document.createElement('div');t.textContent='TEST';t.style.cssText='position:fixed;left:50%;top:max(6px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9;background:#e0302b;color:#fff;font:700 12px/1 Rubik,sans-serif;padding:5px 10px;border-radius:8px;pointer-events:none';document.body.appendChild(t);}
-let save={cash:0,level:1,xp:0,companies:[],sav:0,loan:0,bt:0};
+let save={cash:0,level:1,xp:0,companies:[],sav:0,loan:0,bt:0,own:[0,0,0,0,0],cost:[0,0,0,0,0]};
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s)save=Object.assign(save,s);}catch(e){}
 // an earlier test build kept one name; it becomes the first company in the list
 if(save.company){save.companies.push({id:1,name:save.company,t:Date.now()});}delete save.company;
@@ -188,7 +207,7 @@ function showStart(){
   $('bank').textContent=fmtFull(save.cash);
   $('lvl').textContent=save.level;
   const need=xpNeed(save.level);
-  $('xpTxt').textContent=save.xp+' / '+need+' XP';
+  $('xpTxt').textContent=Math.floor(save.xp)+' / '+need+' XP';
   $('xpBar').style.width=Math.min(100,save.xp/need*100)+'%';
   // the companies drop down at the top, built like the Cash Run scoreboard: one row per company, tap a row to sit down at its computer
   const n=save.companies.length,L=$('coList');L.textContent='';
@@ -455,11 +474,11 @@ function openPC(c){pcCo=c;$('co').open=false;
 function closePC(){fadeTo(()=>{pcCo=null;setMode('office');showStart();});}
 // on the computer: the welcome page, behind Start the menu with the four parts of the game, and behind each tile its own page
 let osView='home';
-function osShow(v){osView=v;[['home','osHome'],['menu','osMenu'],['bank','osBank']].forEach(([k,id])=>$(id).classList.toggle('hide',k!==v));
-  $('osBack').classList.toggle('hide',v==='home');$('pcName').textContent=v==='bank'?'Bank':pcCo?pcCo.name:'';
-  if(v==='bank'){bkSay('');bankShow();}else if(v==='home')$('pcCash').textContent=fmtFull(save.cash);}
-$('osGo').onclick=()=>osShow('menu');$('osBack').onclick=()=>osShow(osView==='bank'?'menu':'home');
-document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{if(t.id==='tBank')return osShow('bank');t.classList.add('soon');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('soon'),1400);});
+function osShow(v){osView=v;[['home','osHome'],['menu','osMenu'],['bank','osBank'],['stock','osStock']].forEach(([k,id])=>$(id).classList.toggle('hide',k!==v));
+  $('osBack').classList.toggle('hide',v==='home');$('pcName').textContent=v==='bank'?'Bank':v==='stock'?'Stock Market':pcCo?pcCo.name:'';
+  if(v==='bank'){bkSay('');bankShow();}else if(v==='stock'){skSay('');stockShow();}else if(v==='home'){$('pcCash').textContent=fmtFull(save.cash);$('pcLvl').textContent=save.level;}}
+$('osGo').onclick=()=>osShow('menu');$('osBack').onclick=()=>osShow(osView==='menu'?'home':'menu');
+document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{if(t.id==='tBank')return osShow('bank');if(t.id==='tStock')return osShow('stock');t.classList.add('soon');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('soon'),1400);});
 
 /* ---------- the bank ----------
    Savings earn interest and a loan costs interest, both counted per minute and added all the time, also while the game is closed
@@ -493,6 +512,58 @@ $('bkChips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{bkAmt=c.dataset
 accrue();
 let bkTicks=0;setInterval(()=>{accrue();if(mode==='pc'&&osView==='bank')bankShow();if(++bkTicks%10===0)localWrite();},1000);
 addEventListener('pagehide',()=>{accrue();localWrite();});
+
+/* ---------- experience ---------- */
+function addXp(v){save.xp+=v;let up=false;while(save.xp>=xpNeed(save.level)){save.xp-=xpNeed(save.level);save.level++;up=true;}return up;}
+
+/* ---------- the stock market ----------
+   Five made-up shares. A price is its base price times a fast swing plus a slow trend; both always pull back to zero, so a share
+   that is far below its usual price tends to recover: that is where buying low and selling high pays.
+   The prices follow the clock (a new price every TICK ms, worked out from the tick number), so they run on while the game is
+   closed and reloading the page cannot be used to fish for a better price.
+   Profit on a sale earns experience: 1 XP per XP_PER euro. */
+const STOCKS=[['GLDN','Golden Burger',24,.006],['SKYT','SkyTower Build',85,.010],['VOLT','Volt Motors',140,.014],['NOVA','Nova Tech',320,.020],['MOON','Moon Mining',8,.034]];
+const TICK=2000,K1=0.02,K2=0.002,HIST=40,XP_PER=100;
+function gauss(n,i,c){let h=Math.imul(n^0x9e3779b9,0x85ebca6b)^Math.imul(i*4+c+1,0xc2b2ae35);
+  const u=()=>{h=Math.imul(h^h>>>15,0x2c1b3c6d);h=Math.imul(h^h>>>12,0x297a2d39);h^=h>>>15;return ((h>>>0)+0.5)/4294967296;};
+  const a=u(),b=u();return Math.sqrt(-2*Math.log(a))*Math.cos(6.283185307*b);}
+const stk=STOCKS.map(()=>({x1:0,x2:0,p:0,h:[]}));let skN=0;
+function skStep(n){STOCKS.forEach(([, ,base,vol],i)=>{const q=stk[i];q.x1=(1-K1)*q.x1+vol*gauss(n,i,0);q.x2=(1-K2)*q.x2+vol*0.35*gauss(n,i,1);
+  q.p=Math.max(0.5,Math.round(base*Math.exp(q.x1+q.x2)*100)/100);q.h.push(q.p);if(q.h.length>HIST)q.h.shift();});}
+function skSync(){const n=Math.floor(Date.now()/TICK);
+  if(!skN||n-skN>HIST){ // (re)start: rebuild the state HIST ticks back from the past noise, then walk forward
+    const n0=n-HIST;STOCKS.forEach(([, , ,vol],i)=>{const q=stk[i];q.x1=q.x2=0;q.h=[];
+      for(let j=0,w=1;j<400;j++,w*=1-K1)q.x1+=w*vol*gauss(n0-j,i,0);
+      for(let j=0,w=1;j<3500;j++,w*=1-K2)q.x2+=w*vol*0.35*gauss(n0-j,i,1);});
+    skN=n0;}
+  let moved=false;while(skN<n){skStep(++skN);moved=true;}return moved;}
+let skAmt=1,skMsgT=0;
+function skSay(t){$('skMsg').textContent=t;clearTimeout(skMsgT);if(t)skMsgT=setTimeout(()=>$('skMsg').textContent='',2500);}
+const skBuyN=i=>Math.min(skAmt,Math.floor(save.cash/stk[i].p)),skSellN=i=>Math.min(skAmt,save.own[i]);
+const skRows=STOCKS.map(([tk,nm],i)=>{const r=document.createElement('div');r.className='skr';
+  r.innerHTML='<div class="nm"><b>'+tk+'</b><span>'+nm+'</span></div><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><div class="pr"><b></b><span></span></div><div class="ow"></div><div class="bkrow"><button class="bkb">Buy</button><button class="bkb alt">Sell</button></div>';
+  $('skList').appendChild(r);const [buy,sell]=r.querySelectorAll('button');buy.onclick=()=>stockDo(i,1);sell.onclick=()=>stockDo(i,-1);
+  return {line:r.querySelector('polyline'),pr:r.querySelector('.pr b'),ch:r.querySelector('.pr span'),ow:r.querySelector('.ow'),buy,sell};});
+const eur2=v=>'€'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function stockShow(){
+  let worth=0;
+  skRows.forEach((r,i)=>{const q=stk[i],h=q.h,lo=Math.min(...h),hi=Math.max(...h),sp=hi-lo||1,d=(q.p/h[0]-1)*100,cl=d>0.05?'up':d<-0.05?'dn':'fl';
+    r.line.setAttribute('points',h.map((v,j)=>(j/(HIST-1)*100).toFixed(1)+','+(28-(v-lo)/sp*26).toFixed(1)).join(' '));r.line.setAttribute('stroke',cl==='dn'?'#ff6060':'#3ddc84');
+    r.pr.textContent=eur2(q.p);r.ch.textContent=(d>0?'+':'')+d.toFixed(1)+'%';r.ch.className=cl;
+    const n=save.own[i],val=n*q.p,pl=val-save.cost[i];worth+=val;
+    r.ow.innerHTML=n?n.toLocaleString('en-US')+' owned<span class="'+(pl>=0?'up':'dn')+'">'+(pl>=0?'+':'−')+fmt(Math.abs(pl))+'</span>':'<span class="fl">none</span>';
+    r.buy.disabled=skBuyN(i)<1;r.sell.disabled=skSellN(i)<1;});
+  $('skCash').textContent=fmtFull(save.cash);$('skWorth').textContent=fmtFull(worth);
+}
+function stockDo(i,dir){skSync();const q=stk[i],tk=STOCKS[i][0];
+  if(dir>0){const n=skBuyN(i);if(n<1)return;save.cash-=n*q.p;save.own[i]+=n;save.cost[i]+=n*q.p;skSay('Bought '+n.toLocaleString('en-US')+' '+tk+' for '+fmtFull(n*q.p));}
+  else{const n=skSellN(i);if(n<1)return;const part=save.cost[i]*n/save.own[i],got=n*q.p,pl=got-part;
+    save.cash+=got;save.own[i]-=n;save.cost[i]=save.own[i]?save.cost[i]-part:0;
+    const up=pl>0&&addXp(pl/XP_PER);
+    skSay('Sold '+n.toLocaleString('en-US')+' '+tk+': '+(pl>=0?'profit ':'loss ')+fmtFull(Math.abs(pl))+(up?' · Level up!':''));}
+  localWrite();stockShow();}
+$('skChips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{skAmt=c.dataset.a==='max'?Infinity:+c.dataset.a;$('skChips').querySelectorAll('.chip').forEach(o=>o.classList.toggle('sel',o===c));stockShow();});
+skSync();setInterval(()=>{if(skSync()&&mode==='pc'&&osView==='stock')stockShow();},250);
 $('pcBack').onclick=closePC;setInterval(pcClock,20000);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pc'&&$('name').classList.contains('hide'))closePC();});
 resize();
