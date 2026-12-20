@@ -380,7 +380,9 @@ function tower(x,z,w,d,top){
   if(x>-45&&z>-45)continue;
   const dist=Math.hypot(x,z),w=rnd(12,28),d=rnd(12,28);
   // close to the penthouse the towers stay well below eye level, further away a few rise above the horizon
-  const top=dist<130?rnd(-90,-22):dist>280&&Math.random()<.22?rnd(8,44):rnd(-80,-2);
+  // the jet flies along the line x+z=-280: towers under that lane stay low, so it passes behind tall ones and never through one
+  const lane=Math.abs(x+z+280)/Math.SQRT2<44;
+  const top=dist<130?rnd(-90,-22):lane?rnd(-80,-12):dist>280&&Math.random()<.22?rnd(8,44):rnd(-80,-2);
   tower(x,z,w,d,top);n++;}}
 {const g=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),new THREE.MeshBasicMaterial({color:0x141733}));g.rotation.x=-Math.PI/2;g.position.set(-200,GROUND,-200);S.add(g);}
 
