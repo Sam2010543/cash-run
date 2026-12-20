@@ -85,8 +85,6 @@ button.mi:active{background:#26305a}
 .tile svg{flex:none;height:70%;max-height:4.4em;aspect-ratio:1}
 .tile b{display:block;font:400 1.45em/1.05 Bungee,sans-serif;color:var(--gold)}
 .tile span{display:block;font-size:.9em;opacity:.85;line-height:1.2;margin-top:.25em}
-.tile i{position:absolute;right:.6em;top:.5em;font:700 .75em/1 Rubik,sans-serif;font-style:normal;background:var(--gold);color:var(--ink);border-radius:.5em;padding:.3em .5em;opacity:0;transition:opacity .2s}
-.tile.soon i{opacity:1}
 #osBank{padding:.8em .9em;gap:.6em;align-items:stretch}
 .bktop{display:flex;justify-content:space-between;align-items:center;gap:.6em;flex-wrap:wrap}
 .bkcash{display:flex;align-items:baseline;gap:.5em;background:rgba(11,15,30,.8);border-radius:.7em;padding:.45em .9em}
@@ -119,6 +117,18 @@ button.mi:active{background:#26305a}
 .skr .pr span,.skr .ow span{font-size:.8em;font-weight:700}
 .skr .ow{line-height:1.1;font-size:.95em;font-weight:700}
 .skr .ow span{display:block}
+.cards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:.5em}
+.cd{display:flex;flex-direction:column;justify-content:space-between;gap:.15em;background:#1a2140;border-radius:.8em;padding:.5em .6em;text-align:left;min-height:0;overflow:hidden}
+.cd h3{margin:0;font:400 1.02em/1.05 Bungee,sans-serif;color:var(--gold)}
+.cd p{margin:0;font-size:.85em;line-height:1.25;font-weight:700}
+.cd p span{opacity:.75;font-weight:500}
+.cd .bkb{flex:none;width:100%;padding:.5em .1em;font-size:.9em}
+.cd.lock h3{color:#8d93a8}
+.cd.own{background:#173a2c}
+.rentb{border:0;border-radius:.55em;padding:.55em .9em;background:var(--gold);color:var(--ink);font:400 1em/1 Bungee,sans-serif;box-shadow:0 .2em 0 #a8820c;cursor:pointer}
+.rentb:disabled{background:#3a3f55;color:#8d93a8;box-shadow:0 .2em 0 #23273a;cursor:default}
+#osRe,#osLux{padding:.7em .9em .5em;gap:.45em;align-items:stretch}
+#reMsg,#lxMsg{min-height:1.2em;font-size:.9em;font-weight:700;color:var(--gold);text-align:center}
 .up{color:#3ddc84}.dn{color:#ff6060}.fl{opacity:.6}
 .skr .bkb{padding:.5em .1em;font-size:.9em}
 .osbody small{font-size:1em;opacity:.8}
@@ -163,8 +173,8 @@ button.mi:active{background:#26305a}
     <div class="osbody hide" id="osMenu"><div class="tiles">
       <button class="tile" id="tBank"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 36 13v3H4v-3z" fill="#ffd23f"/><g fill="#f4f4f4"><rect x="7" y="18" width="5" height="13"/><rect x="17.5" y="18" width="5" height="13"/><rect x="28" y="18" width="5" height="13"/></g><rect x="4" y="32" width="32" height="4" fill="#ffd23f"/></svg><div><b>Bank</b><span>Save, borrow and earn interest</span></div></button>
       <button class="tile" id="tStock"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#2a3150"><rect x="5" y="24" width="6" height="11"/><rect x="14" y="19" width="6" height="16"/><rect x="23" y="22" width="6" height="13"/><rect x="32" y="14" width="4" height="21"/></g><path d="M5 22 15 13l8 5L34 6" fill="none" stroke="#2fbf71" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 5h8v8z" fill="#2fbf71"/></svg><div><b>Stock Market</b><span>Buy low, sell high</span></div></button>
-      <button class="tile"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="5" width="17" height="31" fill="#9fb4c9"/><rect x="23" y="15" width="12" height="21" fill="#7f93aa"/><g fill="#ffd23f"><rect x="9" y="9" width="4" height="4"/><rect x="16" y="9" width="4" height="4"/><rect x="9" y="16" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/><rect x="9" y="23" width="4" height="4"/><rect x="26" y="19" width="4" height="4"/><rect x="26" y="26" width="4" height="4"/></g><rect x="15" y="29" width="5" height="7" fill="#0b0f1e"/></svg><div><b>Real Estate</b><span>Buy buildings, collect rent</span></div><i>Coming soon</i></button>
-      <button class="tile"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 7h18l8 10-17 18L3 17z" fill="#9fd0ff"/><path d="M11 7 3 17h34L29 7z" fill="#dff0ff"/><path d="M3 17h34M11 7l4 10 5 18 5-18 4-10M15 17l5-10 5 10" fill="none" stroke="#2a5db0" stroke-width="1.5" stroke-linejoin="round"/></svg><div><b>Luxury</b><span>Cars, yachts and jets</span></div><i>Coming soon</i></button>
+      <button class="tile" id="tRe"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="5" width="17" height="31" fill="#9fb4c9"/><rect x="23" y="15" width="12" height="21" fill="#7f93aa"/><g fill="#ffd23f"><rect x="9" y="9" width="4" height="4"/><rect x="16" y="9" width="4" height="4"/><rect x="9" y="16" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/><rect x="9" y="23" width="4" height="4"/><rect x="26" y="19" width="4" height="4"/><rect x="26" y="26" width="4" height="4"/></g><rect x="15" y="29" width="5" height="7" fill="#0b0f1e"/></svg><div><b>Real Estate</b><span>Buy buildings, collect rent</span></div></button>
+      <button class="tile" id="tLux"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 7h18l8 10-17 18L3 17z" fill="#9fd0ff"/><path d="M11 7 3 17h34L29 7z" fill="#dff0ff"/><path d="M3 17h34M11 7l4 10 5 18 5-18 4-10M15 17l5-10 5 10" fill="none" stroke="#2a5db0" stroke-width="1.5" stroke-linejoin="round"/></svg><div><b>Luxury</b><span>Cars, yachts and jets</span></div></button>
     </div></div>
     <div class="osbody hide" id="osBank">
       <div class="bktop"><div class="bkcash"><span>Cash</span><b id="bkCash"></b></div>
@@ -181,6 +191,17 @@ button.mi:active{background:#26305a}
       <div class="sklist" id="skList"></div>
       <div id="skMsg" aria-live="polite"></div>
     </div>
+    <div class="osbody hide" id="osRe">
+      <div class="bktop"><div class="bkcash"><span>Cash</span><b id="reCash"></b></div>
+        <div style="display:flex;gap:.4em;align-items:center"><div class="bkcash"><span>Rent</span><b id="reRent"></b><span id="reRate"></span></div><button class="rentb" id="reCollect">Collect</button></div></div>
+      <div class="cards" id="reList"></div>
+      <div id="reMsg" aria-live="polite"></div>
+    </div>
+    <div class="osbody hide" id="osLux">
+      <div class="bktop"><div class="bkcash"><span>Cash</span><b id="lxCash"></b></div><div class="bkcash"><span>Collection</span><b id="lxN"></b></div></div>
+      <div class="cards" id="lxList"></div>
+      <div id="lxMsg" aria-live="polite"></div>
+    </div>
   </div></div>
   <button class="go2 dark" id="pcBack">◂ Office</button>
 </div>
@@ -195,14 +216,14 @@ const $=id=>document.getElementById(id);
 // Under /test/ the file runs as a test copy: its own save and a TEST badge.
 const IS_TEST=/\/test\//.test(location.pathname),SAVE_KEY=IS_TEST?'bossmode-save-test':'bossmode-save';
 if(IS_TEST){const t=document.createElement('div');t.textContent='TEST';t.style.cssText='position:fixed;left:50%;top:max(6px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9;background:#e0302b;color:#fff;font:700 12px/1 Rubik,sans-serif;padding:5px 10px;border-radius:8px;pointer-events:none';document.body.appendChild(t);}
-let save={cash:0,level:1,xp:0,companies:[],sav:0,loan:0,bt:0,own:[0,0,0,0,0],cost:[0,0,0,0,0]};
+let save={cash:0,level:1,xp:0,companies:[],sav:0,loan:0,bt:0,own:[0,0,0,0,0],cost:[0,0,0,0,0],re:[0,0,0,0,0,0],rent:0,lux:[0,0,0,0,0,0]};
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s)save=Object.assign(save,s);}catch(e){}
 // an earlier test build kept one name; it becomes the first company in the list
 if(save.company){save.companies.push({id:1,name:save.company,t:Date.now()});}delete save.company;
 function localWrite(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 function fmtFull(n){return '€'+Math.floor(n).toLocaleString('en-US');}
 function fmt(n){n=Math.floor(n);if(n>=1e6)return '€'+(Math.floor(n/1e4)/100)+'M';if(n>=1e3)return '€'+(Math.floor(n/100)/10)+'K';return '€'+n;}
-const xpNeed=l=>100*l;
+const xpNeed=l=>100*l*l;
 function showStart(){
   $('bank').textContent=fmtFull(save.cash);
   $('lvl').textContent=save.level;
@@ -365,12 +386,13 @@ const chair=new THREE.Group();chair.position.set(0,0,-0.2);S.add(chair);
 
 /* ---------- the businessman: sits facing +z, behind the desk ---------- */
 const man=new THREE.Group();man.position.set(0,0,-0.17);S.add(man);
-const SUIT=0x2b3554,SUITD=0x1f2740,SKIN=0xe8b48c,HAIR=0x2a1a10,WHITE=0xf4f4f4;
+const SUIT=new THREE.MeshLambertMaterial({color:0x2b3554}),SUITD=new THREE.MeshLambertMaterial({color:0x1f2740}),TIE=new THREE.MeshLambertMaterial({color:0xc0262d}),SKIN=0xe8b48c,HAIR=0x2a1a10,WHITE=0xf4f4f4;
+const luxWatch=[]; // the gold watch, on the arm in both views: only worn once it is bought
 const torso=new THREE.Group(),head=new THREE.Group(),armL=new THREE.Group(),armR=new THREE.Group();
 { // legs under the desk
   [-1,1].forEach(s=>man.add(bx(0.21,0.18,0.56,SUITD,s*0.14,0.6,0.26),bx(0.19,0.46,0.19,SUITD,s*0.14,0.3,0.46),bx(0.2,0.1,0.32,0x15151a,s*0.14,0.05,0.52)));
   torso.position.set(0,0.66,0);man.add(torso);
-  torso.add(bx(0.58,0.66,0.32,SUIT,0,0.33,0),bx(0.2,0.52,0.02,WHITE,0,0.4,0.162),bx(0.075,0.42,0.02,0xc0262d,0,0.38,0.174),bx(0.1,0.07,0.025,0xa01f25,0,0.61,0.176));
+  torso.add(bx(0.58,0.66,0.32,SUIT,0,0.33,0),bx(0.2,0.52,0.02,WHITE,0,0.4,0.162),bx(0.075,0.42,0.02,TIE,0,0.38,0.174),bx(0.1,0.07,0.025,0xa01f25,0,0.61,0.176));
   [-1,1].forEach(s=>{const l=bx(0.1,0.46,0.022,SUITD,s*0.13,0.43,0.168);l.rotation.z=s*0.16;torso.add(l);torso.add(bx(0.14,0.07,0.03,WHITE,s*0.08,0.65,0.15));});
   torso.add(bx(0.05,0.05,0.02,0xf2c12e,0.19,0.44,0.164),bx(0.34,0.06,0.3,WHITE,0,0.68,-0.01),bx(0.17,0.1,0.17,SKIN,0,0.71,0));
   head.position.set(0,0.74,0);torso.add(head);
@@ -383,7 +405,7 @@ const torso=new THREE.Group(),head=new THREE.Group(),armL=new THREE.Group(),armR
     const up=bx(0.17,0.42,0.2,SUIT,0,-0.16,0.06);up.rotation.x=-0.35;a.add(up);
     const fore=new THREE.Group();fore.position.set(-s*0.04,-0.33,0.12);fore.rotation.y=-s*0.16;a.add(fore);a.userData.fore=fore;
     fore.add(bx(0.16,0.16,0.46,SUIT,0,0,0.23),bx(0.165,0.165,0.05,WHITE,0,0,0.48),bx(0.15,0.09,0.15,SKIN,0,-0.02,0.58));
-    if(s>0)fore.add(bx(0.175,0.175,0.05,shiny(0xf2c12e,90),0,0,0.43));});
+    if(s>0){const w=bx(0.175,0.175,0.05,shiny(0xf2c12e,90),0,0,0.43);fore.add(w);luxWatch.push(w);}});
 }
 
 /* ---------- the other end of the penthouse: what the boss sees past his monitor ---------- */
@@ -433,11 +455,30 @@ const armParts=[];
   const A=0.42,a=new THREE.Group();a.position.set(s*0.2,0,0.6);a.rotation.y=-s*A;w.add(a);
   const fore=bx(0.13,0.12,1,SUIT),elbow=bx(0.14,0.13,0.14,SUIT),upper=bx(0.13,0.12,0.7,SUIT);
   a.add(fore,bx(0.135,0.125,0.05,WHITE,0,0,-0.14),bx(0.13,0.07,0.16,SKIN,0,-0.015,-0.04));
-  if(s>0)a.add(bx(0.145,0.135,0.045,shiny(0xf2c12e,90),0,0,-0.2));
+  if(s>0){const w=bx(0.145,0.135,0.045,shiny(0xf2c12e,90),0,0,-0.2);a.add(w);luxWatch.push(w);}
   w.add(elbow,upper);armParts.push({s,A,fore,elbow,upper});});
 function setArms(up){armParts.forEach(({s,A,fore,elbow,upper})=>{const F=up?0.85:0.4;
   fore.scale.z=F;fore.position.z=-0.12-F/2;elbow.visible=upper.visible=!up;
   const ex=s*(0.2+Math.sin(A)*(0.12+F)),ez=0.6-Math.cos(A)*(0.12+F);elbow.position.set(ex,0,ez);upper.position.set(ex,0,ez-0.35);});}
+
+/* ---------- luxury: what the boss buys shows up around him ---------- */
+const luxObj=[];let jet=null;
+{const gold=shiny(0xf2c12e,95),G=()=>{const g=new THREE.Group();S.add(g);return g;};
+  // a gold bull on the desk
+  const bull=G();bull.position.set(-1.05,DESK_Y,1.3);bull.rotation.y=0.5;bull.scale.setScalar(0.7);
+  bull.add(bx(0.3,0.03,0.14,0x15171d,0,0.015,0),bx(0.24,0.12,0.1,gold,0,0.16,0),bx(0.09,0.1,0.09,gold,0.15,0.2,0),bx(0.03,0.03,0.2,gold,0.17,0.26,0),bx(0.03,0.045,0.03,gold,0.17,0.285,0.09),bx(0.03,0.045,0.03,gold,0.17,0.285,-0.09));
+  [[-0.09,0.03],[-0.09,-0.03],[0.09,0.03],[0.09,-0.03]].forEach(([x,z])=>bull.add(bx(0.035,0.08,0.03,gold,x,0.07,z)));
+  // scale models on the cabinet by the window: a red sports car and a white yacht
+  const car=G();car.position.set(-5.45,0.66,0.66);
+  car.add(bx(0.2,0.07,0.5,0xd6221d,0,0.075,0),bx(0.18,0.06,0.22,0x1b1b1f,0,0.135,-0.03),bx(0.2,0.02,0.06,0xd6221d,0,0.13,-0.22));
+  [[-0.1,0.15],[0.1,0.15],[-0.1,-0.15],[0.1,-0.15]].forEach(([x,z])=>{const w=cyl(0.045,0.04,0x0d0e12,x,0.045,z);w.rotation.z=Math.PI/2;car.add(w);});
+  const yacht=G();yacht.position.set(-5.45,0.66,-0.42);
+  yacht.add(bx(0.06,0.1,0.06,0x3a2616,0,0.05,-0.15),bx(0.06,0.1,0.06,0x3a2616,0,0.05,0.15),bx(0.16,0.09,0.62,0xf4f4f4,0,0.145,0),bx(0.16,0.03,0.62,0x2a5db0,0,0.1,0),bx(0.12,0.07,0.3,0xf4f4f4,0,0.225,-0.06),bx(0.1,0.05,0.16,0x9fd0ff,0,0.285,-0.08),bx(0.015,0.16,0.015,gold,0,0.34,-0.08));
+  // a private jet that keeps passing over the skyline
+  jet=G();const wh=new THREE.MeshBasicMaterial({color:0xffffff,fog:false}),gd=new THREE.MeshBasicMaterial({color:0xffd23f,fog:false});
+  jet.add(bx(2.2,2.2,17,wh),bx(22,0.5,4.2,wh,0,-0.3,0.5),bx(7.5,0.4,2.4,wh,0,0.9,7.6),bx(0.5,3.6,2.8,gd,0,2.2,7.4),bx(1.3,1.3,3.4,gd,2.4,0.6,5.2),bx(1.3,1.3,3.4,gd,-2.4,0.6,5.2));
+  luxObj.push(null,null,bull,car,yacht,jet);
+}
 
 /* ---------- camera: from his front left, so the back of the monitor and his left side show ---------- */
 const CAM={x:3.5,y:2.15,z:4.9},LOOK=new THREE.Vector3(-0.15,1.12,0.1);
@@ -474,20 +515,26 @@ function openPC(c){pcCo=c;$('co').open=false;
 function closePC(){fadeTo(()=>{pcCo=null;setMode('office');showStart();});}
 // on the computer: the welcome page, behind Start the menu with the four parts of the game, and behind each tile its own page
 let osView='home';
-function osShow(v){osView=v;[['home','osHome'],['menu','osMenu'],['bank','osBank'],['stock','osStock']].forEach(([k,id])=>$(id).classList.toggle('hide',k!==v));
-  $('osBack').classList.toggle('hide',v==='home');$('pcName').textContent=v==='bank'?'Bank':v==='stock'?'Stock Market':pcCo?pcCo.name:'';
-  if(v==='bank'){bkSay('');bankShow();}else if(v==='stock'){skSay('');stockShow();}else if(v==='home'){$('pcCash').textContent=fmtFull(save.cash);$('pcLvl').textContent=save.level;}}
+function osShow(v){osView=v;[['home','osHome'],['menu','osMenu'],['bank','osBank'],['stock','osStock'],['re','osRe'],['lux','osLux']].forEach(([k,id])=>$(id).classList.toggle('hide',k!==v));
+  $('osBack').classList.toggle('hide',v==='home');$('pcName').textContent={bank:'Bank',stock:'Stock Market',re:'Real Estate',lux:'Luxury'}[v]||(pcCo?pcCo.name:'');
+  if(v==='bank'){bkSay('');bankShow();}else if(v==='stock'){skSay('');stockShow();}else if(v==='re'){reSay('');reShow();}else if(v==='lux'){lxSay('');luxShow();}else if(v==='home'){$('pcCash').textContent=fmtFull(save.cash);$('pcLvl').textContent=save.level;}}
 $('osGo').onclick=()=>osShow('menu');$('osBack').onclick=()=>osShow(osView==='menu'?'home':'menu');
-document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{if(t.id==='tBank')return osShow('bank');if(t.id==='tStock')return osShow('stock');t.classList.add('soon');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('soon'),1400);});
+[['tBank','bank'],['tStock','stock'],['tRe','re'],['tLux','lux']].forEach(([id,v])=>$(id).onclick=()=>osShow(v));
 
 /* ---------- the bank ----------
    Savings earn interest and a loan costs interest, both counted per minute and added all the time, also while the game is closed
    (at most OFFLINE_MAX minutes per absence). A loan costs twice what savings earn, so borrowing to save never pays.
    The most you can owe is CREDIT per level. */
+/* ---------- real estate ----------
+   Buildings pay rent every minute into a rent box that has to be collected; the box holds at most OFFLINE_MAX minutes of rent.
+   Each further building of a kind costs RE_UP times the one before. Bigger buildings need a higher level. Collected rent earns XP. */
+const RE=[['Garage Box',5e3,28,1],['Studio Flat',25e3,150,1],['Family House',120e3,750,2],['Corner Shop',500e3,3300,3],['Office Block',2.5e6,17e3,5],['Skyscraper',15e6,110e3,8]],RE_UP=1.15;
+const rePrice=i=>Math.round(RE[i][1]*Math.pow(RE_UP,save.re[i]));
+function rentRate(){return RE.reduce((t,r,i)=>t+r[2]*save.re[i],0);}
 const R_SAV=0.001,R_LOAN=0.002,CREDIT=10000,OFFLINE_MAX=240;
 const creditLimit=()=>CREDIT*save.level;
 function accrue(){const now=Date.now(),dt=Math.min(OFFLINE_MAX,(now-(save.bt||now))/60000);save.bt=now;
-  if(dt>0){save.sav*=Math.pow(1+R_SAV,dt);save.loan*=Math.pow(1+R_LOAN,dt);}}
+  if(dt>0){save.sav*=Math.pow(1+R_SAV,dt);save.loan*=Math.pow(1+R_LOAN,dt);const r=rentRate();save.rent=Math.min(r*OFFLINE_MAX,save.rent+r*dt);}}
 let bkAmt=1000,bkMsgT=0;
 function bkSay(t){$('bkMsg').textContent=t;clearTimeout(bkMsgT);if(t)bkMsgT=setTimeout(()=>$('bkMsg').textContent='',2500);}
 const bkRoom=()=>Math.max(0,creditLimit()-save.loan);
@@ -510,8 +557,36 @@ function bankDo(k){accrue();const a=bkCan[k]();if(a<0.01)return;
 [['bkDep','dep'],['bkWd','wd'],['bkBor','bor'],['bkRep','rep']].forEach(([id,k])=>$(id).onclick=()=>bankDo(k));
 $('bkChips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{bkAmt=c.dataset.a==='max'?Infinity:+c.dataset.a;$('bkChips').querySelectorAll('.chip').forEach(o=>o.classList.toggle('sel',o===c));bankShow();});
 accrue();
-let bkTicks=0;setInterval(()=>{accrue();if(mode==='pc'&&osView==='bank')bankShow();if(++bkTicks%10===0)localWrite();},1000);
+let bkTicks=0;setInterval(()=>{accrue();if(mode==='pc'&&osView==='bank')bankShow();if(mode==='pc'&&osView==='re')reShow();if(++bkTicks%10===0)localWrite();},1000);
 addEventListener('pagehide',()=>{accrue();localWrite();});
+
+let reMsgT=0;function reSay(t){$('reMsg').textContent=t;clearTimeout(reMsgT);if(t)reMsgT=setTimeout(()=>$('reMsg').textContent='',2500);}
+const reCards=RE.map(([nm],i)=>{const c=document.createElement('div');c.className='cd';c.innerHTML='<h3>'+nm+'</h3><p></p><p></p><button class="bkb"></button>';
+  $('reList').appendChild(c);const [a,b]=c.querySelectorAll('p'),btn=c.querySelector('button');btn.onclick=()=>reBuy(i);return {c,a,b,btn};});
+function reShow(){
+  $('reCash').textContent=fmtFull(save.cash);$('reRent').textContent=fmtFull(save.rent);const rate=rentRate();
+  $('reRate').textContent=rate?(save.rent>=rate*OFFLINE_MAX?'full':'+'+fmt(rate)+'/min'):'';$('reCollect').disabled=save.rent<1;
+  reCards.forEach((k,i)=>{const [,,rent,lvl]=RE[i],lock=save.level<lvl,pr=rePrice(i);
+    k.c.classList.toggle('lock',lock);k.a.innerHTML='+'+fmt(rent)+'<span> a minute</span>';k.b.innerHTML='<span>Owned </span>'+save.re[i];
+    k.btn.textContent=lock?'Level '+lvl:'Buy '+fmt(pr);k.btn.disabled=lock||save.cash<pr;});
+}
+function reBuy(i){accrue();const pr=rePrice(i);if(save.level<RE[i][3]||save.cash<pr)return;save.cash-=pr;save.re[i]++;reSay('Bought a '+RE[i][0]+' for '+fmtFull(pr));localWrite();reShow();}
+$('reCollect').onclick=()=>{accrue();const a=Math.floor(save.rent);if(a<1)return;save.rent-=a;save.cash+=a;const up=addXp(a/XP_PER);reSay('Collected '+fmtFull(a)+' rent'+(up?' · Level up!':''));localWrite();reShow();};
+
+/* ---------- luxury ----------
+   Six things to own, each bought once. They cost money, give experience, and show up around the boss. */
+const LUX=[['Gold Watch',10e3,50,'On your wrist'],['Designer Suit',75e3,150,'A new look'],['Gold Bull',400e3,400,'On your desk'],['Sports Car',2e6,1000,'Model by the window'],['Yacht',12e6,2500,'Model by the window'],['Private Jet',60e6,6000,'Flies past the skyline']];
+function luxApply(){const L=save.lux;luxWatch.forEach(w=>w.visible=!!L[0]);
+  SUIT.color.setHex(L[1]?0x6b1730:0x2b3554);SUITD.color.setHex(L[1]?0x4d0f22:0x1f2740);TIE.color.setHex(L[1]?0xf2c12e:0xc0262d);
+  luxObj.forEach((o,i)=>{if(o)o.visible=!!L[i];});}
+let lxMsgT=0;function lxSay(t){$('lxMsg').textContent=t;clearTimeout(lxMsgT);if(t)lxMsgT=setTimeout(()=>$('lxMsg').textContent='',3000);}
+const lxCards=LUX.map(([nm,pr,xp,where],i)=>{const c=document.createElement('div');c.className='cd';c.innerHTML='<h3>'+nm+'</h3><p>+'+xp.toLocaleString('en-US')+' XP</p><p><span>'+where+'</span></p><button class="bkb"></button>';
+  $('lxList').appendChild(c);const btn=c.querySelector('button');btn.onclick=()=>luxBuy(i);return {c,btn};});
+function luxShow(){$('lxCash').textContent=fmtFull(save.cash);$('lxN').textContent=save.lux.filter(Boolean).length+' / '+LUX.length;
+  lxCards.forEach((k,i)=>{const own=!!save.lux[i];k.c.classList.toggle('own',own);k.btn.textContent=own?'Owned':'Buy '+fmt(LUX[i][1]);k.btn.disabled=own||save.cash<LUX[i][1];});}
+function luxBuy(i){const [nm,pr,xp]=LUX[i];if(save.lux[i]||save.cash<pr)return;save.cash-=pr;save.lux[i]=1;const up=addXp(xp);luxApply();
+  lxSay('Bought: '+nm+' · +'+xp.toLocaleString('en-US')+' XP'+(up?' · Level up!':''));localWrite();luxShow();}
+luxApply();
 
 /* ---------- experience ---------- */
 function addXp(v){save.xp+=v;let up=false;while(save.xp>=xpNeed(save.level)){save.xp-=xpNeed(save.level);save.level++;up=true;}return up;}
@@ -574,6 +649,7 @@ function frame(ms){
   if(!still){
     glow.intensity=0.85+Math.sin(t*9)*0.04+Math.sin(t*2.3)*0.06;
     beacons.forEach(b=>b.visible=Math.sin(t*2.4+b.userData.p)>0);
+    if(jet.visible){const u=(t%26)/26;jet.position.set(-250+u*230,13+Math.sin(u*Math.PI)*5,-30-u*230);jet.rotation.y=Math.PI/4;}
   }
   if(mode==='pc'){
     if(!still)povArms.children.forEach((a,i)=>a.position.y=DESK_Y+0.065+(Math.sin(t*0.7)>-0.3?Math.max(0,Math.sin(t*17+i*2.1))*0.012:0));
