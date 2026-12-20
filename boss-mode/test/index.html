@@ -796,7 +796,9 @@ function frame(ms){
   if(!still){
     glow.intensity=0.85+Math.sin(t*9)*0.04+Math.sin(t*2.3)*0.06;
     beacons.forEach(b=>b.visible=Math.sin(t*2.4+b.userData.p)>0);
-    if(jet.visible){const u=(t%26)/26;jet.position.set(-250+u*230,(portrait?4:6)+Math.sin(u*Math.PI)*4,-30-u*230);jet.rotation.y=-Math.PI/4;jet.rotation.z=-0.12;}
+    if(jet.visible){ // the jet crosses the skyline, leaves the view completely, turns out of sight and flies back
+      const T=34,ph=(t%(2*T))/T,back=ph>1,u=-0.2+(back?2-ph:ph)*1.5;
+      jet.position.set(-250+u*230,(portrait?4:6)+Math.sin(Math.max(0,Math.min(1,u))*Math.PI)*4,-30-u*230);jet.rotation.y=back?Math.PI*3/4:-Math.PI/4;jet.rotation.z=back?0.12:-0.12;}
   }
   if(mode==='pc'){
     if(!still)povArms.children.forEach((a,i)=>a.position.y=DESK_Y+0.065+(Math.sin(t*0.7)>-0.3?Math.max(0,Math.sin(t*17+i*2.1))*0.012:0));
