@@ -124,7 +124,48 @@ button.mi:active{background:#26305a}
 .cd p span{opacity:.75;font-weight:500}
 .cd .bkb{flex:none;width:100%;padding:.5em .1em;font-size:.9em}
 .cd.lock h3{color:#8d93a8}
-.cd.own{background:#173a2c}
+.cd.own{box-shadow:inset 0 0 0 .12em var(--gold)}
+.sws{display:flex;gap:.3em}
+.sw{flex:1;height:1.9em;border:.14em solid rgba(255,255,255,.25);border-radius:.45em;cursor:pointer;padding:0}
+.sw.sel{border-color:var(--gold);box-shadow:0 0 0 .1em var(--gold)}
+.skr{cursor:pointer}
+.skr .nm b::after{content:' ›';color:#fff;opacity:.6}
+#osShare{padding:.7em .9em .6em;gap:.5em;align-items:stretch}
+.shname b{display:block;font:400 1.9em/1 Bungee,sans-serif;color:var(--gold);text-align:left}
+.shname span{display:block;font-size:.95em;opacity:.85;text-align:left}
+.shpr{text-align:right}
+.shpr b{display:block;font:700 1.9em/1 Rubik,sans-serif}
+.shpr span{font-size:.95em;font-weight:700}
+.shchart{position:relative;flex:1;min-height:0;background:#141a36;border-radius:.8em;overflow:hidden}
+.shchart svg{position:absolute;inset:0;width:100%;height:100%}
+.shchart i{position:absolute;left:.6em;font:700 .8em/1 Rubik,sans-serif;font-style:normal;opacity:.75}
+#shHi{top:.4em}#shLo{bottom:.4em}
+.shown{text-align:left;font-size:.95em;font-weight:700;line-height:1.3}
+#shMsg{min-height:1.2em;font-size:.9em;font-weight:700;color:var(--gold);text-align:center}
+#ordIn{display:block;width:100%;max-width:420px;margin:16px auto 10px;padding:14px;border:3px solid var(--gold);border-radius:16px;background:rgba(11,15,30,.9);color:#fff;font:clamp(20px,5.5vw,28px)/1.1 Bungee,sans-serif;text-align:center}
+#ordIn::placeholder{color:#7d86a8;font-size:.7em}
+.och{border:0;border-radius:12px;padding:10px 16px;min-width:56px;background:#2a3150;color:#fff;font:700 16px/1 Rubik,sans-serif;cursor:pointer}
+.och.sel{background:var(--gold);color:var(--ink)}
+.osum{margin:14px 0 2px;font:clamp(17px,4.6vw,22px)/1.2 Bungee,sans-serif;color:var(--gold);min-height:1.2em}
+/* a phone held sideways: little height, so the title, pills and buttons shrink and leave the room in view */
+@media (max-height:500px){
+  .screen{padding:8px 12px}
+  h1{font-size:28px!important;margin-top:16px;text-shadow:0 3px 0 #1b7a45,0 8px 16px rgba(0,0,0,.45)}
+  .pills{margin-top:6px;gap:6px}
+  .total{padding:5px 12px;border-radius:12px;gap:8px}.total b{font-size:17px}.total span{font-size:11px}
+  .lvl .xp{width:90px}
+  .tops{margin-top:6px!important;margin-bottom:0}
+  #co summary{font-size:13px;padding:8px 14px;min-width:0;min-height:0;border-radius:10px;box-shadow:0 3px 0 #a8820c}
+  #co>.mlist{margin-top:6px}
+  #coList{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}
+  .go{font-size:16px;padding:10px 22px;border-radius:12px;box-shadow:0 4px 0 #1b7a45}
+  .go2{font-size:14px;padding:10px 16px;border-radius:12px;box-shadow:0 4px 0 #a8820c}
+  #start .card{padding-bottom:2px}
+  #nameIn,#ordIn{margin:8px auto 4px;padding:8px;font-size:18px;border-radius:12px}
+  .sub{margin-top:4px;font-size:14px}.cnt{margin:0 0 8px}
+  .och{padding:7px 12px}.osum{margin:6px 0 0;font-size:16px}
+  #pcBack{font-size:12px;padding:8px 10px}
+}
 .rentb{border:0;border-radius:.55em;padding:.55em .9em;background:var(--gold);color:var(--ink);font:400 1em/1 Bungee,sans-serif;box-shadow:0 .2em 0 #a8820c;cursor:pointer}
 .rentb:disabled{background:#3a3f55;color:#8d93a8;box-shadow:0 .2em 0 #23273a;cursor:default}
 #osRe,#osLux{padding:.7em .9em .5em;gap:.45em;align-items:stretch}
@@ -164,6 +205,18 @@ button.mi:active{background:#26305a}
   </form>
 </div>
 
+<div id="order" class="screen center hide" style="z-index:6">
+  <form class="card" id="ordForm" style="max-width:460px" autocomplete="off">
+    <h1 id="ordT" style="font-size:clamp(28px,8vw,46px)"></h1>
+    <p class="sub" id="ordPr" aria-live="off"></p>
+    <input id="ordIn" type="number" inputmode="decimal" min="0" step="any" placeholder="Amount in €" aria-label="Amount in euro">
+    <div class="row" id="ordChips"><button type="button" class="och" data-a="1">1</button><button type="button" class="och" data-a="10">10</button><button type="button" class="och" data-a="100">100</button><button type="button" class="och" data-a="max">Max</button></div>
+    <p class="osum" id="ordSum"></p>
+    <p class="cnt" id="ordHave"></p>
+    <div class="row"><button type="button" class="go2 dark" id="ordBack">Back</button><button type="submit" class="go" id="ordOk"></button></div>
+  </form>
+</div>
+
 <div id="pc" class="hide">
   <div id="pcScreen"><div class="os">
     <div class="osbar"><button class="osback hide" id="osBack">◂ Back</button><b id="pcName"></b><span id="pcClock"></span></div>
@@ -190,6 +243,12 @@ button.mi:active{background:#26305a}
         <div class="chips" id="skChips"><small>Shares</small><button class="chip sel" data-a="1">1</button><button class="chip" data-a="10">10</button><button class="chip" data-a="100">100</button><button class="chip" data-a="max">Max</button></div></div>
       <div class="sklist" id="skList"></div>
       <div id="skMsg" aria-live="polite"></div>
+    </div>
+    <div class="osbody hide" id="osShare">
+      <div class="bktop"><div class="shname"><b id="shTk"></b><span id="shNm"></span></div><div class="shpr"><b id="shPr"></b><span id="shCh"></span></div></div>
+      <div class="shchart"><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><polygon id="shArea"/><polyline id="shLine" fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><i id="shHi"></i><i id="shLo"></i></div>
+      <div class="bktop"><div class="shown" id="shOwn"></div><div class="bkrow" style="flex:0 0 46%"><button class="bkb" id="shBuy">Buy</button><button class="bkb alt" id="shSell">Sell</button></div></div>
+      <div id="shMsg" aria-live="polite"></div>
     </div>
     <div class="osbody hide" id="osRe">
       <div class="bktop"><div class="bkcash"><span>Cash</span><b id="reCash"></b></div>
@@ -387,7 +446,12 @@ const chair=new THREE.Group();chair.position.set(0,0,-0.2);S.add(chair);
 /* ---------- the businessman: sits facing +z, behind the desk ---------- */
 const man=new THREE.Group();man.position.set(0,0,-0.17);S.add(man);
 const SUIT=new THREE.MeshLambertMaterial({color:0x2b3554}),SUITD=new THREE.MeshLambertMaterial({color:0x1f2740}),TIE=new THREE.MeshLambertMaterial({color:0xc0262d}),SKIN=0xe8b48c,HAIR=0x2a1a10,WHITE=0xf4f4f4;
-const luxWatch=[]; // the gold watch, on the arm in both views: only worn once it is bought
+const luxWatch=[],luxHands=[]; // the gold watch, on the arm in both views: only worn once it is bought. Its hands show the real time.
+function mkWatch(w,h,r){const g=new THREE.Group(),gold=shiny(0xf2c12e,90),top=h/2;
+  g.add(bx(w,h,0.05,gold),cyl(r+0.014,0.02,gold,0,top+0.008,0),cyl(r,0.022,0xf7f7f2,0,top+0.01,0));
+  for(let k=0;k<4;k++){const a=k*Math.PI/2;g.add(bx(0.008,0.004,0.014,0x15151a,Math.sin(a)*r*0.8,top+0.022,Math.cos(a)*r*0.8));}
+  const hand=(wd,len)=>{const pv=new THREE.Group();pv.position.y=top+0.024;pv.add(bx(wd,0.005,len,0x15151a,0,0,len/2-0.004));g.add(pv);return pv;};
+  luxHands.push([hand(0.014,r*0.5),hand(0.009,r*0.82)]);luxWatch.push(g);return g;}
 const torso=new THREE.Group(),head=new THREE.Group(),armL=new THREE.Group(),armR=new THREE.Group();
 { // legs under the desk
   [-1,1].forEach(s=>man.add(bx(0.21,0.18,0.56,SUITD,s*0.14,0.6,0.26),bx(0.19,0.46,0.19,SUITD,s*0.14,0.3,0.46),bx(0.2,0.1,0.32,0x15151a,s*0.14,0.05,0.52)));
@@ -405,7 +469,7 @@ const torso=new THREE.Group(),head=new THREE.Group(),armL=new THREE.Group(),armR
     const up=bx(0.17,0.42,0.2,SUIT,0,-0.16,0.06);up.rotation.x=-0.35;a.add(up);
     const fore=new THREE.Group();fore.position.set(-s*0.04,-0.33,0.12);fore.rotation.y=-s*0.16;a.add(fore);a.userData.fore=fore;
     fore.add(bx(0.16,0.16,0.46,SUIT,0,0,0.23),bx(0.165,0.165,0.05,WHITE,0,0,0.48),bx(0.15,0.09,0.15,SKIN,0,-0.02,0.58));
-    if(s>0){const w=bx(0.175,0.175,0.05,shiny(0xf2c12e,90),0,0,0.43);fore.add(w);luxWatch.push(w);}});
+    if(s>0){const w=mkWatch(0.175,0.175,0.07);w.position.z=0.41;fore.add(w);}});
 }
 
 /* ---------- the other end of the penthouse: what the boss sees past his monitor ---------- */
@@ -455,7 +519,7 @@ const armParts=[];
   const A=0.42,a=new THREE.Group();a.position.set(s*0.2,0,0.6);a.rotation.y=-s*A;w.add(a);
   const fore=bx(0.13,0.12,1,SUIT),elbow=bx(0.14,0.13,0.14,SUIT),upper=bx(0.13,0.12,0.7,SUIT);
   a.add(fore,bx(0.135,0.125,0.05,WHITE,0,0,-0.14),bx(0.13,0.07,0.16,SKIN,0,-0.015,-0.04));
-  if(s>0){const w=bx(0.145,0.135,0.045,shiny(0xf2c12e,90),0,0,-0.2);a.add(w);luxWatch.push(w);}
+  if(s>0){const w=mkWatch(0.145,0.135,0.058);w.position.z=-0.22;a.add(w);}
   w.add(elbow,upper);armParts.push({s,A,fore,elbow,upper});});
 function setArms(up){armParts.forEach(({s,A,fore,elbow,upper})=>{const F=up?0.85:0.4;
   fore.scale.z=F;fore.position.z=-0.12-F/2;elbow.visible=upper.visible=!up;
@@ -484,19 +548,22 @@ function pileUpdate(){const L=save.cash>=1e4?Math.log10(save.cash):0,d=L?Math.mi
 const luxObj=[];let jet=null;
 {const gold=shiny(0xf2c12e,95),G=()=>{const g=new THREE.Group();S.add(g);return g;};
   // a gold bull on the desk
-  const bull=G();bull.position.set(-1.05,DESK_Y,1.3);bull.rotation.y=0.5;bull.scale.setScalar(0.7);
+  const bull=G();bull.position.set(-1.08,DESK_Y,1.26);bull.rotation.y=0.5;bull.scale.setScalar(1.05);
   bull.add(bx(0.3,0.03,0.14,0x15171d,0,0.015,0),bx(0.24,0.12,0.1,gold,0,0.16,0),bx(0.09,0.1,0.09,gold,0.15,0.2,0),bx(0.03,0.03,0.2,gold,0.17,0.26,0),bx(0.03,0.045,0.03,gold,0.17,0.285,0.09),bx(0.03,0.045,0.03,gold,0.17,0.285,-0.09));
   [[-0.09,0.03],[-0.09,-0.03],[0.09,0.03],[0.09,-0.03]].forEach(([x,z])=>bull.add(bx(0.035,0.08,0.03,gold,x,0.07,z)));
-  // scale models on the cabinet by the window: a red sports car and a white yacht
-  const car=G();car.position.set(-5.45,0.66,0.66);
+  // large scale models on a lit display table behind the desk, where they also show on a narrow screen: a red sports car and a white yacht
+  const disp=G();disp.position.set(-4.3,0,-2.6);disp.rotation.y=Math.PI/4;
+  disp.add(bx(2.6,1.15,0.7,0x15171d,0,0.575,0),bx(2.66,0.05,0.76,gold,0,1.175,0),bx(2.6,0.02,0.7,new THREE.MeshBasicMaterial({color:0xfff0c8}),0,1.205,0));
+  const car=new THREE.Group();car.position.set(-0.62,1.215,0);car.rotation.y=Math.PI/2;car.scale.setScalar(2.4);disp.add(car);
   car.add(bx(0.2,0.07,0.5,0xd6221d,0,0.075,0),bx(0.18,0.06,0.22,0x1b1b1f,0,0.135,-0.03),bx(0.2,0.02,0.06,0xd6221d,0,0.13,-0.22));
   [[-0.1,0.15],[0.1,0.15],[-0.1,-0.15],[0.1,-0.15]].forEach(([x,z])=>{const w=cyl(0.045,0.04,0x0d0e12,x,0.045,z);w.rotation.z=Math.PI/2;car.add(w);});
-  const yacht=G();yacht.position.set(-5.45,0.66,-0.42);
+  const yacht=new THREE.Group();yacht.position.set(0.62,1.215,0);yacht.rotation.y=Math.PI/2;yacht.scale.setScalar(2.0);disp.add(yacht);
   yacht.add(bx(0.06,0.1,0.06,0x3a2616,0,0.05,-0.15),bx(0.06,0.1,0.06,0x3a2616,0,0.05,0.15),bx(0.16,0.09,0.62,0xf4f4f4,0,0.145,0),bx(0.16,0.03,0.62,0x2a5db0,0,0.1,0),bx(0.12,0.07,0.3,0xf4f4f4,0,0.225,-0.06),bx(0.1,0.05,0.16,0x9fd0ff,0,0.285,-0.08),bx(0.015,0.16,0.015,gold,0,0.34,-0.08));
   // a private jet that keeps passing over the skyline
   jet=G();const wh=new THREE.MeshBasicMaterial({color:0xffffff,fog:false}),gd=new THREE.MeshBasicMaterial({color:0xffd23f,fog:false});
   jet.add(bx(2.2,2.2,17,wh),bx(22,0.5,4.2,wh,0,-0.3,0.5),bx(7.5,0.4,2.4,wh,0,0.9,7.6),bx(0.5,3.6,2.8,gd,0,2.2,7.4),bx(1.3,1.3,3.4,gd,2.4,0.6,5.2),bx(1.3,1.3,3.4,gd,-2.4,0.6,5.2));
-  luxObj.push(null,null,bull,car,yacht,jet);
+  jet.scale.setScalar(1.7);
+  luxObj.push(null,null,bull,car,yacht,jet,disp);
 }
 
 /* ---------- camera: from his front left, so the back of the monitor and his left side show ---------- */
@@ -534,10 +601,10 @@ function openPC(c){pcCo=c;$('co').open=false;
 function closePC(){fadeTo(()=>{pcCo=null;setMode('office');showStart();});}
 // on the computer: the welcome page, behind Start the menu with the four parts of the game, and behind each tile its own page
 let osView='home';
-function osShow(v){osView=v;[['home','osHome'],['menu','osMenu'],['bank','osBank'],['stock','osStock'],['re','osRe'],['lux','osLux']].forEach(([k,id])=>$(id).classList.toggle('hide',k!==v));
-  $('osBack').classList.toggle('hide',v==='home');$('pcName').textContent={bank:'Bank',stock:'Stock Market',re:'Real Estate',lux:'Luxury'}[v]||(pcCo?pcCo.name:'');
-  if(v==='bank'){bkSay('');bankShow();}else if(v==='stock'){skSay('');stockShow();}else if(v==='re'){reSay('');reShow();}else if(v==='lux'){lxSay('');luxShow();}else if(v==='home'){$('pcCash').textContent=fmtFull(save.cash);$('pcLvl').textContent=save.level;}}
-$('osGo').onclick=()=>osShow('menu');$('osBack').onclick=()=>osShow(osView==='menu'?'home':'menu');
+function osShow(v){osView=v;[['home','osHome'],['menu','osMenu'],['bank','osBank'],['stock','osStock'],['share','osShare'],['re','osRe'],['lux','osLux']].forEach(([k,id])=>$(id).classList.toggle('hide',k!==v));
+  $('osBack').classList.toggle('hide',v==='home');$('pcName').textContent={bank:'Bank',stock:'Stock Market',share:'Stock Market',re:'Real Estate',lux:'Luxury'}[v]||(pcCo?pcCo.name:'');
+  if(v==='bank'){bkSay('');bankShow();}else if(v==='stock'){stockShow();}else if(v==='share'){shareShow();}else if(v==='re'){reSay('');reShow();}else if(v==='lux'){lxSay('');luxShow();}else if(v==='home'){$('pcCash').textContent=fmtFull(save.cash);$('pcLvl').textContent=save.level;}}
+$('osGo').onclick=()=>osShow('menu');$('osBack').onclick=()=>osShow(osView==='menu'?'home':osView==='share'?'stock':'menu');
 [['tBank','bank'],['tStock','stock'],['tRe','re'],['tLux','lux']].forEach(([id,v])=>$(id).onclick=()=>osShow(v));
 
 /* ---------- the bank ----------
@@ -594,15 +661,21 @@ $('reCollect').onclick=()=>{accrue();const a=Math.floor(save.rent);if(a<1)return
 
 /* ---------- luxury ----------
    Six things to own, each bought once. They cost money, give experience, and show up around the boss. */
-const LUX=[['Gold Watch',10e3,50,'On your wrist'],['Designer Suit',75e3,150,'A new look'],['Gold Bull',400e3,400,'On your desk'],['Sports Car',2e6,1000,'Model by the window'],['Yacht',12e6,2500,'Model by the window'],['Private Jet',60e6,6000,'Flies past the skyline']];
+const LUX=[['Gold Watch',10e3,50,'On your wrist'],['Designer Suit',75e3,150,'A new look'],['Gold Bull',400e3,400,'On your desk'],['Sports Car',2e6,1000,'Model on display'],['Yacht',12e6,2500,'Model on display'],['Private Jet',60e6,6000,'Flies past the skyline']];
+const SUITS=[['Burgundy',0x6b1730],['Black',0x1c1c22],['White',0xe9e9ee],['Emerald',0x146b4a],['Royal blue',0x1f3fa8],['Purple',0x5a2a8a]];
 function luxApply(){const L=save.lux;luxWatch.forEach(w=>w.visible=!!L[0]);
-  SUIT.color.setHex(L[1]?0x6b1730:0x2b3554);SUITD.color.setHex(L[1]?0x4d0f22:0x1f2740);TIE.color.setHex(L[1]?0xf2c12e:0xc0262d);
-  luxObj.forEach((o,i)=>{if(o)o.visible=!!L[i];});}
+  const c=L[1]?SUITS[save.suit||0][1]:0x2b3554;SUIT.color.setHex(c);SUITD.color.setHex(c).multiplyScalar(0.72);TIE.color.setHex(L[1]?0xf2c12e:0xc0262d);
+  luxObj.forEach((o,i)=>{if(o)o.visible=i===6?!!(L[3]||L[4]):!!L[i];});}
 let lxMsgT=0;function lxSay(t){$('lxMsg').textContent=t;clearTimeout(lxMsgT);if(t)lxMsgT=setTimeout(()=>$('lxMsg').textContent='',3000);}
 const lxCards=LUX.map(([nm,pr,xp,where],i)=>{const c=document.createElement('div');c.className='cd';c.innerHTML='<h3>'+nm+'</h3><p>+'+xp.toLocaleString('en-US')+' XP</p><p><span>'+where+'</span></p><button class="bkb"></button>';
-  $('lxList').appendChild(c);const btn=c.querySelector('button');btn.onclick=()=>luxBuy(i);return {c,btn};});
+  $('lxList').appendChild(c);const btn=c.querySelector('button');btn.onclick=()=>luxBuy(i);let sws=null;
+  if(i===1){sws=document.createElement('div');sws.className='sws hide'; // the suit: once bought, pick its colour here
+    SUITS.forEach(([n,col],k)=>{const b=document.createElement('button');b.className='sw';b.style.background='#'+col.toString(16).padStart(6,'0');b.setAttribute('aria-label',n+' suit');
+      b.onclick=()=>{save.suit=k;luxApply();localWrite();luxShow();lxSay(n+' suit');};sws.appendChild(b);});c.appendChild(sws);}
+  return {c,btn,sws};});
 function luxShow(){$('lxCash').textContent=fmtFull(save.cash);$('lxN').textContent=save.lux.filter(Boolean).length+' / '+LUX.length;
-  lxCards.forEach((k,i)=>{const own=!!save.lux[i];k.c.classList.toggle('own',own);k.btn.textContent=own?'Owned':'Buy '+fmt(LUX[i][1]);k.btn.disabled=own||save.cash<LUX[i][1];});}
+  lxCards.forEach((k,i)=>{const own=!!save.lux[i];k.c.classList.toggle('own',own);k.btn.textContent=own?'Owned':'Buy '+fmt(LUX[i][1]);k.btn.disabled=own||save.cash<LUX[i][1];
+    if(k.sws){k.sws.classList.toggle('hide',!own);k.btn.classList.toggle('hide',own);[...k.sws.children].forEach((b,j)=>b.classList.toggle('sel',j===(save.suit||0)));}});}
 function luxBuy(i){const [nm,pr,xp]=LUX[i];if(save.lux[i]||save.cash<pr)return;save.cash-=pr;save.lux[i]=1;const up=addXp(xp);luxApply();
   lxSay('Bought: '+nm+' · +'+xp.toLocaleString('en-US')+' XP'+(up?' · Level up!':''));localWrite();luxShow();}
 luxApply();
@@ -617,31 +690,31 @@ function addXp(v){save.xp+=v;let up=false;while(save.xp>=xpNeed(save.level)){sav
    closed and reloading the page cannot be used to fish for a better price.
    Profit on a sale earns experience: 1 XP per XP_PER euro. */
 const STOCKS=[['GLDN','Golden Burger',24,.006],['SKYT','SkyTower Build',85,.010],['VOLT','Volt Motors',140,.014],['NOVA','Nova Tech',320,.020],['MOON','Moon Mining',8,.034]];
-const TICK=2000,K1=0.02,K2=0.002,HIST=40,XP_PER=100;
+const TICK=2000,K1=0.02,K2=0.002,HIST=40,HMAX=150,XP_PER=100; // HIST prices in the small charts, HMAX (5 minutes) in the large one
 function gauss(n,i,c){let h=Math.imul(n^0x9e3779b9,0x85ebca6b)^Math.imul(i*4+c+1,0xc2b2ae35);
   const u=()=>{h=Math.imul(h^h>>>15,0x2c1b3c6d);h=Math.imul(h^h>>>12,0x297a2d39);h^=h>>>15;return ((h>>>0)+0.5)/4294967296;};
   const a=u(),b=u();return Math.sqrt(-2*Math.log(a))*Math.cos(6.283185307*b);}
 const stk=STOCKS.map(()=>({x1:0,x2:0,p:0,h:[]}));let skN=0;
 function skStep(n){STOCKS.forEach(([, ,base,vol],i)=>{const q=stk[i];q.x1=(1-K1)*q.x1+vol*gauss(n,i,0);q.x2=(1-K2)*q.x2+vol*0.35*gauss(n,i,1);
-  q.p=Math.max(0.5,Math.round(base*Math.exp(q.x1+q.x2)*100)/100);q.h.push(q.p);if(q.h.length>HIST)q.h.shift();});}
+  q.p=Math.max(0.5,Math.round(base*Math.exp(q.x1+q.x2)*100)/100);q.h.push(q.p);if(q.h.length>HMAX)q.h.shift();});}
 function skSync(){const n=Math.floor(Date.now()/TICK);
-  if(!skN||n-skN>HIST){ // (re)start: rebuild the state HIST ticks back from the past noise, then walk forward
-    const n0=n-HIST;STOCKS.forEach(([, , ,vol],i)=>{const q=stk[i];q.x1=q.x2=0;q.h=[];
+  if(!skN||n-skN>HMAX){ // (re)start: rebuild the state HMAX ticks back from the past noise, then walk forward
+    const n0=n-HMAX;STOCKS.forEach(([, , ,vol],i)=>{const q=stk[i];q.x1=q.x2=0;q.h=[];
       for(let j=0,w=1;j<400;j++,w*=1-K1)q.x1+=w*vol*gauss(n0-j,i,0);
       for(let j=0,w=1;j<3500;j++,w*=1-K2)q.x2+=w*vol*0.35*gauss(n0-j,i,1);});
     skN=n0;}
   let moved=false;while(skN<n){skStep(++skN);moved=true;}return moved;}
 let skAmt=1,skMsgT=0;
-function skSay(t){$('skMsg').textContent=t;clearTimeout(skMsgT);if(t)skMsgT=setTimeout(()=>$('skMsg').textContent='',2500);}
+function skSay(t){$('skMsg').textContent=$('shMsg').textContent=t;clearTimeout(skMsgT);if(t)skMsgT=setTimeout(()=>$('skMsg').textContent=$('shMsg').textContent='',3000);}
 const skBuyN=i=>Math.min(skAmt,Math.floor(save.cash/stk[i].p)),skSellN=i=>Math.min(skAmt,save.own[i]);
 const skRows=STOCKS.map(([tk,nm],i)=>{const r=document.createElement('div');r.className='skr';
   r.innerHTML='<div class="nm"><b>'+tk+'</b><span>'+nm+'</span></div><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><div class="pr"><b></b><span></span></div><div class="ow"></div><div class="bkrow"><button class="bkb">Buy</button><button class="bkb alt">Sell</button></div>';
-  $('skList').appendChild(r);const [buy,sell]=r.querySelectorAll('button');buy.onclick=()=>stockDo(i,1);sell.onclick=()=>stockDo(i,-1);
+  $('skList').appendChild(r);const [buy,sell]=r.querySelectorAll('button');buy.onclick=e=>{e.stopPropagation();stockDo(i,1);};sell.onclick=e=>{e.stopPropagation();stockDo(i,-1);};r.onclick=()=>shareOpen(i);
   return {line:r.querySelector('polyline'),pr:r.querySelector('.pr b'),ch:r.querySelector('.pr span'),ow:r.querySelector('.ow'),buy,sell};});
 const eur2=v=>'€'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 function stockShow(){
   let worth=0;
-  skRows.forEach((r,i)=>{const q=stk[i],h=q.h,lo=Math.min(...h),hi=Math.max(...h),sp=hi-lo||1,d=(q.p/h[0]-1)*100,cl=d>0.05?'up':d<-0.05?'dn':'fl';
+  skRows.forEach((r,i)=>{const q=stk[i],h=q.h.slice(-HIST),lo=Math.min(...h),hi=Math.max(...h),sp=hi-lo||1,d=(q.p/h[0]-1)*100,cl=d>0.05?'up':d<-0.05?'dn':'fl';
     r.line.setAttribute('points',h.map((v,j)=>(j/(HIST-1)*100).toFixed(1)+','+(28-(v-lo)/sp*26).toFixed(1)).join(' '));r.line.setAttribute('stroke',cl==='dn'?'#ff6060':'#3ddc84');
     r.pr.textContent=eur2(q.p);r.ch.textContent=(d>0?'+':'')+d.toFixed(1)+'%';r.ch.className=cl;
     const n=save.own[i],val=n*q.p,pl=val-save.cost[i];worth+=val;
@@ -649,15 +722,47 @@ function stockShow(){
     r.buy.disabled=skBuyN(i)<1;r.sell.disabled=skSellN(i)<1;});
   $('skCash').textContent=fmtFull(save.cash);$('skWorth').textContent=fmtFull(worth);
 }
-function stockDo(i,dir){skSync();const q=stk[i],tk=STOCKS[i][0];
-  if(dir>0){const n=skBuyN(i);if(n<1)return;save.cash-=n*q.p;save.own[i]+=n;save.cost[i]+=n*q.p;skSay('Bought '+n.toLocaleString('en-US')+' '+tk+' for '+fmtFull(n*q.p));}
-  else{const n=skSellN(i);if(n<1)return;const part=save.cost[i]*n/save.own[i],got=n*q.p,pl=got-part;
+// buy (dir 1) or sell (dir -1) share i at the price of this moment; n shares, or else what the chips of the list say
+function stockDo(i,dir,num){skSync();const q=stk[i],tk=STOCKS[i][0];
+  if(dir>0){const n=num==null?skBuyN(i):Math.min(num,Math.floor(save.cash/q.p));if(n<1)return;save.cash-=n*q.p;save.own[i]+=n;save.cost[i]+=n*q.p;skSay('Bought '+n.toLocaleString('en-US')+' '+tk+' for '+fmtFull(n*q.p));}
+  else{const n=num==null?skSellN(i):Math.min(num,save.own[i]);if(n<1)return;const part=save.cost[i]*n/save.own[i],got=n*q.p,pl=got-part;
     save.cash+=got;save.own[i]-=n;save.cost[i]=save.own[i]?save.cost[i]-part:0;
     const up=pl>0&&addXp(pl/XP_PER);
     skSay('Sold '+n.toLocaleString('en-US')+' '+tk+': '+(pl>=0?'profit ':'loss ')+fmtFull(Math.abs(pl))+(up?' · Level up!':''));}
-  localWrite();stockShow();}
+  localWrite();stockShow();if(osView==='share')shareShow();}
 $('skChips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{skAmt=c.dataset.a==='max'?Infinity:+c.dataset.a;$('skChips').querySelectorAll('.chip').forEach(o=>o.classList.toggle('sel',o===c));stockShow();});
-skSync();setInterval(()=>{if(skSync()&&mode==='pc'&&osView==='stock')stockShow();},250);
+/* one share on the whole screen: a large chart of the last five minutes, and Buy and Sell that open the order menu */
+let shI=0;
+function shareOpen(i){shI=i;osShow('share');}
+function shareShow(){const q=stk[shI],h=q.h,lo=Math.min(...h),hi=Math.max(...h),sp=hi-lo||1,d=(q.p/h[0]-1)*100,cl=d>0.05?'up':d<-0.05?'dn':'fl',col=cl==='dn'?'#ff6060':'#3ddc84';
+  const pts=h.map((v,j)=>(j/(h.length-1)*300).toFixed(1)+','+(92-(v-lo)/sp*80).toFixed(1)).join(' ');
+  $('shLine').setAttribute('points',pts);$('shLine').setAttribute('stroke',col);$('shArea').setAttribute('points','0,100 '+pts+' 300,100');$('shArea').setAttribute('fill',col);$('shArea').setAttribute('opacity','.16');
+  $('shTk').textContent=STOCKS[shI][0];$('shNm').textContent=STOCKS[shI][1];$('shPr').textContent=eur2(q.p);$('shCh').textContent=(d>0?'+':'')+d.toFixed(1)+'% in 5 min';$('shCh').className=cl;
+  $('shHi').textContent='High '+eur2(hi);$('shLo').textContent='Low '+eur2(lo);
+  const n=save.own[shI],val=n*q.p,pl=val-save.cost[shI];
+  $('shOwn').innerHTML=n?'You own '+n.toLocaleString('en-US')+' · worth '+fmt(val)+'<br><span class="'+(pl>=0?'up':'dn')+'">'+(pl>=0?'Profit ':'Loss ')+fmt(Math.abs(pl))+'</span> · bought at '+eur2(save.cost[shI]/n):'You own none · cash '+fmt(save.cash);
+  $('shBuy').disabled=save.cash<q.p;$('shSell').disabled=n<1;}
+$('shBuy').onclick=()=>ordOpen(shI,1);$('shSell').onclick=()=>ordOpen(shI,-1);
+
+/* the order menu, over the whole view so the amount can be typed at a normal size. An amount in euro is typed, or a number of
+   shares is picked (1, 10, 100, Max); the price shown is the live one and the order goes through at the price of that moment. */
+let ord=null;
+const ordMax=()=>ord.dir>0?Math.floor(save.cash/stk[ord.i].p):save.own[ord.i];
+const ordN=()=>Math.max(0,Math.min(ordMax(),ord.n!=null?ord.n:Math.floor((+$('ordIn').value||0)/stk[ord.i].p+1e-9)));
+function ordShow(){const q=stk[ord.i],buy=ord.dir>0,n=ordN(),tk=STOCKS[ord.i][0];
+  $('ordT').textContent=(buy?'BUY ':'SELL ')+tk;$('ordPr').textContent=STOCKS[ord.i][1]+' · price now '+eur2(q.p);
+  if(ord.n!=null)$('ordIn').value=(n*q.p).toFixed(2);
+  $('ordSum').textContent=n?n.toLocaleString('en-US')+(n===1?' share':' shares')+(buy?' for ':' gives ')+eur2(n*q.p):(buy?'Type an amount or pick shares':'Type an amount or pick shares');
+  $('ordHave').textContent=buy?'Cash '+fmtFull(save.cash)+' · enough for '+ordMax().toLocaleString('en-US'):'You own '+save.own[ord.i].toLocaleString('en-US')+' · worth '+eur2(save.own[ord.i]*q.p);
+  $('ordOk').textContent=buy?'Buy':'Sell';$('ordOk').disabled=n<1;}
+function ordOpen(i,dir){ord={i,dir,n:null};$('ordIn').value='';$('ordChips').querySelectorAll('.och').forEach(o=>o.classList.remove('sel'));ordShow();$('order').classList.remove('hide');}
+function ordClose(){ord=null;$('order').classList.add('hide');}
+$('ordIn').oninput=()=>{ord.n=null;$('ordChips').querySelectorAll('.och').forEach(o=>o.classList.remove('sel'));ordShow();};
+$('ordChips').querySelectorAll('.och').forEach(c=>c.onclick=()=>{ord.n=c.dataset.a==='max'?Infinity:+c.dataset.a;$('ordChips').querySelectorAll('.och').forEach(o=>o.classList.toggle('sel',o===c));ordShow();});
+$('ordBack').onclick=ordClose;
+$('ordForm').onsubmit=e=>{e.preventDefault();const n=ordN();if(n<1)return;const {i,dir}=ord;ordClose();stockDo(i,dir,n);};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ord){e.stopImmediatePropagation();ordClose();}},true);
+skSync();setInterval(()=>{if(!skSync()||mode!=='pc')return;if(osView==='stock')stockShow();if(osView==='share')shareShow();if(ord)ordShow();},250);
 $('pcBack').onclick=closePC;setInterval(pcClock,20000);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pc'&&$('name').classList.contains('hide'))closePC();});
 resize();
@@ -665,10 +770,11 @@ resize();
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function frame(ms){
   const t=ms/1000;pileUpdate();
+  {const d=new Date(),m=d.getMinutes()+d.getSeconds()/60,h=d.getHours()%12+m/60;luxHands.forEach(([hh,mm])=>{hh.rotation.y=-h/12*Math.PI*2;mm.rotation.y=-m/60*Math.PI*2;});}
   if(!still){
     glow.intensity=0.85+Math.sin(t*9)*0.04+Math.sin(t*2.3)*0.06;
     beacons.forEach(b=>b.visible=Math.sin(t*2.4+b.userData.p)>0);
-    if(jet.visible){const u=(t%26)/26;jet.position.set(-250+u*230,13+Math.sin(u*Math.PI)*5,-30-u*230);jet.rotation.y=Math.PI/4;}
+    if(jet.visible){const u=(t%26)/26;jet.position.set(-250+u*230,(portrait?4:11)+Math.sin(u*Math.PI)*5,-30-u*230);jet.rotation.y=Math.PI/4;}
   }
   if(mode==='pc'){
     if(!still)povArms.children.forEach((a,i)=>a.position.y=DESK_Y+0.065+(Math.sin(t*0.7)>-0.3?Math.max(0,Math.sin(t*17+i*2.1))*0.012:0));
