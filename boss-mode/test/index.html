@@ -528,7 +528,7 @@ $('osGo').onclick=()=>osShow('menu');$('osBack').onclick=()=>osShow(osView==='me
 /* ---------- real estate ----------
    Buildings pay rent every minute into a rent box that has to be collected; the box holds at most OFFLINE_MAX minutes of rent.
    Each further building of a kind costs RE_UP times the one before. Bigger buildings need a higher level. Collected rent earns XP. */
-const RE=[['Garage Box',5e3,28,1],['Studio Flat',25e3,150,1],['Family House',120e3,750,2],['Corner Shop',500e3,3300,3],['Office Block',2.5e6,17e3,5],['Skyscraper',15e6,110e3,8]],RE_UP=1.15;
+const RE=[['Garage Box',5e3,21,1],['Studio Flat',25e3,110,1],['Family House',120e3,560,2],['Corner Shop',500e3,2500,3],['Office Block',2.5e6,13e3,5],['Skyscraper',15e6,82e3,8]],RE_UP=1.15;
 const rePrice=i=>Math.round(RE[i][1]*Math.pow(RE_UP,save.re[i]));
 function rentRate(){return RE.reduce((t,r,i)=>t+r[2]*save.re[i],0);}
 const R_SAV=0.001,R_LOAN=0.002,CREDIT=10000,OFFLINE_MAX=240;
