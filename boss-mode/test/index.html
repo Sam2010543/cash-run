@@ -220,6 +220,7 @@ let save={cash:0,level:1,xp:0,companies:[],sav:0,loan:0,bt:0,own:[0,0,0,0,0],cos
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s)save=Object.assign(save,s);}catch(e){}
 // an earlier test build kept one name; it becomes the first company in the list
 if(save.company){save.companies.push({id:1,name:save.company,t:Date.now()});}delete save.company;
+if(IS_TEST&&save.cash<200000000)save.cash=200000000; // the test copy always starts with plenty of money
 function localWrite(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 function fmtFull(n){return '€'+Math.floor(n).toLocaleString('en-US');}
 function fmt(n){n=Math.floor(n);if(n>=1e6)return '€'+(Math.floor(n/1e4)/100)+'M';if(n>=1e3)return '€'+(Math.floor(n/100)/10)+'K';return '€'+n;}
