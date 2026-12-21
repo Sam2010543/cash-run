@@ -195,7 +195,7 @@ function fmt(n){const s=n<0?'-':'';n=Math.floor(Math.abs(n));if(n>=1e6)return s+
 // room types: build cost, normal price per night, guests per room, level needed, colour on the facade
 const TYPES={
   single:   {n:'Single',   ic:'🛏️',cost:600,  base:50, p:1,lvl:1, col:0x8fb8ff,net:0},
-  double:   {n:'Double',   ic:'🛌',cost:1200, base:80, p:2,lvl:1, col:0x7fd6a0,net:0},
+  double:   {n:'Double',   ic:'🛌',cost:1000, base:80, p:2,lvl:1, col:0x7fd6a0,net:0},
   deluxe:   {n:'Deluxe',   ic:'✨',cost:3000, base:140,p:2,lvl:3, col:0xffd23f,net:2},
   family:   {n:'Family',   ic:'👨‍👩‍👧',cost:4500, base:170,p:4,lvl:5, col:0xff9a66,net:1},
   suite:    {n:'Suite',    ic:'👑',cost:12000,base:320,p:2,lvl:8, col:0xc58bff,net:3},
