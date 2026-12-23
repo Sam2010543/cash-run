@@ -135,6 +135,7 @@ h3 small{font:500 12px Rubik,sans-serif;opacity:.8}
 .chart{display:flex;align-items:flex-end;gap:3px;height:90px;background:var(--card);border-radius:14px;padding:10px}
 .chart div{flex:1;background:var(--cash);border-radius:3px 3px 0 0;min-height:2px}
 .chart div.n{background:var(--red)}
+.chart div{cursor:pointer}.chart div.sel{outline:2px solid #fff;outline-offset:1px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px}
 .aw{background:var(--card);border-radius:12px;padding:8px 6px;text-align:center;font-size:11px;line-height:1.25}
 .aw span{display:block;font-size:26px}
@@ -170,7 +171,7 @@ h1{font:clamp(44px,12vw,88px)/.95 Bungee,sans-serif;font-weight:400;margin:0;col
     <div class="spd" id="spd"><button data-s="0" aria-label="Pause">❚❚</button><button data-s="1">1×</button><button data-s="2">2×</button><button data-s="4">4×</button></div></div>
 </div>
 <div id="sub" class="hide">
-  <span class="pill" id="pLvl"></span><span class="pill" id="pOcc"></span><button class="pill hide" id="alert"></button>
+  <span class="pill" id="pLvl"></span><span class="pill" id="pOcc"></span><button class="pill" id="help" aria-label="How to play">❓ Help</button><button class="pill hide" id="alert"></button>
 </div>
 <div id="pops"></div>
 <div id="toasts" aria-live="polite"></div>
@@ -671,7 +672,10 @@ function goalsTab(){const s=stars(),g=GOALS[save.goal],T=save.today,y=save.hist[
     (y?'<div class="kv"><span>Profit yesterday</span><b class="'+(y.i-y.c>=0?'ok':'bad')+'">'+fmtFull(y.i-y.c)+'</b></div>':'')+
     '<div class="kv"><span>Best day ever</span><b>'+fmtFull(save.best)+'</b></div></div>';
   if(save.hist.length>1){const mx=Math.max(1,...save.hist.map(x=>Math.abs(x.i-x.c)));
-    h+='<h3>Profit per day <small>last '+save.hist.length+' days</small></h3><div class="chart">'+save.hist.map(x=>{const p=x.i-x.c;return '<div class="'+(p<0?'n':'')+'" style="height:'+Math.max(3,Math.abs(p)/mx*100)+'%" title="Day '+x.d+': '+fmtFull(p)+'"></div>';}).join('')+'</div>';}
+    h+='<h3>Profit per day <small>last '+save.hist.length+' days</small></h3><div class="chart">'+save.hist.map((x,k)=>{const p=x.i-x.c;return '<div class="'+(p<0?'n':'')+(ui.bar===x.d?' sel':'')+'" data-a="bar:'+x.d+'" style="height:'+Math.max(3,Math.abs(p)/mx*100)+'%" title="Day '+x.d+': '+fmtFull(p)+'"></div>';}).join('')+'</div>';
+    const b=save.hist.find(x=>x.d===ui.bar);
+    h+=b?'<div class="it col" style="margin-top:8px"><div class="kv"><span>Day '+b.d+' · profit</span><b style="color:var(--'+(b.i-b.c<0?'red':'cash')+')">'+(b.i-b.c<0?'−':'')+fmtFull(Math.abs(b.i-b.c))+'</b></div><div class="kv"><span>Rooms</span><b>'+fmtFull(b.r)+'</b></div><div class="kv"><span>Facilities</span><b>'+fmtFull(b.f)+'</b></div><div class="kv"><span>Costs</span><b>−'+fmtFull(b.c)+'</b></div><div class="kv"><span>Guests checked in</span><b>'+(b.g||0)+'</b></div></div>'
+      :'<small style="display:block;margin:6px 4px;opacity:.6">Tap a bar to see the exact profit of that day.</small>';}
   h+='<h3>Totals</h3><div class="it col"><div class="kv"><span>Guests welcomed</span><b>'+save.guests.toLocaleString('en-US')+'</b></div><div class="kv"><span>Money earned</span><b>'+fmtFull(save.earned)+'</b></div><div class="kv"><span>Days open</span><b>'+save.day+'</b></div>'+(save.reb?'<div class="kv"><span>Earlier lives</span><b>'+save.life.guests.toLocaleString('en-US')+' guests · '+fmt(save.life.earned)+'</b></div>':'')+'</div>';
   h+='<h3>Awards <small>'+Object.keys(save.awards).length+' / '+AWARDS.length+'</small></h3><div class="grid">'+AWARDS.map(a=>'<div class="aw'+(save.awards[a.id]?'':' no')+'"><span>'+a.ic+'</span>'+a.n+'</div>').join('')+'</div>';
   return h;}
@@ -702,6 +706,7 @@ const ACT={
     modal(l.ic,l.n,'Your hotel has moved. Guests here pay about '+Math.round((l.p-1)*100)+'% more: raise your room prices under Rooms!',[{t:'Set prices',c:'gold',f:()=>openTab('rooms')},{t:'Later',c:'dark'}]);G3.env();G3.hotel();},
   view:(k,i)=>{openTab(null);G3.view(k,i===undefined?-1:+i);},
   rebirth:()=>{if(!canRebirth())return;const n=(save.reb||0)+1,u=rebirthNews(n);modal('♻️','Be reborn?','Your hotel, money and level start again from zero. You keep your awards, and guests pay <b class="gold">30% more</b> for ever.'+(u.length?'<br><br>You unlock: '+u.map(esc).join(', ')+'.':''),[{t:'Rebirth',c:'gold',f:doRebirth},{t:'Not yet',c:'dark'}]);},
+  bar:d=>{ui.bar=ui.bar===+d?0:+d;},
   claim:()=>{const g=GOALS[save.goal];if(!g||!g.f())return;save.goal++;earn(g.r);addXp(30+save.goal*15);pop(g.r);toast('🎯 <b>Goal done!</b> You get '+fmtFull(g.r)+'.','good');},
   rename:()=>{openTab(null);showStart(true);},
   reset:()=>modal('⚠️','Start over?','Your whole hotel, your money and your level will be erased.',[{t:'Erase everything',c:'red',f:()=>{const n=save.name;save=fresh();localWrite();location.reload();}},{t:'Keep playing',c:'dark'}])};
@@ -717,8 +722,21 @@ const nameIn=$('nameIn');let renaming=false;
 nameIn.oninput=()=>{$('nameOk').disabled=!nameIn.value.trim();};
 function showStart(re){renaming=!!re;nameIn.value=re?save.name:'';$('nameOk').disabled=!nameIn.value.trim();$('nameOk').textContent=re?'SAVE NAME':'OPEN HOTEL';$('start').classList.remove('hide');if(re)nameIn.focus();}
 $('nameForm').onsubmit=e=>{e.preventDefault();const v=nameIn.value.trim().replace(/\s+/g,' ');if(!v)return;save.name=v;localWrite();$('start').classList.add('hide');nameIn.blur();
-  if(!renaming)toast('👋 <b>Welcome, boss!</b> Build more rooms under Rooms and follow the goals under Goals.','good');begin();};
+  if(!renaming)toast('👋 <b>Welcome, boss!</b> Build more rooms under Rooms and follow the goals under Goals.','good');const first=!renaming;begin();if(first)tutorial(0);};
 let running=false;
+// the tutorial: a few short pages, opened with the Help button and shown once to a new player
+const TUT=[
+  ['🏨','Welcome to your hotel','You own a small guesthouse. Guests arrive by themselves, sleep, pay and leave a review. Your job: grow it into a five-star resort.<br><br>Drag to look around, pinch or scroll to zoom, and tap a window to look inside that room.'],
+  ['🛏️','Rooms and prices','Open <b>Rooms</b> to build rooms and add floors. Set a price per night for each room type: the game shows what guests find fair. Too expensive and they walk away, a little cheaper gives better reviews.<br><br>Tap a room to redecorate it: guests then accept a higher price.'],
+  ['👥','Staff','Under <b>Staff</b> you hire people. A receptionist checks guests in, a cleaner cleans rooms after checkout and a handyman repairs broken rooms. Too few and you get a queue or dirty rooms.<br><br>Staff cost wages every day, so hire what you need.'],
+  ['🏊','Facilities','A restaurant, bar, pool, spa and more earn extra money and bring more guests. Most only open when you hire the right staff, like a chef and a waiter. Each facility has three levels.<br><br>Use the buttons above the menu to look inside.'],
+  ['📣','More guests','<b>Adverts</b> bring extra guests for a few days. Under <b>Building</b> you rebuild to a bigger hotel and move to a better location, where guests pay much more.'],
+  ['⭐','Stars and levels','Happy guests give a higher rating. A good rating plus enough rooms and facilities gives you more stars. You earn experience with everything you do; new levels unlock new rooms, staff and facilities.'],
+  ['🎯','Goals and money','<b>Goals</b> shows your next goal with a cash reward, what you need for the next star, and your profit per day. Tap a bar in the chart to see exactly what you earned that day.<br><br>The red pill at the top tells you what needs attention.'],
+  ['♻️','Rebirth','Finished every goal? Then you can be reborn: you start again, guests pay 30% more for ever, and you unlock bigger hotels, new rooms and new locations.<br><br>Use ❚❚, 1×, 2× and 4× to pause or speed up time. Have fun!']];
+function tutorial(i){i=i||0;const t=TUT[i],last=i===TUT.length-1;
+  modal(t[0],t[1],t[2]+'<br><br><small style="opacity:.6">'+(i+1)+' / '+TUT.length+'</small>',(i?[{t:'Back',c:'dark',f:()=>tutorial(i-1)}]:[{t:'Skip',c:'dark'}]).concat([{t:last?'Start playing':'Next',c:last?'gold':'',f:last?null:()=>tutorial(i+1)}]));}
+$('help').onclick=()=>tutorial(0);
 function begin(){running=true;setGoals();['hud','sub','nav','views','hint'].forEach(i=>$(i).classList.remove('hide'));lastStars=stars();checkGoals();viewsBar();tickUI();clock(0);G3.hotel();G3.resize();
   setTimeout(()=>$('hint').classList.add('hide'),9000);}
 </script>
