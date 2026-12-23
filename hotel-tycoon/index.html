@@ -206,14 +206,14 @@ function fmt(n){const s=n<0?'-':'';n=Math.floor(Math.abs(n));if(n>=1e6)return s+
 const TYPES={
   single:   {n:'Single',   ic:'🛏️',cost:600,  base:50, p:1,lvl:1, col:0x8fb8ff,net:0},
   double:   {n:'Double',   ic:'🛌',cost:1000, base:80, p:2,lvl:1, col:0x7fd6a0,net:0},
-  deluxe:   {n:'Deluxe',   ic:'✨',cost:3000, base:140,p:2,lvl:3, col:0xffd23f,net:2},
-  family:   {n:'Family',   ic:'👨‍👩‍👧',cost:4500, base:170,p:4,lvl:5, col:0xff9a66,net:1},
-  suite:    {n:'Suite',    ic:'👑',cost:12000,base:320,p:2,lvl:8, col:0xc58bff,net:3},
-  penthouse:{n:'Penthouse',ic:'💎',cost:45000,base:850,p:3,lvl:12,col:0xff6b8b,net:4},
+  deluxe:   {n:'Deluxe',   ic:'✨',cost:2200, base:140,p:2,lvl:3, col:0xffd23f,net:2},
+  family:   {n:'Family',   ic:'👨‍👩‍👧',cost:3000, base:170,p:4,lvl:5, col:0xff9a66,net:1},
+  suite:    {n:'Suite',    ic:'👑',cost:6500, base:320,p:2,lvl:8, col:0xc58bff,net:3},
+  penthouse:{n:'Penthouse',ic:'💎',cost:20000,base:850,p:3,lvl:12,col:0xff6b8b,net:4},
   // these only exist after a rebirth
-  honeymoon:{n:'Honeymoon Suite',ic:'💘',cost:60000, base:1200,p:2,lvl:10,col:0xff7fc0,net:4,reb:1},
-  royal:    {n:'Royal Suite',    ic:'🏰',cost:180000,base:2200,p:3,lvl:15,col:0xe0b23a,net:5,reb:1},
-  villa:    {n:'Sky Villa',      ic:'🌌',cost:700000,base:6000,p:4,lvl:19,col:0x7fe0ff,net:6,reb:2}};
+  honeymoon:{n:'Honeymoon Suite',ic:'💘',cost:32000, base:1200,p:2,lvl:13,col:0xff7fc0,net:4,reb:1},
+  royal:    {n:'Royal Suite',    ic:'🏰',cost:70000, base:2200,p:3,lvl:16,col:0xe0b23a,net:5,reb:1},
+  villa:    {n:'Sky Villa',      ic:'🌌',cost:220000,base:6000,p:4,lvl:20,col:0x7fe0ff,net:6,reb:2}};
 const SEGS=[{n:'Backpacker',w:35,pref:['single','double']},{n:'Couple',w:30,pref:['double','deluxe','suite']},{n:'Family',w:15,pref:['family','deluxe','double']},
   {n:'Business traveller',w:15,pref:['single','deluxe','suite']},{n:'VIP',w:0,pref:['penthouse','suite']},
   {n:'Newlyweds',w:0,pref:['honeymoon','suite','deluxe']},{n:'Billionaire',w:0,pref:['villa','royal','penthouse']}];
