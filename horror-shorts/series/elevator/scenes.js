@@ -209,7 +209,7 @@ SC.roof=(u,d,p,t)=>{
   let dust='';
   for(let i=0;i<26;i++){const a=u-(st==='thump'?.3:.1)-rnd(i)*.3; if(a>0&&a<2.2) dust+=`<circle cx="${170+rnd(i+3)*200}" cy="${330+a*a*220+rnd(i)*80}" r="${2+rnd(i+8)*3}" fill="#cfd6e4" opacity="${.7-a*.3}"/>`}
   const inside=(peek>0||open>0)?`<svg x="170" y="350" width="200" height="200" viewBox="170 350 200 200">${tunnel(270,450,t,5)}
-    ${st==='reach'?otis(248,440,.6,{t,lamp:true}):`<g transform="translate(${peek?-70+peek*40:0},${(1-Math.max(peek,open))*-90})">${otis(270,452,.6,{t,dark:true})}</g>`}</svg>`:'';
+    ${st==='reach'?otis(228,426,.5,{t,lamp:true}):`<g transform="translate(${peek?-70+peek*40:0},${(1-Math.max(peek,open))*-90})">${otis(270,452,.6,{t,dark:true})}</g>`}</svg>`:'';
   const lid=open>0?`<path d="M370 350 L${370+110*open} ${350-34*open} V${550+34*open} L370 550Z" fill="url(#steel)" stroke="#0e1118" stroke-width="5"/><path d="M370 350 L${370+110*open} ${350-34*open}" stroke="#aab4c8" stroke-width="3" opacity=".6"/>`
     :`<rect x="${170+peek*74}" y="350" width="200" height="200" fill="#3a445c" stroke="#0e1118" stroke-width="6"/><rect x="${170+peek*74}" y="350" width="12" height="200" fill="#0a0c12"/><rect x="${254+peek*74}" y="432" width="36" height="38" rx="6" fill="#1b202c"/>`;
   return `<g transform="${shake(u,th)}">
@@ -226,7 +226,7 @@ SC.roof=(u,d,p,t)=>{
   ${lid}
   ${st==='thump'&&u>.3?`<path d="M270 455 l-40 -30 M270 455 l46 -22 M270 455 l10 50 M270 455 l-52 26" stroke="#0e1118" stroke-width="4" opacity=".8"/><ellipse cx="270" cy="455" rx="60" ry="46" fill="#000" opacity=".25"/>`:''}
   ${open>0.5&&st!=='reach'?fingers(176,392,1,'#3d5a80')+fingers(364,402,-1,'#3d5a80',3):''}
-  ${st==='reach'?`<g transform="translate(${348+Math.sin(u*2)*6},${590+Math.max(0,1-u)*-120})" filter="url(#shadow)"><path d="M-20 -120 L0 40" stroke="url(#suit)" stroke-width="70" stroke-linecap="round"/><ellipse cx="0" cy="80" rx="52" ry="50" fill="url(#skinO)"/><path d="M-34 110v56M-12 120v64M12 120v62M34 110v52" stroke="#cf9a72" stroke-width="20" stroke-linecap="round"/></g>`:''}
+  ${st==='reach'?`<g transform="translate(${348+Math.sin(u*2)*6},${590+Math.max(0,1-u)*-120})" filter="url(#shadow)"><path d="M14 -70 L0 40" stroke="url(#suit)" stroke-width="70" stroke-linecap="round"/><ellipse cx="0" cy="80" rx="52" ry="50" fill="url(#skinO)"/><path d="M-34 110v56M-12 120v64M12 120v62M34 110v52" stroke="#cf9a72" stroke-width="20" stroke-linecap="round"/></g>`:''}
   ${dust}</g>`;
 };
 SC.camera=(u,d,p,t)=>{
