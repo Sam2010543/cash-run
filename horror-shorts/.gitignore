@@ -1,0 +1,5 @@
+node_modules/
+build/
+# voice models (240 MB): download from huggingface.co/rhasspy/piper-voices
+voices/
+__pycache__/
