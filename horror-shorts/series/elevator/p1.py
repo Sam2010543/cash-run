@@ -1,17 +1,19 @@
-# THE ELEVATOR - part 1
-# *word* = highlighted subtitle word. "say" overrides what the voice pronounces.
-META = {"title": "THE ELEVATOR", "part": 1, "clock": "11:52 PM",
-        "timer": {"label": "SECURITY", "from_line": 10, "to_line": 24, "from": 360, "to": 240}}
+# THE ELEVATOR - part 1.   *word* = highlighted subtitle word, "say" = what the voice pronounces.
+META = {"part": 1, "timer": {"label": "SECURITY", "from_line": 10, "to_line": 25, "from": 360, "to": 240}}
 HEARTBEAT_FROM_LINE = 12
-
 N, I, C, D, M = "narrator", "intercom", "creep", "desk", "man"
+CHAT1 = {"title": "Front Desk", "bars": 1, "msgs": [{"me": True, "text": ["Who's in maintenance", "tonight??"], "at": 1.9}]}
+CHAT2 = {"title": "Front Desk", "bars": 1, "buzz": True, "msgs": [
+    {"me": True, "text": ["Who's in maintenance", "tonight??"]}, {"text": ["Nobody."], "at": 0.1},
+    {"text": ["Security is 6 min", "away."], "at": 2.0}, {"text": ["STAY INSIDE."], "at": 4.0}]}
 
 LINES = [
     dict(voice=N, scene="lift", p={"ex": "neutral", "stop": True}, sfx=[("thump", 0.9, 0.7)],
          text="The *elevator* just stopped."),
     dict(voice=N, scene="tower",
-         text="It's *11:52* at night, and you're the last person in the building.", say="It's eleven fifty two at night, and you're the last person in the building."),
-    dict(voice=N, scene="speaker", p={"talk": False}, sfx=[("crackle", 0.0, 0.5)],
+         text="It's *11:52* at night, and you're the last person in the building.",
+         say="It's eleven fifty two at night, and you're the last person in the building."),
+    dict(voice=N, scene="speaker", p={"talk": False}, sfx=[("crackle", 0.0, 0.5, -0.4)],
          text="Then the *speaker* crackles."),
     dict(voice=I, scene="speaker", p={"talk": True}, sfx=[("crackle", -0.2, 0.3)],
          text="Hi there! Maintenance. Don't you worry. I'm coming to get you out."),
@@ -23,17 +25,17 @@ LINES = [
          text="Out of service. Since *March*."),
     dict(voice=N, scene="speaker", p={"talk": False, "dark": True},
          text="That speaker has been dead for months. So who is *talking*?"),
-    dict(voice=N, scene="rule", p={"n": 1}, sfx=[("thump", 0.0, 0.5)], post=0.4,
+    dict(voice=N, scene="rule", p={"n": 1, "bg": "lift", "bgp": {"ex": "scared", "dark": True}}, sfx=[("sting", 0.0, 0.5)], post=0.4,
          text="Rule number one: never trust the voice that finds you *first*."),
-    dict(voice=N, scene="phone", p={"stage": 1}, sfx=[("beep", 2.6, 1)],
+    dict(voice=N, scene="chat", p=CHAT1, sfx=[("beep", 2.3, 1)],
          text="You grab your phone. One bar. You text the *front desk*."),
-    dict(voice=D, scene="phone", p={"stage": 2}, sfx=[("buzz", -0.1, 1)], pre=0.2,
+    dict(voice=D, scene="chat", p=CHAT2, sfx=[("buzz", -0.1, 1)], pre=0.2,
          text="Nobody is in maintenance tonight. Security is *six minutes* away. Stay inside."),
     dict(voice=N, scene="lift", p={"ex": "scared"},
          text="Six minutes. In a *metal box*."),
     dict(voice=N, scene="roof", p={"stage": "thump"}, sfx=[("thump", 0.15, 1.6)], pre=0.5,
          text="Then something lands on the *roof*."),
-    dict(voice=C, scene="roof", p={"stage": "peek"}, pre=0.3, post=0.5, sfx=[("scrape", -0.3, 0.6)],
+    dict(voice=C, scene="roof", p={"stage": "peek"}, pre=0.3, post=0.5, sfx=[("scrape", -0.3, 0.6, 0.3)],
          text="Found you, Mia."),
     dict(voice=N, scene="camera",
          text="How does it know your name? Look up. The *camera*. The red light is on."),
@@ -43,23 +45,23 @@ LINES = [
          text="So what do you do? Cover the camera, or *play dumb*?"),
     dict(voice=N, scene="lift", p={"ex": "fake", "wave": True, "rec": True},
          text="You play dumb. You *smile*. You wave."),
-    dict(voice=N, scene="buttons", sfx=[("beep", 1.2, .6), ("beep", 1.4, .6), ("beep", 1.6, .6), ("beep", 1.8, .6), ("beep", 2.0, .6), ("beep", 2.2, .6)],
+    dict(voice=N, scene="buttons", sfx=[("beep", 1.1 + i * 0.2, .6) for i in range(8)],
          text="And behind your back, you press *every single button*."),
     dict(voice=N, scene="display", hum=True, sfx=[("thump", 0.2, 0.8)],
          text="The elevator shakes. It starts to move. *Five*. *Four*. *Three*."),
-    dict(voice=N, scene="doors", p={"stage": "open"}, sfx=[("ding", 0.0, 1)], pre=0.2,
+    dict(voice=N, scene="doors", p={"stage": "open"}, sfx=[("ding", 0.0, 1), ("creak", 0.4, 0.6)], pre=0.2,
          text="The doors open. A *dark* hallway."),
     dict(voice=N, scene="doors", p={"stage": "man"},
          text="And at the end, a man in a maintenance uniform. *Waving*."),
     dict(voice=M, scene="manclose", pre=0.2, post=0.4,
          text="There you are! Come on out. Quick!"),
-    dict(voice=N, scene="manclose", p={"dark": True},
+    dict(voice=N, scene="manclose", p={"dark": True}, sfx=[("sting", 0.2, 0.5)],
          text="It's the voice from the *speaker*."),
     dict(voice=N, scene="roof", p={"stage": "open"}, sfx=[("scrape", 0.0, 1.0), ("thump", 1.6, 1.0)],
-         text="And above you, the hatch slides *open*."),
-    dict(voice=N, scene="timer", sfx=[("riser", 0.6, 1)],
+         text="And above you, the hatch swings *open*."),
+    dict(voice=N, scene="timer", p={"bg": "lift", "bgp": {"ex": "scared", "dark": True}}, sfx=[("riser", 0.6, 1)],
          text="Security is still *four minutes* away."),
     dict(voice=N, scene="choice", p={"a": "STEP OUT", "b": "STAY IN", "top": "man", "bottom": "hatch"}, post=0.6,
          text="So. Do you *step out*, or do you *stay in*?"),
-    dict(scene="end", hold=2.2, sfx=[("thump", 0.0, 1.2)]),
+    dict(scene="end", hold=2.4, sfx=[("sting", 0.0, 1.0)]),
 ]
