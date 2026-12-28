@@ -1,0 +1,68 @@
+[
+ {"id":"intro","segs":[
+  "Welkom! In deze video leer je blackjack spelen.",
+  "We behandelen het doel van het spel, de waarde van elke kaart, en alle regels, stap voor stap."]},
+ {"id":"doel","segs":[
+  "Bij blackjack speel je niet tegen de andere spelers, maar alleen tegen de dealer.",
+  "Het doel: met je kaarten dichter bij eenentwintig komen dan de dealer.",
+  "Maar kom je boven de eenentwintig, dan ben je af. Dat heet bust, of dood."]},
+ {"id":"waarden","segs":[
+  "Eerst de kaartwaarden. Het symbool van een kaart maakt niets uit; alleen het getal telt.",
+  "De kaarten twee tot en met tien zijn gewoon hun eigen getal waard.",
+  "De boer, de vrouw en de heer zijn alle drie tien punten waard.",
+  "En de aas is bijzonder: die telt als één of als elf, net wat voor jou het beste uitkomt."]},
+ {"id":"aas","segs":[
+  "Een voorbeeld. Een aas met een zes is zeven of zeventien. Dat noemen we een zachte hand, of soft zeventien.",
+  "Pak je daarna een negen, dan zou de aas als elf je op zesentwintig brengen. Dat is te veel.",
+  "Dus telt de aas nu als één, en heb je zestien. Dat is een harde hand."]},
+ {"id":"blackjack","segs":[
+  "Krijg je met je eerste twee kaarten een aas en een kaart van tien punten, dan heb je blackjack.",
+  "Dat is de beste hand van het spel. Hij wint zelfs van een eenentwintig met drie of meer kaarten.",
+  "Blackjack betaalt meestal drie tegen twee: zet je tien euro in, dan win je vijftien euro.",
+  "Let op: sommige tafels betalen maar zes tegen vijf. Dat is ongunstiger voor jou."]},
+ {"id":"ronde","segs":[
+  "Zo verloopt een ronde. Eerst legt iedere speler zijn inzet neer.",
+  "Dan deelt de dealer: elke speler krijgt twee open kaarten.",
+  "De dealer geeft zichzelf één open kaart, en vaak een tweede kaart die dicht blijft liggen.",
+  "Daarna beslissen de spelers om de beurt wat ze doen. Pas als iedereen klaar is, speelt de dealer zijn eigen hand.",
+  "Tot slot wordt er uitbetaald."]},
+ {"id":"keuzes1","segs":[
+  "Als je aan de beurt bent, heb je een aantal keuzes.",
+  "Kopen, in het Engels hit: je vraagt om een extra kaart. Dat mag zo vaak als je wilt, zolang je niet boven de eenentwintig komt.",
+  "Passen, of stand: je bent tevreden en neemt geen kaarten meer.",
+  "Verdubbelen, of double down: je verdubbelt je inzet en krijgt daarna precies één kaart, niet meer."]},
+ {"id":"keuzes2","segs":[
+  "Splitsen, of split: heb je twee kaarten met dezelfde waarde, dan mag je ze uit elkaar halen en met twee handen verder spelen. Voor de tweede hand leg je een even grote inzet bij.",
+  "Split je twee azen, dan krijg je meestal maar één kaart per aas. En eenentwintig na een split telt als gewone eenentwintig, niet als blackjack.",
+  "Opgeven, of surrender: bij sommige casino's mag je direct stoppen en krijg je de helft van je inzet terug.",
+  "Verzekeren, of insurance: laat de dealer een aas zien, dan kun je voor de helft van je inzet wedden dat hij blackjack heeft. Klopt dat, dan betaalt de verzekering twee tegen één.",
+  "Op de lange termijn kost verzekeren je geld, dus de meeste spelers doen het niet."]},
+ {"id":"dealer","segs":[
+  "De dealer mag zelf niets kiezen. Hij volgt vaste regels.",
+  "Heeft hij zestien of minder, dan moet hij een kaart kopen.",
+  "Heeft hij zeventien of meer, dan moet hij passen.",
+  "Gaat de dealer boven de eenentwintig, dan winnen alle spelers die nog in het spel zitten.",
+  "Maar ben je zelf al bust gegaan, dan ben je je inzet kwijt, ook als de dealer daarna ook bust gaat."]},
+ {"id":"uitbetaling","segs":[
+  "Wie wint er? Heb je meer punten dan de dealer, dan win je één keer je inzet.",
+  "Heb je blackjack, dan win je anderhalf keer je inzet.",
+  "Staan jullie gelijk, dan is het een push: je krijgt je inzet gewoon terug.",
+  "En heeft de dealer meer punten, of ben je bust, dan verlies je je inzet."]},
+ {"id":"voorbeeld","segs":[
+  "Laten we een ronde spelen. Je zet tien euro in en krijgt een tien en een zes: zestien. De dealer laat een negen zien.",
+  "Zestien is te weinig, dus je koopt een kaart. Het is een vijf: eenentwintig! Je past.",
+  "Nu de dealer. Hij draait zijn dichte kaart om: een zeven. Samen zestien, dus hij moet kopen.",
+  "Hij trekt een acht en komt op vierentwintig. Bust!",
+  "Jij wint tien euro."]},
+ {"id":"tips","segs":[
+  "Nog een paar slimme tips voor beginners.",
+  "Pas altijd op een harde zeventien of hoger.",
+  "Met elf punten is verdubbelen bijna altijd slim.",
+  "Splits altijd azen en achten, maar nooit tienen of vijven.",
+  "Heb je dertien tot en met zestien, en toont de dealer een twee tot en met zes? Pas dan, en laat de dealer het risico nemen.",
+  "En neem geen verzekering."]},
+ {"id":"outro","segs":[
+  "Onthoud wel: de regels verschillen een beetje per casino, en het huis heeft op de lange termijn altijd een klein voordeel.",
+  "Speel dus voor de lol, en nooit met geld dat je niet kunt missen. Gokken om geld mag pas vanaf achttien jaar.",
+  "Nu ken je alle regels en kaartwaarden van blackjack. Veel plezier!"]}
+]

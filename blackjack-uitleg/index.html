@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackjack uitgelegd</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#03140c;overflow:hidden}
+body{font-family:"Liberation Sans",Arial,Helvetica,sans-serif;color:#fff}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,#1f8a57 0%,#0f5235 48%,#072a1b 100%)}
+#stage:before{content:"";position:absolute;inset:26px;border:3px solid rgba(242,193,78,.28);border-radius:38px;pointer-events:none}
+.scene{position:absolute;inset:0;opacity:0;padding:80px 110px 190px;display:flex;flex-direction:column}
+.scene>header+*{margin-top:auto}
+.scene>:last-child{margin-bottom:auto}
+header{margin-bottom:24px;flex:none}
+.kick{display:inline-block;font-size:26px;letter-spacing:5px;text-transform:uppercase;color:#f2c14e;font-weight:700;margin-bottom:10px}
+h2{font-family:"DejaVu Serif",Georgia,serif;font-size:70px;line-height:1.1}
+.gold{color:#f2c14e}.green{color:#7dffb0}.red{color:#ff7d7d}
+.row{display:flex;align-items:center;gap:28px}
+.col{display:flex;flex-direction:column;gap:22px}
+.panel{background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.14);border-radius:28px;padding:30px 34px}
+.pill{display:inline-block;background:rgba(242,193,78,.16);border:2px solid #f2c14e;color:#f2c14e;border-radius:999px;padding:8px 26px;font-size:30px;font-weight:700}
+.pill.w{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.08)}
+.pill.r{border-color:#ff7d7d;color:#ff9c9c;background:rgba(255,80,80,.14)}
+.pill.g{border-color:#7dffb0;color:#7dffb0;background:rgba(80,255,150,.12)}
+.big{font-size:54px;font-weight:700}
+.txt{font-size:36px;line-height:1.35}
+.small{font-size:28px;line-height:1.35;opacity:.85}
+.val{font-family:"DejaVu Serif",serif;font-weight:700;font-size:90px}
+
+/* kaarten */
+.card{--w:150px;position:relative;flex:none;width:var(--w);height:calc(var(--w)*1.4);background:linear-gradient(160deg,#fff,#eceff1);
+  border-radius:calc(var(--w)*.09);box-shadow:0 10px 26px rgba(0,0,0,.45);color:#14181c;font-family:"DejaVu Sans",sans-serif;font-style:normal;display:inline-block}
+.card.red{color:#d21f3c}
+.card b{position:absolute;font-size:calc(var(--w)*.27);line-height:1;text-align:center;font-weight:700}
+.card b span{display:block;font-size:.8em;font-weight:400;margin-top:2px}
+.card .tl{left:8%;top:6%}
+.card .br{right:8%;bottom:6%;rotate:180deg}
+.card .mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--w)*.56)}
+.card.back{background:#fff;padding:calc(var(--w)*.06)}
+.card.back:after{content:"";position:absolute;inset:calc(var(--w)*.06);border-radius:calc(var(--w)*.05);
+  background:repeating-linear-gradient(45deg,#a3142c 0 10px,#c8203c 10px 20px)}
+.hand{display:flex}
+.hand .card+.card{margin-left:calc(var(--w)*-.38)}
+.sm .card,.card.sm{--w:112px}
+.xs .card,.card.xs{--w:84px}
+.lg .card,.card.lg{--w:200px}
+.chip{flex:none;width:104px;height:104px;border-radius:50%;background:#c8203c;border:9px dashed #fff;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:28px;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 0 5px #a3142c}
+.chip.blue{background:#2459c9;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 0 5px #183f94}
+.chip.gold{background:#d99a1c;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 0 5px #a87510}
+.stamp{display:inline-block;rotate:-10deg;border:7px solid #ff5a5a;color:#ff5a5a;font-weight:700;font-size:64px;letter-spacing:6px;padding:4px 26px;border-radius:14px;background:rgba(0,0,0,.45)}
+.stamp.g{border-color:#7dffb0;color:#7dffb0}
+.swap{position:relative}
+.swap>*{position:absolute;left:0;top:0;white-space:nowrap;margin:0!important}
+
+/* intro */
+#intro{align-items:center;justify-content:center;text-align:center}
+#intro>*{margin-top:0!important;margin-bottom:0!important}
+#intro>.fan{margin-bottom:36px!important}
+#intro>p{margin:6px 0 40px!important}
+#intro .fan{display:flex;margin-bottom:36px}
+#intro .fan .card:nth-child(1){rotate:-9deg}
+#intro .fan .card:nth-child(2){rotate:9deg;margin-left:-60px;margin-top:14px}
+#intro h1{font-family:"DejaVu Serif",serif;font-size:170px;letter-spacing:8px;color:#f2c14e;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#intro p{font-size:46px;margin:6px 0 40px}
+
+/* doel */
+#doel .who{font-size:34px;letter-spacing:4px;font-weight:700;margin-bottom:16px}
+#doel .panel{flex:1;text-align:center;min-height:470px}
+#doel .hand{justify-content:center;margin:14px 0 10px}
+
+/* waarden */
+.vcard{display:flex;flex-direction:column;align-items:center;gap:14px}
+.vcard .v{font-size:40px;font-weight:700;color:#f2c14e}
+.vcard .n{font-size:28px;opacity:.9}
+.suits{position:absolute;right:110px;top:96px;text-align:right}
+.suits .s{font-family:"DejaVu Sans";font-size:78px;display:inline-block;width:86px;height:98px;line-height:98px;text-align:center;background:#fff;border-radius:16px;margin-left:12px;color:#14181c}
+.suits .s.r{color:#d21f3c}
+
+/* stappen */
+.step{display:flex;align-items:center;gap:24px;font-size:42px;font-weight:700}
+.num{flex:none;width:72px;height:72px;border-radius:50%;background:#f2c14e;color:#0b3d27;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700}
+.table{position:relative;flex:1;height:620px;background:rgba(0,0,0,.26);border:2px solid rgba(255,255,255,.14);border-radius:310px 310px 40px 40px}
+.table .lab{position:absolute;left:0;right:0;text-align:center;font-size:26px;letter-spacing:5px;opacity:.75;font-weight:700}
+.table .hand{position:absolute;left:50%;translate:-50% 0}
+
+/* keuzes */
+.opt{flex:1;display:flex;flex-direction:column;gap:14px;min-height:560px}
+.opt h3{font-size:54px;font-family:"DejaVu Serif",serif}
+.opt .ill{margin-top:auto;display:flex;align-items:center;gap:18px;min-height:170px}
+.arrow{font-size:60px;color:#f2c14e;font-weight:700}
+
+/* dealer */
+.zones{display:flex;gap:18px;margin:10px 0 30px}
+.zone{border-radius:26px;padding:28px 20px;text-align:center}
+.zone .rng{font-family:"DejaVu Serif",serif;font-size:60px;font-weight:700}
+.zone .act{font-size:46px;font-weight:700;letter-spacing:3px;margin-top:6px}
+.zone.a{flex:1.5;background:rgba(36,89,201,.5);border:3px solid #7fa6ff}
+.zone.b{flex:1;background:rgba(242,193,78,.22);border:3px solid #f2c14e}
+.zone.c{flex:1;background:rgba(255,80,80,.2);border:3px solid #ff7d7d}
+
+/* tabel */
+table{width:100%;border-collapse:separate;border-spacing:0 16px;font-size:38px}
+th{text-align:left;font-size:26px;letter-spacing:4px;text-transform:uppercase;color:#f2c14e;padding:0 34px}
+td{background:rgba(0,0,0,.3);padding:26px 34px;border-top:2px solid rgba(255,255,255,.14);border-bottom:2px solid rgba(255,255,255,.14)}
+td:first-child{border-left:2px solid rgba(255,255,255,.14);border-radius:24px 0 0 24px}
+td:last-child{border-right:2px solid rgba(255,255,255,.14);border-radius:0 24px 24px 0;font-weight:700;font-size:46px;text-align:right}
+td:nth-child(2){font-weight:700}
+
+/* voorbeeld */
+#voorbeeld .table{height:700px;flex:none;width:1180px}
+#voorbeeld .tot{position:absolute;left:calc(50% + 300px)}
+#voorbeeld .tot .pill{font-size:44px;padding:8px 34px}
+.side{flex:1;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+
+/* tips */
+.tip{display:flex;align-items:center;gap:26px;font-size:40px;line-height:1.25;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.14);border-radius:22px;padding:18px 30px}
+
+/* ondertitels + voortgang */
+#subs{position:absolute;left:0;right:0;bottom:58px;height:110px}
+.sub{position:absolute;left:50%;bottom:0;translate:-50% 0;max-width:1560px;width:max-content;text-align:center;font-size:36px;line-height:1.3;
+  background:rgba(0,0,0,.62);padding:12px 30px;border-radius:16px;opacity:0}
+#bar{position:absolute;left:0;bottom:0;height:8px;width:100%;background:#f2c14e;transform-origin:0 50%}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="scene" id="intro">
+  <div class="fan lg"><i data-c="A♠" data-cue="0" data-off="-.3" data-anim="deal"></i><i data-c="K♥" data-cue="0" data-off="-.1" data-anim="deal"></i></div>
+  <h1 data-cue="0" data-off=".2" data-anim="pop">BLACKJACK</h1>
+  <p data-cue="0" data-off=".6">Alle regels en kaartwaarden uitgelegd</p>
+  <div class="row" data-cue="1" data-stg="1.3" data-off=".5" data-canim="pop">
+    <span class="pill">Het doel</span><span class="pill">Kaartwaarden</span><span class="pill">De regels</span>
+  </div>
+</section>
+
+<section class="scene" id="doel">
+  <header><span class="kick">1 · Het doel</span><h2>Zo dicht mogelijk bij <span class="gold">21</span></h2></header>
+  <div class="row" style="align-items:stretch">
+    <div class="panel" data-cue="0" data-off=".4">
+      <div class="who green">JIJ</div>
+      <div data-cue="1" data-off=".3"><div class="hand"><i data-c="10♠"></i><i data-c="K♦"></i></div><div class="val">20</div></div>
+      <span class="stamp g" style="font-size:44px" data-cue="1" data-off="2.6" data-anim="stamp">WINT</span>
+    </div>
+    <div class="val gold" style="align-self:center" data-cue="0" data-off="2.4" data-anim="pop">VS</div>
+    <div class="panel" data-cue="0" data-off="3">
+      <div class="who gold">DEALER</div>
+      <div data-cue="1" data-off=".9"><div class="hand"><i data-c="10♥"></i><i data-c="8♣"></i></div><div class="val">18</div></div>
+    </div>
+    <div class="panel" style="flex:1.15;border-color:#ff7d7d" data-cue="2">
+      <div class="who red">BOVEN DE 21</div>
+      <div class="hand"><i data-c="10♣"></i><i data-c="7♦"></i><i data-c="8♠" data-cue="2" data-off=".8" data-anim="deal"></i></div>
+      <div class="val red" data-cue="2" data-off="1.3">25</div>
+      <span class="stamp" style="font-size:44px" data-cue="2" data-off="2.6" data-anim="stamp">BUST</span>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="waarden">
+  <header><span class="kick">2 · Kaartwaarden</span><h2>Wat is elke kaart waard?</h2></header>
+  <div class="suits" data-cue="0" data-off="1.6">
+    <span class="s">♠&#xFE0E;</span><span class="s r">♥&#xFE0E;</span><span class="s r">♦&#xFE0E;</span><span class="s">♣&#xFE0E;</span>
+    <div class="small" style="margin-top:8px">Het symbool telt niet mee</div>
+  </div>
+  <div class="row sm" style="gap:22px;margin-top:6px" data-cue="1" data-stg=".16" data-canim="deal">
+    <div class="vcard"><i data-c="2♠"></i><span class="v">2</span></div>
+    <div class="vcard"><i data-c="3♥"></i><span class="v">3</span></div>
+    <div class="vcard"><i data-c="4♣"></i><span class="v">4</span></div>
+    <div class="vcard"><i data-c="5♦"></i><span class="v">5</span></div>
+    <div class="vcard"><i data-c="6♠"></i><span class="v">6</span></div>
+    <div class="vcard"><i data-c="7♥"></i><span class="v">7</span></div>
+    <div class="vcard"><i data-c="8♣"></i><span class="v">8</span></div>
+    <div class="vcard"><i data-c="9♦"></i><span class="v">9</span></div>
+    <div class="vcard"><i data-c="10♠"></i><span class="v">10</span></div>
+    <span class="pill w" style="margin-left:26px">eigen getal</span>
+  </div>
+  <div class="row" style="margin-top:46px;gap:60px;align-items:stretch">
+    <div class="panel row" style="gap:26px" data-cue="2">
+      <div class="row sm" style="gap:22px" data-cue="2" data-stg=".45" data-off=".2" data-canim="deal">
+        <div class="vcard"><i data-c="J♣"></i><span class="n">Boer</span></div>
+        <div class="vcard"><i data-c="Q♥"></i><span class="n">Vrouw</span></div>
+        <div class="vcard"><i data-c="K♠"></i><span class="n">Heer</span></div>
+      </div>
+      <div class="val gold" style="margin-left:20px" data-cue="2" data-off="2.2" data-anim="pop">= 10</div>
+    </div>
+    <div class="panel row" style="gap:36px;border-color:#f2c14e" data-cue="3">
+      <div class="vcard sm"><i data-c="A♦"></i><span class="n">Aas</span></div>
+      <div class="val gold" data-cue="3" data-off="2.2" data-anim="pop">= 1 <span style="font-size:50px;color:#fff">of</span> 11</div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="aas">
+  <header><span class="kick">2 · Kaartwaarden</span><h2>De aas: <span class="gold">zacht</span> of <span class="gold">hard</span></h2></header>
+  <div class="row" style="gap:80px;align-items:flex-start;margin-top:20px">
+    <div class="hand lg" style="padding-left:10px">
+      <i data-c="A♥" data-cue="0" data-off=".9" data-anim="deal"></i><i data-c="6♣" data-cue="0" data-off="1.4" data-anim="deal"></i><i data-c="9♠" data-cue="1" data-off=".6" data-anim="deal"></i>
+    </div>
+    <div class="col" style="flex:1;gap:26px">
+      <div class="panel" data-cue="0" data-off="2.2">
+        <div class="big">11 + 6 = <span class="gold">17</span> &nbsp;<span style="font-weight:400;font-size:40px">of</span>&nbsp; 1 + 6 = <span class="gold">7</span></div>
+        <div class="txt" style="margin-top:8px">Zachte hand: <b>soft 17</b></div>
+      </div>
+      <div class="panel" style="border-color:#ff7d7d" data-cue="1" data-off="2">
+        <div class="big">11 + 6 + 9 = <span class="red">26</span></div>
+        <div class="txt red" style="margin-top:8px">Te veel!</div>
+      </div>
+      <div class="panel" style="border-color:#7dffb0" data-cue="2" data-off=".6">
+        <div class="big">1 + 6 + 9 = <span class="green">16</span></div>
+        <div class="txt" style="margin-top:8px">Harde hand: de aas telt als 1</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="blackjack">
+  <header><span class="kick">3 · Blackjack</span><h2>De beste hand van het spel</h2></header>
+  <div class="row" style="gap:70px;align-items:flex-start">
+    <div style="text-align:center;width:560px">
+      <div class="hand lg" style="justify-content:center"><i data-c="A♠" data-cue="0" data-off="1.2" data-anim="deal"></i><i data-c="K♥" data-cue="0" data-off="2.4" data-anim="deal"></i></div>
+      <div class="stamp" style="border-color:#f2c14e;color:#f2c14e;margin-top:26px;font-size:58px" data-cue="0" data-off="4.6" data-anim="stamp">BLACKJACK!</div>
+      <div class="small" style="margin-top:22px" data-cue="0" data-off="4.9">Aas + 10, boer, vrouw of heer<br>met je <b>eerste twee</b> kaarten</div>
+    </div>
+    <div class="col" style="flex:1;gap:24px">
+      <div class="panel row" data-cue="1" data-off="2">
+        <div class="hand xs"><i data-c="A♠"></i><i data-c="K♥"></i></div>
+        <div class="big gold">wint van</div>
+        <div class="hand xs"><i data-c="7♣"></i><i data-c="7♦"></i><i data-c="7♠"></i></div>
+        <div class="big">= 21</div>
+      </div>
+      <div class="panel row" style="border-color:#f2c14e" data-cue="2">
+        <div class="val gold">3 : 2</div>
+        <div class="chip" data-cue="2" data-off="2.2" data-anim="pop">€10</div>
+        <div class="arrow" data-cue="2" data-off="3">→</div>
+        <div class="big green" data-cue="2" data-off="3.3" data-anim="pop">+ €15 winst</div>
+      </div>
+      <div class="panel row" style="border-color:#ff7d7d" data-cue="3">
+        <div class="val red" style="font-size:64px">6 : 5</div>
+        <div class="txt">Sommige tafels: €10 wint dan maar <b>€12</b>.<br>Ongunstiger voor jou.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="ronde">
+  <header><span class="kick">4 · De regels</span><h2>Zo verloopt een ronde</h2></header>
+  <div class="row" style="gap:70px;align-items:flex-start">
+    <div class="col" style="width:640px;gap:30px;padding-top:16px">
+      <div class="step" data-cue="0" data-off="1.6"><span class="num">1</span>Inzetten</div>
+      <div class="step" data-cue="1"><span class="num">2</span>Kaarten delen</div>
+      <div class="step" data-cue="3"><span class="num">3</span>Spelers kiezen</div>
+      <div class="step" data-cue="3" data-off="4"><span class="num">4</span>Dealer speelt</div>
+      <div class="step" data-cue="4"><span class="num">5</span>Uitbetalen</div>
+    </div>
+    <div class="table">
+      <div class="lab" style="top:34px">DEALER</div>
+      <div class="hand" style="top:80px"><i data-c="K♣" data-cue="2" data-off=".8" data-anim="deal"></i><i data-c="back" data-cue="2" data-off="3" data-anim="deal"></i></div>
+      <div class="hand" style="top:330px"><i data-c="9♥" data-cue="1" data-off="1.4" data-anim="deal"></i><i data-c="8♠" data-cue="1" data-off="1.9" data-anim="deal"></i></div>
+      <div class="lab" style="top:556px">JIJ</div>
+      <div class="chip" style="position:absolute;left:150px;top:400px" data-cue="0" data-off="2.2" data-anim="pop">€10</div>
+      <div class="chip gold" style="position:absolute;left:150px;top:290px" data-cue="4" data-off=".4" data-anim="pop">€10</div>
+      <div class="col" style="position:absolute;right:70px;top:340px;gap:14px">
+        <span class="pill" data-cue="3" data-off=".8" data-anim="pop">Kopen?</span>
+        <span class="pill w" data-cue="3" data-off="1.5" data-anim="pop">Passen?</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="keuzes1">
+  <header><span class="kick">4 · De regels</span><h2>Jouw keuzes</h2></header>
+  <div class="row" style="align-items:stretch">
+    <div class="panel opt" data-cue="1">
+      <h3>Kopen</h3><div><span class="pill">hit</span></div>
+      <div class="txt">Je vraagt een extra kaart. Mag zo vaak je wilt, tot je boven de 21 komt.</div>
+      <div class="ill"><div class="hand xs"><i data-c="8♠"></i><i data-c="5♥"></i><i data-c="6♣" data-cue="1" data-off="3" data-anim="deal"></i></div><div class="big gold" data-cue="1" data-off="3.5">19</div></div>
+    </div>
+    <div class="panel opt" data-cue="2">
+      <h3>Passen</h3><div><span class="pill">stand</span></div>
+      <div class="txt">Je bent tevreden en neemt geen kaarten meer.</div>
+      <div class="ill"><div class="hand xs"><i data-c="10♦"></i><i data-c="9♣"></i></div><div class="big gold">19</div><span class="pill g" style="font-size:26px">klaar</span></div>
+    </div>
+    <div class="panel opt" data-cue="3">
+      <h3>Verdubbelen</h3><div><span class="pill">double down</span></div>
+      <div class="txt">Inzet × 2, daarna krijg je precies <b>één</b> kaart.</div>
+      <div class="ill"><div class="chip" style="scale:.8;margin:-10px">€10</div><div class="chip" style="scale:.8;margin:-10px -10px -10px -40px" data-cue="3" data-off="2.4" data-anim="pop">€10</div>
+        <div class="hand xs"><i data-c="6♥"></i><i data-c="5♠"></i><i data-c="K♦" data-cue="3" data-off="4.2" data-anim="deal"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="keuzes2">
+  <header><span class="kick">4 · De regels</span><h2>Jouw keuzes</h2></header>
+  <div class="row" style="align-items:stretch">
+    <div class="panel opt" data-cue="0">
+      <h3>Splitsen</h3><div><span class="pill">split</span></div>
+      <div class="txt">Twee kaarten met dezelfde waarde? Speel verder met twee handen, met een tweede, even grote inzet.</div>
+      <div class="small" data-cue="1">Azen: meestal 1 kaart per aas.<br>21 na een split is geen blackjack.</div>
+      <div class="ill"><div class="hand xs"><i data-c="8♠"></i><i data-c="8♦"></i></div>
+        <div class="arrow" data-cue="0" data-off="4.5">→</div>
+        <i class="xs" data-c="8♠" data-cue="0" data-off="5" data-anim="pop"></i><i class="xs" data-c="8♦" data-cue="0" data-off="5.3" data-anim="pop"></i></div>
+    </div>
+    <div class="panel opt" data-cue="2">
+      <h3>Opgeven</h3><div><span class="pill">surrender</span></div>
+      <div class="txt">Direct stoppen en de helft van je inzet terugkrijgen.</div>
+      <div class="small">Mag niet in elk casino.</div>
+      <div class="ill"><div class="chip" style="scale:.8;margin:-10px">€10</div><div class="arrow">→</div><div class="big gold">€5 terug</div></div>
+    </div>
+    <div class="panel opt" data-cue="3">
+      <h3>Verzekeren</h3><div><span class="pill">insurance</span></div>
+      <div class="txt">Dealer toont een aas? Wed voor de helft van je inzet dat hij blackjack heeft. Betaalt 2&nbsp;:&nbsp;1.</div>
+      <div class="ill"><div class="hand xs"><i data-c="A♣"></i><i data-c="back"></i></div>
+        <span class="pill r" style="font-size:28px" data-cue="4" data-anim="pop">Kost je op termijn geld</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="dealer">
+  <header><span class="kick">4 · De regels</span><h2>De dealer volgt <span class="gold">vaste regels</span></h2></header>
+  <div class="zones">
+    <div class="zone a" data-cue="1"><div class="rng">16 of minder</div><div class="act">KOPEN</div></div>
+    <div class="zone b" data-cue="2"><div class="rng">17 of meer</div><div class="act">PASSEN</div></div>
+    <div class="zone c" data-cue="3"><div class="rng">Boven 21</div><div class="act">BUST</div></div>
+  </div>
+  <div class="col">
+    <div class="panel txt" style="border-color:#7dffb0" data-cue="3" data-off="1.6"><b class="green">Dealer bust?</b> Dan winnen alle spelers die nog in het spel zitten.</div>
+    <div class="panel txt" style="border-color:#ff7d7d" data-cue="4"><b class="red">Zelf eerst bust?</b> Dan ben je je inzet kwijt, ook als de dealer daarna bust gaat.</div>
+    <div class="small" data-cue="2" data-off="2">Bij sommige tafels moet de dealer ook kopen op een zachte 17 (aas + 6).</div>
+  </div>
+</section>
+
+<section class="scene" id="uitbetaling">
+  <header><span class="kick">4 · De regels</span><h2>Wie wint, en hoeveel?</h2></header>
+  <table>
+    <tr data-cue="0" data-off="-.2"><th>Situatie</th><th>Uitbetaling</th><th style="text-align:right">Bij €10 inzet</th></tr>
+    <tr data-cue="0" data-off="1.4"><td>Jij hebt meer dan de dealer, of de dealer is bust</td><td>1 : 1</td><td class="green">+ €10</td></tr>
+    <tr data-cue="1"><td>Jij hebt blackjack</td><td class="gold">3 : 2</td><td class="green">+ €15</td></tr>
+    <tr data-cue="2"><td>Gelijkspel (push)</td><td>inzet terug</td><td>€0</td></tr>
+    <tr data-cue="3"><td>De dealer heeft meer, of jij bent bust</td><td>inzet kwijt</td><td class="red">− €10</td></tr>
+  </table>
+  <div class="small" style="margin-top:6px" data-cue="3" data-off="2.5">Hebben jij en de dealer allebei blackjack? Dan is het ook gelijkspel.</div>
+</section>
+
+<section class="scene" id="voorbeeld">
+  <header style="margin-bottom:14px"><span class="kick">5 · Voorbeeld</span><h2 style="font-size:60px">Een ronde spelen</h2></header>
+  <div class="row" style="gap:60px;align-items:flex-start">
+    <div class="table">
+      <div class="lab" style="top:30px">DEALER</div>
+      <div class="hand" style="top:74px">
+        <i data-c="9♥" data-cue="0" data-off="8.6" data-anim="deal"></i>
+        <span class="swap" style="width:150px;height:210px;margin-left:-57px"><i data-c="back" data-cue="0" data-off="9" data-out="2" data-outoff="2.2" data-anim="deal"></i><i data-c="7♠" data-cue="2" data-off="2.3" data-anim="fade"></i></span>
+        <i data-c="8♦" style="margin-left:-57px" data-cue="3" data-off=".7" data-anim="deal"></i>
+      </div>
+      <div class="tot swap" style="top:150px">
+        <span class="pill w" data-cue="0" data-off="9.2" data-out="2" data-outoff="3.4">9</span>
+        <span class="pill w" data-cue="2" data-off="3.5" data-out="3" data-outoff="1.8">16</span>
+        <span class="pill r" data-cue="3" data-off="1.9">24</span>
+      </div>
+      <div class="stamp" style="position:absolute;left:120px;top:130px" data-cue="3" data-off="3.2" data-anim="stamp">BUST</div>
+      <div class="hand" style="top:400px">
+        <i data-c="10♠" data-cue="0" data-off="4.4" data-anim="deal"></i><i data-c="6♦" data-cue="0" data-off="5.4" data-anim="deal"></i><i data-c="5♣" data-cue="1" data-off="3.4" data-anim="deal"></i>
+      </div>
+      <div class="tot swap" style="top:476px">
+        <span class="pill w" data-cue="0" data-off="6.6" data-out="1" data-outoff="4.6">16</span>
+        <span class="pill g" data-cue="1" data-off="4.7">21</span>
+      </div>
+      <div class="lab" style="top:634px">JIJ</div>
+      <div class="chip" style="position:absolute;left:150px;top:480px" data-cue="0" data-off="2.4" data-anim="pop">€10</div>
+      <div class="chip gold" style="position:absolute;left:150px;top:370px" data-cue="4" data-off=".3" data-anim="pop">€10</div>
+    </div>
+    <div class="side">
+      <span class="pill" data-cue="1" data-off="1.6" data-out="1" data-outoff="6" data-anim="pop">Kopen</span>
+      <span class="pill w" data-cue="1" data-off="6.2" data-anim="pop">Passen op 21</span>
+      <span class="pill w" data-cue="2" data-off="5.6" data-anim="pop">Dealer: 16 → kopen</span>
+      <div class="panel" style="border-color:#7dffb0;margin-top:20px" data-cue="4" data-anim="pop">
+        <div class="big green">Jij wint €10!</div>
+        <div class="small" style="margin-top:6px">21 tegen een dealer die bust is</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="tips">
+  <header><span class="kick">6 · Tips</span><h2>Slim beginnen</h2></header>
+  <div class="col" style="gap:18px">
+    <div class="tip" data-cue="1"><span class="num">1</span><span>Pas altijd op een <b>harde 17 of hoger</b>.</span></div>
+    <div class="tip" data-cue="2"><span class="num">2</span><span>Heb je <b>11</b>? Dan is verdubbelen bijna altijd slim.</span></div>
+    <div class="tip" data-cue="3"><span class="num">3</span><span>Splits altijd <b>azen en achten</b>, nooit tienen of vijven.</span></div>
+    <div class="tip" data-cue="4"><span class="num">4</span><span>Heb je <b>13 t/m 16</b> en toont de dealer <b>2 t/m 6</b>? Pas, en laat de dealer het risico nemen.</span></div>
+    <div class="tip" data-cue="5"><span class="num">5</span><span>Neem <b>geen verzekering</b>.</span></div>
+  </div>
+</section>
+
+<section class="scene" id="outro" style="text-align:center;justify-content:center">
+  <div class="col" style="align-items:center;gap:26px">
+    <div class="panel txt" style="width:1300px" data-cue="0">De regels verschillen een beetje per casino,<br>en <b class="gold">het huis heeft altijd een klein voordeel</b>.</div>
+    <div class="row" data-cue="1"><span class="pill r" style="font-size:40px">18+</span><span class="txt">Speel voor de lol, nooit met geld dat je niet kunt missen.</span></div>
+    <div class="fan row" style="margin-top:30px;gap:0" data-cue="2" data-anim="pop"><i data-c="A♥" style="rotate:-8deg"></i><i data-c="J♠" style="rotate:8deg;margin-left:-50px"></i></div>
+    <h2 class="gold" style="font-size:96px" data-cue="2" data-off=".4" data-anim="pop">Veel plezier!</h2>
+  </div>
+</section>
+
+<div id="subs"></div>
+<div id="bar"></div>
+</div>
+
+<script src="timing.js"></script>
+<script>
+// Kaarten opbouwen uit data-c="A♠"
+document.querySelectorAll('[data-c]').forEach(el => {
+  const v = el.dataset.c; el.classList.add('card');
+  if (v === 'back') { el.classList.add('back'); return; }
+  const s = v.slice(-1), r = v.slice(0, -1);
+  if ('♥♦'.includes(s)) el.classList.add('red');
+  el.innerHTML = `<b class="tl">${r}<span>${s}\uFE0E</span></b><span class="mid">${s}\uFE0E</span><b class="br">${r}<span>${s}\uFE0E</span></b>`;
+});
+
+// Tijdlijn: elk element met data-cue verschijnt op het moment dat de bijbehorende zin begint
+const T = window.TIMING, EASE = 'cubic-bezier(.2,.8,.2,1)';
+const IN = {
+  up:    [[{opacity: 0, transform: 'translateY(40px)'}, {opacity: 1, transform: 'none'}], 500],
+  fade:  [[{opacity: 0}, {opacity: 1}], 300],
+  pop:   [[{opacity: 0, transform: 'scale(.5)'}, {opacity: 1, transform: 'scale(1.1)', offset: .7}, {opacity: 1, transform: 'none'}], 450],
+  deal:  [[{opacity: 0, transform: 'translate(520px,-420px) rotate(30deg)'}, {opacity: 1, transform: 'none'}], 520],
+  stamp: [[{opacity: 0, transform: 'scale(2.6)'}, {opacity: 1, transform: 'none'}], 280],
+};
+T.scenes.forEach(sc => {
+  const el = document.getElementById(sc.id), d = (sc.end - sc.start) * 1000, f = 350 / d;
+  el.animate([{opacity: 0, offset: 0}, {opacity: 1, offset: f}, {opacity: 1, offset: 1 - f}, {opacity: 0, offset: 1}], {delay: sc.start * 1000, duration: d, fill: 'both'});
+  el.querySelectorAll('[data-stg]').forEach(c => [...c.children].forEach((ch, i) => {
+    ch.dataset.cue = c.dataset.cue; ch.dataset.off = +(c.dataset.off || 0) + i * +c.dataset.stg;
+    if (c.dataset.canim) ch.dataset.anim = c.dataset.canim;
+  }));
+  el.querySelectorAll('[data-cue]').forEach(e => {
+    if (e.hasAttribute('data-stg')) return;
+    const [kf, dur] = IN[e.dataset.anim || 'up'];
+    const t0 = (sc.cues[+e.dataset.cue] + +(e.dataset.off || 0)) * 1000;
+    if (e.dataset.out === undefined) { e.animate(kf, {delay: t0, duration: dur, fill: 'both', easing: EASE}); return; }
+    const t1 = (sc.cues[+e.dataset.out] + +(e.dataset.outoff || 0)) * 1000, total = t1 - t0 + 200;
+    const frames = kf.map((k, i) => ({...k, offset: (k.offset ?? i / (kf.length - 1)) * dur / total}));
+    frames.push({...kf[kf.length - 1], offset: (total - 200) / total}, {opacity: 0, offset: 1});
+    e.animate(frames, {delay: t0, duration: total, fill: 'both'});
+  });
+  // Ondertitels: lange zinnen in ongeveer even grote stukken van hooguit ~95 tekens
+  const subs = document.getElementById('subs');
+  sc.subs.forEach(s => {
+    const chunks = []; let cur = ''; const max = s.text.length / Math.ceil(s.text.length / 95) + 8;
+    s.text.split(' ').forEach(w => { if ((cur + ' ' + w).length > max) { chunks.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; });
+    chunks.push(cur);
+    let t = s.t0; const len = s.text.length;
+    chunks.forEach((c, i) => {
+      const dd = (s.t1 - s.t0) * c.length / len * 1000 + (i === chunks.length - 1 ? 250 : 0);
+      const n = document.createElement('div'); n.className = 'sub'; n.textContent = c; subs.appendChild(n);
+      n.animate([{opacity: 0, offset: 0}, {opacity: 1, offset: 60 / dd}, {opacity: 1, offset: 1 - 60 / dd}, {opacity: 0, offset: 1}], {delay: t * 1000, duration: dd, fill: 'both'});
+      t += dd / 1000;
+    });
+  });
+});
+document.getElementById('bar').animate([{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], {duration: T.total * 1000, fill: 'both'});
+
+// Voor het renderen: tijdlijn stilzetten en naar een exact moment springen
+window.seek = ms => document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms; });
+const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); document.getElementById('stage').style.transform = `scale(${k})`; };
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
