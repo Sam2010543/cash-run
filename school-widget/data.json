@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-31T21:14:48Z",
+  "example": true,
+  "lessons": [
+    {"day": 1, "hour": 1, "start": "08:30", "end": "09:20", "subject": "Nederlands", "room": "B12"},
+    {"day": 1, "hour": 2, "start": "09:20", "end": "10:10", "subject": "Wiskunde", "room": "A04"},
+    {"day": 1, "hour": 3, "start": "10:30", "end": "11:20", "subject": "Engels", "room": "C21"},
+    {"day": 1, "hour": 4, "start": "11:20", "end": "12:10", "subject": "Economie", "room": "B07"},
+    {"day": 1, "hour": 5, "start": "12:40", "end": "13:30", "subject": "Aardrijkskunde", "room": "A11"},
+    {"day": 1, "hour": 6, "start": "13:30", "end": "14:20", "subject": "Gym", "room": "Gym 2"},
+    {"day": 2, "hour": 1, "start": "08:30", "end": "09:20", "subject": "Wiskunde", "room": "A04"},
+    {"day": 2, "hour": 2, "start": "09:20", "end": "10:10", "subject": "Geschiedenis", "room": "C03"},
+    {"day": 2, "hour": 3, "start": "10:30", "end": "11:20", "subject": "Nederlands", "room": "B12"},
+    {"day": 2, "hour": 4, "start": "11:20", "end": "12:10", "subject": "Biologie", "room": "D15"},
+    {"day": 2, "hour": 5, "start": "12:40", "end": "13:30", "subject": "Maatschappijleer", "room": "B09"},
+    {"day": 3, "hour": 2, "start": "09:20", "end": "10:10", "subject": "Engels", "room": "C21"},
+    {"day": 3, "hour": 3, "start": "10:30", "end": "11:20", "subject": "Economie", "room": "B07"},
+    {"day": 3, "hour": 4, "start": "11:20", "end": "12:10", "subject": "Wiskunde", "room": "A04"},
+    {"day": 3, "hour": 5, "start": "12:40", "end": "13:30", "subject": "Duits", "room": "C18"},
+    {"day": 4, "hour": 1, "start": "08:30", "end": "09:20", "subject": "Biologie", "room": "D15"},
+    {"day": 4, "hour": 2, "start": "09:20", "end": "10:10", "subject": "Nederlands", "room": "B12"},
+    {"day": 4, "hour": 3, "start": "10:30", "end": "11:20", "subject": "Geschiedenis", "room": "C03"},
+    {"day": 4, "hour": 4, "start": "11:20", "end": "12:10", "subject": "Engels", "room": "C21"},
+    {"day": 4, "hour": 5, "start": "12:40", "end": "13:30", "subject": "Wiskunde", "room": "A04"},
+    {"day": 4, "hour": 6, "start": "13:30", "end": "14:20", "subject": "Mentoruur", "room": "B12"},
+    {"day": 5, "hour": 1, "start": "08:30", "end": "09:20", "subject": "Duits", "room": "C18"},
+    {"day": 5, "hour": 2, "start": "09:20", "end": "10:10", "subject": "Economie", "room": "B07"},
+    {"day": 5, "hour": 3, "start": "10:30", "end": "11:20", "subject": "Aardrijkskunde", "room": "A11"},
+    {"day": 5, "hour": 4, "start": "11:20", "end": "12:10", "subject": "Nederlands", "room": "B12"}
+  ]
+}

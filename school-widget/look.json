@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "next lesson with time and room, today's lessons one by one, weather now with temperature and rain",
+  "asked": "",
+  "theme": false,
+  "build": "weather",
+  "things": ["period number tile", "timetable grid", "classroom door sign", "school bell", "planner page", "weather strip of the day"],
+  "ideas": [
+    {"name": "Period tiles", "body": "square tile with the period number leads each lesson row, deep blue on white", "holds": "tile shows the period, tile of the lesson now is filled, weather sits top right", "detail": "no teacher codes, no week view", "own": false, "ground": "#FFFFFF #1F4FD8 #12151C #6B7280, dark #12151C", "type": "rounded", "rows": "tile, subject, time and room at the end", "fit": 5},
+    {"name": "Door sign", "body": "one big classroom sign in teal holds the next room, lessons listed below", "holds": "sign shows room and subject of the next lesson, weather as a small line", "detail": "no period numbers", "own": false, "ground": "#0E6B66 #FFFFFF #BFE9E4 #083F3C, dark #083F3C", "type": "default", "rows": "time first, then subject", "fit": 3},
+    {"name": "Day line", "body": "a time line of the school day with blocks per lesson on a sky blue ground", "holds": "block length is lesson length, a dot marks now, temperature above", "detail": "no rooms in small", "own": true, "ground": "#DDEEFF #0B3A75 #2F7DE1 #5B6B80, dark #0B1E36", "type": "default", "rows": "blocks with subject names", "fit": 3},
+    {"name": "Calm planner", "body": "white card, ink and gray text, one blue for the icon and the mark of the lesson now", "holds": "next lesson as headline, plain rows of time, subject and room, weather in the meta line", "detail": "no tiles, no shapes", "own": false, "ground": "#FFFFFF #12151C #6B7280 #2563EB, dark #12151C", "type": "default", "rows": "time, subject, room in gray", "fit": 4, "calm": true}
+  ]
+}
