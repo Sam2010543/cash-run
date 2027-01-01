@@ -2,5 +2,5 @@
 // Laat je ze leeg, dan werkt de site als proefstand op alleen dit toestel.
 window.PUSHUPS_CONFIG = {
   url: "",  // bijvoorbeeld "https://abcdefgh.supabase.co"
-  key: "",  // de publishable key (begint met sb_publishable_)
+  key: "sb_publishable_kb-QGOQ9italhY-AICLZIw_jSfvslgs",  // de publishable key (begint met sb_publishable_)
 };
