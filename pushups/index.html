@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>365 push-ups 2027</title>
+<meta name="theme-color" content="#14213a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="365 push-ups">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one phone-width column. A giant numeral for today's count carries the page;
+   scoreboard, stakes and the 12-month calendar stay quiet around it. */
+:root{
+  --paper:#eceff3; --card:#ffffff; --ink:#14213a; --muted:#5b6780; --line:#d2d8e1;
+  --sam:#e8481f; --coen:#0b86ad; --warn:#b8321f; --ok:#1d7f4d;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1726; --card:#172338; --ink:#eef1f5; --muted:#95a2ba; --line:#2b3a56;
+    --sam:#ff6c47; --coen:#3bb9e2; --warn:#ff7a66; --ok:#4fc98a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1726; --card:#172338; --ink:#eef1f5; --muted:#95a2ba; --line:#2b3a56;
+  --sam:#ff6c47; --coen:#3bb9e2; --warn:#ff7a66; --ok:#4fc98a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-direction:column;gap:16px}
+.p1{--pc:var(--sam)} .p2{--pc:var(--coen)}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.who{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px 6px 8px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--pc);flex:none}
+
+.notice{border:1.5px solid var(--warn);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:500}
+.notice[hidden]{display:none}
+
+/* today */
+.today{background:var(--ink);color:var(--paper);border-radius:20px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.today .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.big{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.num{font-family:var(--display);font-weight:900;font-size:clamp(104px,34vw,168px);line-height:.8;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.unit{font-family:var(--display);font-weight:800;font-size:26px;line-height:1;text-transform:uppercase;letter-spacing:.03em;padding-bottom:4px}
+.unit small{display:block;font-family:var(--body);font-weight:500;font-size:13px;letter-spacing:0;text-transform:none;opacity:.75;margin-top:6px}
+.yearbar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--paper) 22%,transparent);overflow:hidden}
+.yearbar i{display:block;height:100%;background:var(--paper);border-radius:3px}
+.status{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 11px 5px 8px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--paper) 14%,transparent)}
+.pill.done{background:var(--pc);color:#fff}
+.pill.done .dot{background:#fff}
+.cta{border:0;border-radius:14px;background:var(--paper);color:var(--ink);font-weight:700;font-size:17px;padding:14px 16px;text-align:center}
+.cta[disabled]{opacity:.6;cursor:default}
+
+/* scoreboard */
+h2{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.05em;text-transform:uppercase;margin:8px 0 0}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.player{background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--pc);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.player.me{border-color:var(--pc)}
+.pname{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-family:var(--display);font-weight:800;font-size:26px;text-transform:uppercase;letter-spacing:.03em;line-height:1}
+.pname span{font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--pc)}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat .lab{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.stat .val{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.stat .val em{font-style:normal;font-size:16px;color:var(--muted);font-weight:600}
+.stat .sub{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pc);border-radius:3px}
+.missed{font-size:13px;font-weight:600}
+.missed.bad{color:var(--warn)} .missed.good{color:var(--ok)}
+
+.stakes{border:1.5px dashed var(--ink);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.stakes b{font-family:var(--display);font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.04em}
+.stakes p{margin:0;font-size:14px;color:var(--muted)}
+.stakes .lead{color:var(--ink);font-weight:600;font-size:15px}
+
+/* calendar */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:5px;border-radius:3px;background:var(--pc);display:inline-block}
+.month{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px}
+.month h3{margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--display);font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.05em}
+.month h3 small{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:11px;font-weight:600;color:var(--muted);text-align:center;padding-bottom:2px}
+.day{aspect-ratio:1/1.08;border:1.5px solid transparent;border-radius:10px;background:var(--paper);padding:4px 4px 5px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;min-width:0;text-align:left}
+.day .dom{font-size:11px;font-weight:600;color:var(--muted);line-height:1}
+.day .n{font-family:var(--display);font-weight:800;font-size:clamp(15px,4.6vw,20px);line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.day .marks{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.day .marks i{height:5px;border-radius:3px;background:var(--line)}
+.day .marks i.on{background:var(--pc)}
+.day.future{background:transparent;border-color:var(--line);opacity:.55}
+.day.now{border-color:var(--ink);background:var(--card);box-shadow:0 0 0 2px var(--ink)}
+.day.gap{background:var(--warn);border-color:var(--warn)}
+.day.gap .n,.day.gap .dom{color:var(--paper)}
+.day.done{background:var(--ok);border-color:var(--ok);opacity:1}
+.day.done .n,.day.done .dom{color:var(--paper)}
+.day.gap .marks i,.day.done .marks i{background:color-mix(in srgb,var(--paper) 35%,transparent)}
+.day.gap .marks i.on,.day.done .marks i.on{background:var(--pc);box-shadow:0 0 0 1px var(--paper)}
+
+/* sheet */
+.overlay{position:fixed;inset:0;background:rgba(8,14,26,.6);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.overlay[hidden]{display:none}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 26px;display:flex;flex-direction:column;gap:14px}
+.sheet h3{margin:0;font-family:var(--display);font-weight:900;font-size:34px;line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.sheet p{margin:0;font-size:15px}
+.sheet .mut{color:var(--muted);font-size:14px}
+.sheet video,.sheet img{width:100%;max-height:46vh;border-radius:12px;background:#000;object-fit:contain}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:14px;padding:13px 14px;font-weight:700;font-size:16px;text-align:center;display:block}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.danger{background:transparent;color:var(--warn);border-color:var(--warn)}
+.btn[disabled]{opacity:.5;cursor:default}
+.pick{position:relative;overflow:hidden}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+.entry{border:1.5px solid var(--line);border-left:5px solid var(--pc);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.entry .head{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.entry .head span{font-weight:500;color:var(--muted);font-size:13px}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ink)}
+.err{color:var(--warn);font-weight:600;font-size:14px}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choose button{border:0;border-radius:16px;background:var(--pc);color:#fff;font-family:var(--display);font-weight:900;font-size:38px;text-transform:uppercase;letter-spacing:.03em;padding:26px 8px}
+@media (prefers-reduced-motion:no-preference){ .bar i,.yearbar i,.prog i{transition:width .4s ease} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">365 push-ups · 2027</p>
+    <button class="who" id="whoBtn" type="button" aria-label="Wissel van speler"><i class="dot"></i><span id="whoName">Kies speler</span></button>
+  </header>
+
+  <div class="notice" id="notice" hidden></div>
+
+  <section class="today" aria-live="polite">
+    <div class="eyebrow" id="tEyebrow"></div>
+    <div class="big"><div class="num" id="tNum">1</div><div class="unit"><span id="tUnit">push-ups</span><small id="tSub"></small></div></div>
+    <div class="yearbar" aria-hidden="true"><i id="tBar"></i></div>
+    <div class="status" id="tStatus"></div>
+    <button class="cta" id="tCta" type="button">Film en vink af</button>
+  </section>
+
+  <h2>Stand</h2>
+  <section class="board" id="board"></section>
+
+  <section class="stakes">
+    <b>De inzet</b>
+    <p class="lead" id="lead"></p>
+    <p>Wie verliest betaalt het eten. Wie wint kiest waar we eten. Mis je één dag, dan ben je meteen af en heb je verloren.</p>
+  </section>
+
+  <h2>Kalender</h2>
+  <div class="legend"><span class="p1"><i></i>Sam</span><span class="p2"><i></i>Coen</span><span>Groen = door jou gedaan</span><span>Rood = door jou gemist</span></div>
+  <div id="cal" style="display:flex;flex-direction:column;gap:12px"></div>
+</div>
+
+<div class="overlay" id="overlay" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+const YEAR = 2027, DAYS = 365, TOTAL = DAYS * (DAYS + 1) / 2; // 66.795
+const NAMES = { 1: "Sam", 2: "Coen" };
+const MONTHS = ["Januari","Februari","Maart","April","Mei","Juni","Juli","Augustus","September","Oktober","November","December"];
+const nf = new Intl.NumberFormat("nl-NL");
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+const state = { me: 0, checks: new Map(), loaded: false };
+try { const m = +localStorage.getItem("pushups2027.me"); if (m === 1 || m === 2) state.me = m; } catch (e) {}
+
+// ---------- dates ----------
+const dateOf = d => new Date(YEAR, 0, d);
+function todayIndex() { // 0 = before 2027, 1..365 = day of year, 366 = after
+  const n = new Date();
+  if (n.getFullYear() < YEAR) return 0;
+  if (n.getFullYear() > YEAR) return DAYS + 1;
+  return Math.round((new Date(YEAR, n.getMonth(), n.getDate()) - new Date(YEAR, 0, 1)) / 864e5) + 1;
+}
+const fmtDate = d => dateOf(d).toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long" });
+const key = (p, d) => p + "_" + d;
+const has = (p, d) => state.checks.has(key(p, d));
+
+function stats(p) {
+  const t = todayIndex();
+  let days = 0, reps = 0, missed = 0, first = 0;
+  for (let d = 1; d <= DAYS; d++) {
+    if (has(p, d)) { days++; reps += d; }
+    else if (d < t) { missed++; if (!first) first = d; }
+  }
+  return { days, reps, missed, first };
+}
+
+// ---------- calendar (built once) ----------
+const cells = [];
+function buildCalendar() {
+  const cal = $("cal");
+  let d = 1;
+  for (let m = 0; m < 12; m++) {
+    const box = el("section", "month");
+    const h = el("h3", null, MONTHS[m]);
+    const len = new Date(YEAR, m + 1, 0).getDate();
+    h.append(el("small", null, d + " t/m " + (d + len - 1) + " per dag"));
+    const grid = el("div", "grid");
+    for (const w of ["ma","di","wo","do","vr","za","zo"]) grid.append(el("div", "dow", w));
+    const lead = (new Date(YEAR, m, 1).getDay() + 6) % 7;
+    for (let i = 0; i < lead; i++) grid.append(el("div"));
+    for (let dom = 1; dom <= len; dom++, d++) {
+      const b = el("button", "day");
+      b.type = "button"; b.dataset.d = d;
+      b.append(el("span", "dom", dom), el("span", "n", d));
+      const marks = el("span", "marks");
+      const a = el("i", "p1"), c = el("i", "p2");
+      marks.append(a, c); b.append(marks);
+      cells[d] = { b, a, c };
+      grid.append(b);
+    }
+    box.append(h, grid); cal.append(box);
+  }
+  cal.addEventListener("click", e => { const b = e.target.closest(".day"); if (b) openDay(+b.dataset.d); });
+}
+
+// ---------- render ----------
+function render() {
+  const t = todayIndex(), me = state.me;
+  document.body.className = me ? "p" + me : "";
+  $("whoName").textContent = me ? "Ik ben " + NAMES[me] : "Kies speler";
+
+  // today
+  const cta = $("tCta"), status = $("tStatus");
+  status.replaceChildren();
+  if (t === 0) {
+    $("tEyebrow").textContent = "Start op 1 januari 2027";
+    $("tNum").textContent = "1"; $("tUnit").textContent = "push-up"; $("tSub").textContent = "op dag 1, daarna elke dag één erbij";
+    $("tBar").style.width = "0%"; cta.hidden = true;
+  } else if (t > DAYS) {
+    const s = stats(me || 1);
+    $("tEyebrow").textContent = "Het jaar zit erop";
+    $("tNum").textContent = nf.format(s.reps); $("tUnit").textContent = "push-ups";
+    $("tSub").textContent = (me ? NAMES[me] : "Sam") + " in heel 2027"; $("tBar").style.width = "100%"; cta.hidden = true;
+  } else {
+    $("tEyebrow").textContent = "Dag " + t + " van 365 · " + fmtDate(t);
+    $("tNum").textContent = t; $("tUnit").textContent = t === 1 ? "push-up" : "push-ups";
+    $("tSub").textContent = "vandaag, nog " + (DAYS - t) + " dagen daarna";
+    $("tBar").style.width = (t / DAYS * 100) + "%";
+    for (const p of [1, 2]) {
+      const done = has(p, t);
+      const pill = el("span", "pill p" + p + (done ? " done" : ""));
+      pill.append(el("i", "dot"), document.createTextNode(NAMES[p] + (done ? " heeft afgevinkt" : " nog niet")));
+      status.append(pill);
+    }
+    cta.hidden = false;
+    const mine = me && has(me, t);
+    cta.textContent = !me ? "Kies eerst wie je bent" : stats(me).first ? "Je bent af" : mine ? "Vandaag gedaan · bekijk video" : "Film " + t + (t === 1 ? " push-up" : " push-ups") + " en vink af";
+  }
+
+  // scoreboard
+  const board = $("board"); board.replaceChildren();
+  const st = { 1: stats(1), 2: stats(2) };
+  for (const p of [1, 2]) {
+    const s = st[p], card = el("article", "player p" + p + (p === me ? " me" : ""));
+    const name = el("div", "pname", NAMES[p]); if (p === me) name.append(el("span", null, "JIJ"));
+    const a = el("div", "stat");
+    const v1 = el("div", "val", s.days); v1.append(el("em", null, " / 365"));
+    a.append(el("div", "lab", "Dagen gedaan"), v1, el("div", "sub", "nog " + (DAYS - s.days) + " te gaan"));
+    const bar1 = el("div", "bar"); const i1 = el("i"); i1.style.width = (s.days / DAYS * 100) + "%"; bar1.append(i1);
+    const b = el("div", "stat");
+    b.append(el("div", "lab", "Push-ups gedaan"), el("div", "val", nf.format(s.reps)), el("div", "sub", "nog " + nf.format(TOTAL - s.reps) + " van " + nf.format(TOTAL)));
+    const bar2 = el("div", "bar"); const i2 = el("i"); i2.style.width = (s.reps / TOTAL * 100) + "%"; bar2.append(i2);
+    const miss = el("div", "missed " + (s.missed ? "bad" : "good"), s.first ? "Af: dag " + s.first + " gemist" : "Nog in het spel");
+    card.append(name, a, bar1, b, bar2, miss); board.append(card);
+  }
+
+  // standing
+  const lead = $("lead"), m1 = st[1].missed, m2 = st[2].missed;
+  if (t === 0) lead.textContent = "Nog niets te verliezen. Op 1 januari begint het.";
+  else {
+    const f1 = st[1].first, f2 = st[2].first;
+    if (!f1 && !f2) lead.textContent = t > DAYS ? "Allebei gehaald. Niemand is af, dus niemand betaalt." : "Allebei nog in het spel. Niemand heeft een dag gemist.";
+    else if (f1 === f2) lead.textContent = "Allebei af op dag " + f1 + ". Gelijkspel.";
+    else {
+      const l = !f2 || (f1 && f1 < f2) ? 1 : 2, w = 3 - l;
+      lead.textContent = NAMES[l] + " is af: dag " + st[l].first + " gemist. " + NAMES[w] + " wint en kiest waar we eten, " + NAMES[l] + " betaalt.";
+    }
+  }
+
+  // calendar
+  for (let d = 1; d <= DAYS; d++) {
+    const c = cells[d], d1 = has(1, d), d2 = has(2, d);
+    c.a.classList.toggle("on", d1); c.c.classList.toggle("on", d2);
+    c.b.classList.toggle("future", d > t);
+    c.b.classList.toggle("now", d === t);
+    c.b.classList.toggle("gap", !!me && d < t && !has(me, d));
+    c.b.classList.toggle("done", !!me && has(me, d));
+    c.b.setAttribute("aria-label", fmtDate(d) + ", " + d + " push-ups. Sam " + (d1 ? "gedaan" : "niet gedaan") + ", Coen " + (d2 ? "gedaan" : "niet gedaan"));
+  }
+}
+
+// ---------- sheet ----------
+let busy = false;
+function openSheet(nodes) { const s = $("sheet"); s.replaceChildren(...nodes); $("overlay").hidden = false; s.scrollTop = 0; }
+function closeSheet() { if (busy) return; $("overlay").hidden = true; $("sheet").replaceChildren(); }
+$("overlay").addEventListener("click", e => { if (e.target === $("overlay")) closeSheet(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+function choosePlayer() {
+  const row = el("div", "choose");
+  for (const p of [1, 2]) {
+    const b = el("button", "p" + p, NAMES[p]); b.type = "button";
+    b.onclick = () => { state.me = p; try { localStorage.setItem("pushups2027.me", p); } catch (e) {} closeSheet(); render(); };
+    row.append(b);
+  }
+  openSheet([el("h3", null, "Wie ben jij?"), el("p", "mut", "Kies één keer je naam. Je vinkt alleen je eigen dagen af; de ander ziet wat je hebt gedaan. Wisselen kan rechtsboven."), row]);
+}
+$("whoBtn").onclick = choosePlayer;
+$("tCta").onclick = () => { if (!state.me) return choosePlayer(); const t = todayIndex(); if (t >= 1 && t <= DAYS) openDay(t); };
+
+function mediaFor(doc) {
+  if (!doc || typeof doc.path !== "string" || !/^[\w\/.-]+$/.test(doc.path) || doc.path.includes("..")) return null;
+  if (doc.kind === "image") { const i = el("img"); i.alt = "Beelden uit de video"; i.src = mediaURL(doc.path); return i; }
+  const v = el("video"); v.controls = true; v.playsInline = true; v.preload = "metadata"; v.src = mediaURL(doc.path); return v;
+}
+
+function openDay(d) {
+  const t = todayIndex(), me = state.me, nodes = [];
+  nodes.push(el("h3", null, d + (d === 1 ? " push-up" : " push-ups")));
+  nodes.push(el("p", "mut", "Dag " + d + " · " + fmtDate(d)));
+  for (const p of [1, 2]) {
+    const doc = state.checks.get(key(p, d));
+    const box = el("div", "entry p" + p), head = el("div", "head", NAMES[p]);
+    if (doc) {
+      const when = new Date(+doc.ts || 0), late = when > new Date(YEAR, 0, d + 1);
+      head.append(el("span", null, (late ? "ingehaald op " : "afgevinkt ") + when.toLocaleDateString("nl-NL", { day: "numeric", month: "short" }) + " " + when.toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" })));
+      box.append(head);
+      const m = mediaFor(doc); if (m) box.append(m);
+      if (doc.kind === "video" && +doc.rate > 1) box.append(el("p", "mut", "Video is " + (+doc.rate).toFixed(1).replace(".", ",") + "× versneld om hem klein te houden."));
+      if (doc.kind === "local") box.append(el("p", "mut", "Proefstand: de video is niet opgeslagen."));
+      if (doc.kind === "image") box.append(el("p", "mut", "De video was te groot om op te slaan; dit zijn zes beelden eruit."));
+      if (p === me) {
+        const del = el("button", "btn danger", "Afvinken ongedaan maken"); del.type = "button";
+        let armed = false;
+        del.onclick = async () => {
+          if (!armed) { armed = true; del.textContent = "Zeker weten? Tik nog een keer"; return; }
+          del.disabled = true;
+          try { await removeCheck(p, d, doc.path); closeSheet(); refresh(); }
+          catch (e) { del.disabled = false; box.append(el("p", "err", "Verwijderen lukte niet. Probeer het opnieuw.")); }
+        };
+        box.append(del);
+      }
+    } else {
+      head.append(el("span", null, d > t ? "nog niet aan de beurt" : d < t ? "gemist" : "nog niet gedaan"));
+      box.append(head);
+      if (p === me && d === t && stats(me).first) box.append(el("p", "err", "Je bent af: dag " + stats(me).first + " gemist. Afvinken kan niet meer."));
+      else if (p === me && d === t) uploadUI(box, d);
+      else if (p === me && d < t) box.append(el("p", "mut", "Deze dag is voorbij. Inhalen kan niet."));
+    }
+    nodes.push(box);
+  }
+  if (!me) nodes.push(el("p", "mut", "Kies rechtsboven wie je bent om af te vinken."));
+  const close = el("button", "btn ghost", "Sluiten"); close.type = "button"; close.onclick = closeSheet;
+  nodes.push(close);
+  openSheet(nodes);
+}
+
+function uploadUI(box, d) {
+  if (!state.loaded) { box.append(el("p", "err", "Nog aan het laden. Probeer het zo opnieuw.")); return; }
+  const info = el("p", "mut", "Film jezelf terwijl je " + d + (d === 1 ? " push-up doet" : " push-ups doet") + ". Zonder video kun je niet afvinken.");
+  const pick = el("label", "btn pick", "Video");
+  const input = el("input"); input.type = "file"; input.accept = "video/*"; input.id = "videoPick"; pick.append(input);
+  const preview = el("div"), msg = el("p", "mut"), prog = el("div", "prog"), pi = el("i"); prog.append(pi); prog.hidden = true;
+  const go = el("button", "btn", "Vink af"); go.type = "button"; go.disabled = true;
+  box.append(info, pick, go, preview, msg, prog);
+  let file = null, dur = 0;
+  input.onchange = () => {
+    file = input.files && input.files[0]; preview.replaceChildren(); go.disabled = true; msg.className = "mut"; msg.textContent = "";
+    if (!file) return;
+    if (!/^video\//.test(file.type) && !/\.(mp4|mov|m4v|webm)$/i.test(file.name)) { msg.className = "err"; msg.textContent = "Dit is geen video. Kies een filmpje."; file = null; return; }
+    const v = el("video"); v.controls = true; v.playsInline = true; v.muted = true; v.src = URL.createObjectURL(file);
+    v.onloadedmetadata = () => {
+      dur = isFinite(v.duration) ? v.duration : 0;
+      const short = dur && dur < d * 0.5;
+      msg.className = short ? "err" : "mut";
+      msg.textContent = "Video van " + Math.round(dur) + " seconden." + (short ? " Dat is erg kort voor " + d + " push-ups. Klopt dit filmpje?" : " Kijk hem na en vink af.");
+    };
+    v.onerror = () => { msg.className = "err"; msg.textContent = "Deze video kan niet worden afgespeeld. Probeer een andere."; go.disabled = true; };
+    preview.append(v); pick.firstChild.textContent = "Andere video"; go.disabled = false;
+  };
+  go.onclick = async () => {
+    if (!file || busy) return;
+    if (stats(state.me).first) { go.disabled = true; msg.className = "err"; msg.textContent = "Je bent af. Afvinken kan niet meer."; return; }
+    if (todayIndex() !== d) { go.disabled = true; msg.className = "err"; msg.textContent = "Deze dag is voorbij. Inhalen kan niet."; return; }
+    busy = true; go.disabled = true; pick.hidden = true; prog.hidden = false; msg.className = "mut";
+    const step = (text, f) => { msg.textContent = text; pi.style.width = Math.round((f || 0) * 100) + "%"; };
+    try {
+      const out = !ONLINE ? { kind: "local", rate: 1 } : await prepare(file, f => step("Video klein maken… laat dit scherm open.", f * 0.8));
+      step("Uploaden…", 0.85);
+      const path = ONLINE ? await uploadVideo(out.blob, state.me, d) : "";
+      step("Afvinken…", 0.95);
+      await saveCheck({ p: state.me, d, ts: Date.now(), path, kind: out.kind, dur: Math.round(dur), rate: out.rate });
+      busy = false; closeSheet(); refresh();
+    } catch (e) {
+      busy = false; go.disabled = false; pick.hidden = false; prog.hidden = true; msg.className = "err";
+      msg.textContent = "Inleveren lukte niet" + (e && e.message ? " (" + String(e.message).slice(0, 120) + ")" : "") + ". Probeer het opnieuw.";
+    }
+  };
+}
+
+// ---------- video: keep small enough to store (the shared storage is small) ----------
+const SMALL = 2 * 1024 * 1024;
+async function prepare(file, onProg) {
+  if (file.size <= SMALL && /^video\/(mp4|webm)$/.test(file.type)) return { blob: file, kind: "video", rate: 1 };
+  try { return await shrink(file, onProg); }
+  catch (e) { return { blob: await contactSheet(file), kind: "image", rate: 0 }; }
+}
+function loadVideo(file) {
+  return new Promise((res, rej) => {
+    const v = document.createElement("video");
+    v.muted = true; v.playsInline = true; v.preload = "auto";
+    v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none";
+    document.body.append(v);
+    const to = setTimeout(() => { v.remove(); rej(new Error("video laadt niet")); }, 15000);
+    v.onloadeddata = () => { clearTimeout(to); res(v); };
+    v.onerror = () => { clearTimeout(to); v.remove(); rej(new Error("video onleesbaar")); };
+    v.src = URL.createObjectURL(file);
+  });
+}
+function fit(v, max) {
+  const s = Math.min(1, max / Math.max(v.videoWidth, v.videoHeight));
+  return [Math.max(2, Math.round(v.videoWidth * s / 2) * 2), Math.max(2, Math.round(v.videoHeight * s / 2) * 2)];
+}
+async function shrink(file, onProg) {
+  if (!self.MediaRecorder) throw new Error("geen recorder");
+  const mime = ["video/mp4", "video/webm;codecs=vp8", "video/webm"].find(m => MediaRecorder.isTypeSupported(m));
+  if (!mime) throw new Error("geen formaat");
+  const v = await loadVideo(file);
+  try {
+    const dur = isFinite(v.duration) ? v.duration : 0;
+    const rate = Math.min(16, Math.max(1, dur / 45)); // at most ~45 s of waiting
+    const [w, h] = fit(v, 320);
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const ctx = c.getContext("2d");
+    const rec = new MediaRecorder(c.captureStream(15), { mimeType: mime, videoBitsPerSecond: 200000 });
+    const parts = []; rec.ondataavailable = e => e.data.size && parts.push(e.data);
+    const blob = await new Promise((res, rej) => {
+      let last = -1, lastMove = Date.now(), done = false;
+      const finish = err => { if (done) return; done = true; clearInterval(watch); try { rec.state !== "inactive" && rec.stop(); } catch (e) {} if (err) rej(err); };
+      const watch = setInterval(() => {
+        if (v.currentTime !== last) { last = v.currentTime; lastMove = Date.now(); }
+        else if (Date.now() - lastMove > 10000) finish(new Error("video loopt vast"));
+      }, 1000);
+      rec.onstop = () => { const b = new Blob(parts, { type: mime.split(";")[0] }); b.size > 2000 ? res(b) : rej(new Error("lege opname")); };
+      rec.onerror = () => finish(new Error("opname mislukt"));
+      const draw = () => { if (done) return; ctx.drawImage(v, 0, 0, w, h); if (dur) onProg(Math.min(1, v.currentTime / dur)); requestAnimationFrame(draw); };
+      v.onended = () => { ctx.drawImage(v, 0, 0, w, h); setTimeout(() => finish(), 200); };
+      v.playbackRate = rate; rec.start(1000);
+      v.play().then(draw, e => finish(e));
+    });
+    if (blob.size > 8 * 1024 * 1024) throw new Error("te groot");
+    return { blob, kind: "video", rate };
+  } finally { v.pause(); v.remove(); }
+}
+async function contactSheet(file) {
+  const v = await loadVideo(file);
+  try {
+    const dur = isFinite(v.duration) ? v.duration : 0, [w, h] = fit(v, 320);
+    const c = document.createElement("canvas"); c.width = w * 3; c.height = h * 2;
+    const ctx = c.getContext("2d");
+    for (let i = 0; i < 6; i++) {
+      await new Promise(res => { const to = setTimeout(res, 4000); v.onseeked = () => { clearTimeout(to); res(); }; v.currentTime = dur * (i + 0.5) / 6; });
+      ctx.drawImage(v, (i % 3) * w, Math.floor(i / 3) * h, w, h);
+    }
+    return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("geen beeld")), "image/jpeg", 0.7));
+  } finally { v.remove(); }
+}
+
+// ---------- data ----------
+function note(text) { const n = $("notice"); n.hidden = !text; n.textContent = text || ""; }
+// Storage: a Supabase project (config.js). Without one the page keeps a trial standing on this device only.
+const CFG = self.PUSHUPS_CONFIG || {}, BASE = String(CFG.url || "").replace(/\/+$/, ""), ONLINE = !!(BASE && CFG.key);
+const LOCAL = "pushups2027.local";
+async function api(path, opt = {}) {
+  const headers = Object.assign({ apikey: CFG.key }, /^eyJ/.test(CFG.key) ? { Authorization: "Bearer " + CFG.key } : {}, opt.headers);
+  const r = await fetch(BASE + path, Object.assign({}, opt, { headers }));
+  if (!r.ok) throw new Error("fout " + r.status);
+  return r;
+}
+const mediaURL = path => BASE + "/storage/v1/object/public/videos/" + path;
+function localRows() { try { return JSON.parse(localStorage.getItem(LOCAL) || "[]"); } catch (e) { return []; } }
+async function saveCheck(row) {
+  if (!ONLINE) { localStorage.setItem(LOCAL, JSON.stringify(localRows().filter(x => !(x.p === row.p && x.d === row.d)).concat(row))); return; }
+  await api("/rest/v1/checks", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) });
+}
+async function removeCheck(p, d, path) {
+  if (!ONLINE) { localStorage.setItem(LOCAL, JSON.stringify(localRows().filter(x => !(x.p === p && x.d === d)))); return; }
+  await api("/rest/v1/checks?p=eq." + p + "&d=eq." + d, { method: "DELETE" });
+  if (path) try { await api("/storage/v1/object/videos/" + path, { method: "DELETE" }); } catch (e) {}
+}
+async function uploadVideo(blob, p, d) {
+  const ext = blob.type === "image/jpeg" ? "jpg" : blob.type === "video/mp4" ? "mp4" : "webm";
+  const path = p + "/" + d + "-" + Date.now() + "." + ext;
+  await api("/storage/v1/object/videos/" + path, { method: "POST", headers: { "Content-Type": blob.type || "application/octet-stream" }, body: blob });
+  return path;
+}
+let loading = false;
+async function refresh() {
+  if (loading) return; loading = true;
+  try {
+    const rows = ONLINE ? await (await api("/rest/v1/checks?select=*")).json() : localRows();
+    const next = new Map();
+    for (const x of rows) if (x && (x.p === 1 || x.p === 2) && Number.isInteger(x.d) && x.d >= 1 && x.d <= DAYS) next.set(key(x.p, x.d), x);
+    state.checks = next; state.loaded = true;
+    note(ONLINE ? "" : "Proefstand: de opslag is nog niet gekoppeld. Wat je afvinkt blijft alleen op dit toestel en video's worden niet bewaard.");
+    render();
+  } catch (e) {
+    note("De stand kon niet worden geladen (" + e.message + "). Controleer je verbinding.");
+  } finally { loading = false; }
+}
+
+buildCalendar();
+render();
+if (!state.me) choosePlayer();
+refresh();
+setInterval(() => { if (!document.hidden && !busy) refresh(); }, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+let lastDay = todayIndex();
+setInterval(() => { const t = todayIndex(); if (t !== lastDay) { lastDay = t; render(); } }, 60000);
+</script>
+</body>
+</html>
