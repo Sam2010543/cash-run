@@ -139,7 +139,7 @@ h2{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.05e
 <div class="wrap">
   <header>
     <p class="brand">365 push-ups · 2027</p>
-    <button class="who" id="whoBtn" type="button" aria-label="Wissel van speler"><i class="dot"></i><span id="whoName">Kies speler</span></button>
+    <button class="who" id="whoBtn" type="button" aria-label="Speler"><i class="dot"></i><span id="whoName">Kies speler</span></button>
   </header>
 
   <div class="notice" id="notice" hidden></div>
@@ -315,14 +315,25 @@ function closeSheet() { if (busy) return; $("overlay").hidden = true; $("sheet")
 $("overlay").addEventListener("click", e => { if (e.target === $("overlay")) closeSheet(); });
 addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
+// The name is chosen once per device and then stays fixed, so nobody ticks off the other's days.
 function choosePlayer() {
+  if (state.me) {
+    const ok = el("button", "btn ghost", "Sluiten"); ok.type = "button"; ok.onclick = closeSheet;
+    return openSheet([el("h3", null, "Jij bent " + NAMES[state.me]), el("p", "mut", "Dit toestel staat vast op jouw naam. Je kunt alleen je eigen dagen afvinken en niet van speler wisselen."), ok]);
+  }
   const row = el("div", "choose");
   for (const p of [1, 2]) {
     const b = el("button", "p" + p, NAMES[p]); b.type = "button";
-    b.onclick = () => { state.me = p; try { localStorage.setItem("pushups2027.me", p); } catch (e) {} closeSheet(); render(); };
+    b.onclick = () => confirmPlayer(p);
     row.append(b);
   }
-  openSheet([el("h3", null, "Wie ben jij?"), el("p", "mut", "Kies één keer je naam. Je vinkt alleen je eigen dagen af; de ander ziet wat je hebt gedaan. Wisselen kan rechtsboven."), row]);
+  openSheet([el("h3", null, "Wie ben jij?"), el("p", "mut", "Kies je eigen naam. Daarna staat dit toestel vast op die naam en kun je alleen je eigen dagen afvinken."), row]);
+}
+function confirmPlayer(p) {
+  const yes = el("button", "btn", "Ja, ik ben " + NAMES[p]); yes.type = "button";
+  yes.onclick = () => { state.me = p; try { localStorage.setItem("pushups2027.me", p); } catch (e) {} closeSheet(); render(); };
+  const back = el("button", "btn ghost", "Terug"); back.type = "button"; back.onclick = choosePlayer;
+  openSheet([el("h3", null, "Ben jij " + NAMES[p] + "?"), el("p", "mut", "Dit kun je hierna niet meer wijzigen op dit toestel."), yes, back]);
 }
 $("whoBtn").onclick = choosePlayer;
 $("tCta").onclick = () => { if (!state.me) return choosePlayer(); const t = todayIndex(); if (t >= 1 && t <= DAYS) openDay(t); };
