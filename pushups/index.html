@@ -436,10 +436,12 @@ function uploadUI(box, d) {
 }
 
 // ---------- video: keep small enough to store (the shared storage is small) ----------
-const SMALL = 2 * 1024 * 1024;
+const SMALL = 5 * 1024 * 1024, NOSHRINK = "pushups2027.noshrink";
 async function prepare(file, onProg) {
-  if (file.size <= SMALL && /^video\/(mp4|webm)$/.test(file.type)) return { blob: file, kind: "video", rate: 1 };
-  try { const o = await shrink(file, onProg); logStep("verkleind", o.blob.size + " " + o.blob.type); return o; }
+  // Small videos go up as they are: shrinking restarts the app on some iPhones.
+  if (file.size <= SMALL) { logStep("origineel", file.size); return { blob: file, kind: "video", rate: 1 }; }
+  let skip = false; try { skip = !!localStorage.getItem(NOSHRINK); } catch (e) {}
+  try { if (skip) throw new Error("overgeslagen na eerdere herstart"); const o = await shrink(file, onProg); logStep("verkleind", o.blob.size + " " + o.blob.type); return o; }
   catch (e) {
     logStep("verkleinen mislukt", e && e.message);
     try { const b = await contactSheet(file); logStep("beelden", b.size); return { blob: b, kind: "image", rate: 0 }; }
@@ -534,9 +536,9 @@ async function removeCheck(p, d, path) {
   if (path) try { await api("/storage/v1/object/videos/" + path, { method: "DELETE" }); } catch (e) {}
 }
 async function uploadVideo(blob, p, d) {
-  const ext = blob.type === "image/jpeg" ? "jpg" : blob.type === "video/mp4" ? "mp4" : blob.type === "video/quicktime" ? "mov" : "webm";
+  const ext = blob.type === "image/jpeg" ? "jpg" : blob.type === "video/mp4" ? "mp4" : blob.type === "video/quicktime" ? "mov" : blob.type === "video/webm" ? "webm" : "mp4";
   const path = p + "/" + d + "-" + Date.now() + "." + ext;
-  await api("/storage/v1/object/videos/" + path, { method: "POST", headers: { "Content-Type": blob.type || "application/octet-stream" }, body: blob });
+  await api("/storage/v1/object/videos/" + path, { method: "POST", headers: { "Content-Type": blob.type || "video/mp4" }, body: blob });
   return path;
 }
 // A short trail of each hand-in goes to the storage (folder log), so a failure on someone's phone can be traced.
@@ -556,8 +558,9 @@ function checkInterrupted() {
   try { pend = JSON.parse(localStorage.getItem(PENDING) || "null"); localStorage.removeItem(PENDING); } catch (e) {}
   if (!pend || Date.now() - pend.t > 15 * 60000) return;
   logStep("herladen tijdens inleveren", "dag " + pend.d); sendLog("herladen");
+  try { localStorage.setItem(NOSHRINK, "1"); } catch (e) {}
   const ok = el("button", "btn", "Sluiten"); ok.type = "button"; ok.onclick = closeSheet;
-  openSheet([el("h3", null, "Afvinken afgebroken"), el("p", null, "De app is opnieuw gestart terwijl je video werd ingeleverd. Dag " + pend.d + " is daardoor niet afgevinkt."), el("p", "mut", "Probeer het opnieuw en houd de app open tot je \"afgevinkt\" ziet. Lukt het weer niet, neem dan een kortere video of film in een lagere kwaliteit."), ok]);
+  openSheet([el("h3", null, "Afvinken afgebroken"), el("p", null, "De app is opnieuw gestart terwijl je video werd ingeleverd. Dag " + pend.d + " is daardoor niet afgevinkt."), el("p", "mut", "Probeer het opnieuw en houd de app open tot je \"afgevinkt\" ziet. De app pakt het bij de volgende poging anders aan."), ok]);
 }
 let loading = false;
 async function refresh() {

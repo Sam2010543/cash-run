@@ -27,6 +27,7 @@ const system = ({ ground = { light: "#FFFFFF", dark: "#1F1F1F" }, well = { light
 
 const ACCENT = { light: "#C73A15", dark: "#FF6C47" };
 const { t, second, main, round, hero, root, ground, well, ink } = system({ accent: ACCENT });
+const APP = "https://sam2010543.github.io/cash-run/pushups/";   // a tap on the content opens the 365 app
 const DAYS = 365, TOTAL = 66795, Y0 = dayAt(2027, 1, 1), NL = "nl-NL";
 const nf = n => new Intl.NumberFormat(NL).format(n);
 const info = ctx => {
@@ -47,7 +48,7 @@ widget = {
     const f = ctx.family, { today, live, n, log, done, made } = info(ctx);
     const gap = Spacer({ minLength: 8 }), card = { ...root, spacing: 0, align: "leading" };
     const dayLine = (extra, font) => second("Dag " + n + " van 365" + (extra ? " · " + sayDay(today, NL) : ""), font);
-    const top = (label, font, extra) => VStack({ align: "leading", spacing: 4 }, hero(label, n, font), dayLine(extra, font > 34 ? 15 : 13));
+    const top = (label, font, extra) => Link(APP, VStack({ align: "leading", spacing: 4 }, hero(label, n, font), dayLine(extra, font > 34 ? 15 : 13)));
     // One slot: the tick, or after it the state in words with undo.
     const slot = (h, margin, mark = true) => HStack({ height: h, maxWidth: "infinity", margin },
       done ? HStack({ spacing: 6, maxWidth: "infinity", padding: { leading: 4 } }, mark ? Icon("check-circle", { font: 17, style: "fill", color: ACCENT }) : null, t("Gedaan", 15, "semibold"), Spacer({ minLength: 0 }), round("arrow-bend-up-left", "Ongedaan maken", "undo"))
@@ -56,7 +57,7 @@ widget = {
     if (f === "small") return VStack(card, top("Push-ups", 34), gap, slot(36, { horizontal: -4, bottom: -4 }, false));
     if (f === "medium") return HStack({ ...card, spacing: 20, align: "top" },
       VStack({ align: "leading", spacing: 0, width: 150, maxHeight: "infinity", frameAlign: "topLeading" }, top("Push-ups vandaag", 48)),
-      VStack({ spacing: 0, ...FULL }, row("Totaal", nf(made)), Spacer({ minLength: 6 }), row("Nog", nf(TOTAL - made)), gap, Progress({ value: n, total: DAYS, tint: ACCENT }), gap, slot(36, { trailing: -4, bottom: -4 })));
+      VStack({ spacing: 0, ...FULL }, Link(APP, VStack({ spacing: 6, maxWidth: "infinity" }, row("Totaal", nf(made)), row("Nog", nf(TOTAL - made)))), gap, Progress({ value: n, total: DAYS, tint: ACCENT }), gap, slot(36, { trailing: -4, bottom: -4 })));
 
     const bar = VStack({ spacing: 6, maxWidth: "infinity" }, Progress({ value: n, total: DAYS, tint: ACCENT }),
       HStack({ maxWidth: "infinity" }, second("1 jan", 13), Spacer({ minLength: 8 }), second(Math.round(n / DAYS * 100) + "% van het jaar", 13)));
@@ -67,7 +68,7 @@ widget = {
           Circle({ fill: did ? ACCENT : well }), isToday && !did ? Circle({ stroke: ACCENT, lineWidth: 2, width: 32, height: 32 }) : null,
           did ? Icon("check", { font: 17, weight: "bold", color: ground }) : t(ok ? d : "", 13, "semibold")), i < 6 ? Spacer({ minLength: 0 }) : null];
     })));
-    const rows = VStack({ spacing: 6, maxWidth: "infinity" }, row("Totaal tot nu", nf(made)), row("Nog te gaan", nf(TOTAL - made)), row("Morgen", n < DAYS ? nf(n + 1) + " push-ups" : "klaar"));
+    const rows = Link(APP, VStack({ spacing: 6, maxWidth: "infinity" }, row("Totaal tot nu", nf(made)), row("Nog te gaan", nf(TOTAL - made)), row("Morgen", n < DAYS ? nf(n + 1) + " push-ups" : "klaar")));
     const year = columns => VStack({ align: "leading", spacing: 6, maxWidth: "infinity" }, second("2027 in dagen", 13),
       Dots({ data: Array.from({ length: DAYS }, (_, i) => (log[i + 1] ? 1 : 0)), columns, gap: 0.3, color: ACCENT, today: live ? n - 1 : undefined, maxWidth: "infinity" }));
     const button = slot(44, { horizontal: -4, bottom: -4 });
