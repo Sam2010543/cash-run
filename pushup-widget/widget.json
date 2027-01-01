@@ -1,1 +1,26 @@
-{"skill": "97be1c24.9e0d6ab4", "harness": "1.1", "name": "Push-ups 2027", "prompt": "Widget bij de push-up challenge van 2027: elke dag 1 push-up meer, van 1 tot 365. Toon het aantal push-ups van vandaag, de dag van het jaar, het totaal tot nu en wat nog moet, met een knop om vandaag af te vinken. Eigen opmaak.", "look": {"level": 3, "style": "Calm card", "idea": "Hoeveel push-ups vandaag en of het gedaan is", "hero": "het aantal van vandaag, groot", "archetype": "number", "palette": "wit, inkt, oranje", "type": "default, 48 bold, 34 in small"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]}
+{
+ "skill": "97be1c24.af8c69db",
+ "harness": "1.1",
+ "name": "Push-ups 2027",
+ "prompt": "Widget bij de push-up challenge van 2027: elke dag 1 push-up meer, van 1 tot 365. Toon het aantal push-ups van vandaag, de dag van het jaar, het totaal tot nu en wat nog moet, met een knop om vandaag af te vinken. Een tik op de widget opent de 365-app op sam2010543.github.io/cash-run/pushups. Eigen opmaak.",
+ "look": {
+  "level": 3,
+  "style": "Calm card",
+  "idea": "Hoeveel push-ups vandaag en of het gedaan is",
+  "hero": "het aantal van vandaag, groot",
+  "archetype": "number",
+  "palette": "wit, inkt, oranje",
+  "type": "default, 48 bold, 34 in small"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}
