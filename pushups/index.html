@@ -414,14 +414,21 @@ function uploadUI(box, d) {
     if (todayIndex() !== d) { go.disabled = true; msg.className = "err"; msg.textContent = "Deze dag is voorbij. Inhalen kan niet."; return; }
     busy = true; go.disabled = true; pick.hidden = true; prog.hidden = false; msg.className = "mut";
     const step = (text, f) => { msg.textContent = text; pi.style.width = Math.round((f || 0) * 100) + "%"; };
+    trail.length = 0; logStep("start", "dag " + d + ", " + file.size + " bytes, " + file.type + ", " + Math.round(dur) + " s");
+    try { localStorage.setItem(PENDING, JSON.stringify({ d, t: Date.now() })); } catch (e) {}
+    sendLog("start");
     try {
       const out = !ONLINE ? { kind: "local", rate: 1 } : await prepare(file, f => step("Video klein maken… laat dit scherm open.", f * 0.8));
-      step("Uploaden…", 0.85);
+      step("Uploaden…", 0.85); logStep("uploaden");
       const path = ONLINE ? await uploadVideo(out.blob, state.me, d) : "";
-      step("Afvinken…", 0.95);
+      step("Afvinken…", 0.95); logStep("geupload", path);
       await saveCheck({ p: state.me, d, ts: Date.now(), path, kind: out.kind, dur: Math.round(dur), rate: out.rate });
+      logStep("klaar"); sendLog("klaar"); try { localStorage.removeItem(PENDING); } catch (e) {}
       busy = false; closeSheet(); refresh();
+      const ok = el("button", "btn", "Sluiten"); ok.type = "button"; ok.onclick = closeSheet;
+      openSheet([el("h3", null, "Dag " + d + " afgevinkt"), el("p", "mut", out.kind === "image" ? "De video kon op dit toestel niet worden verkleind. Er zijn zes beelden uit de video opgeslagen." : "Je video is opgeslagen. De ander ziet het binnen een halve minuut."), ok]);
     } catch (e) {
+      logStep("fout", e && e.message); sendLog("fout"); try { localStorage.removeItem(PENDING); } catch (e2) {}
       busy = false; go.disabled = false; pick.hidden = false; prog.hidden = true; msg.className = "err";
       msg.textContent = "Inleveren lukte niet" + (e && e.message ? " (" + String(e.message).slice(0, 120) + ")" : "") + ". Probeer het opnieuw.";
     }
@@ -432,8 +439,16 @@ function uploadUI(box, d) {
 const SMALL = 2 * 1024 * 1024;
 async function prepare(file, onProg) {
   if (file.size <= SMALL && /^video\/(mp4|webm)$/.test(file.type)) return { blob: file, kind: "video", rate: 1 };
-  try { return await shrink(file, onProg); }
-  catch (e) { return { blob: await contactSheet(file), kind: "image", rate: 0 }; }
+  try { const o = await shrink(file, onProg); logStep("verkleind", o.blob.size + " " + o.blob.type); return o; }
+  catch (e) {
+    logStep("verkleinen mislukt", e && e.message);
+    try { const b = await contactSheet(file); logStep("beelden", b.size); return { blob: b, kind: "image", rate: 0 }; }
+    catch (e2) {
+      logStep("beelden mislukt", e2 && e2.message);
+      if (file.size <= 10 * 1024 * 1024) return { blob: file, kind: "video", rate: 1 };
+      throw new Error("deze video is te zwaar voor dit toestel, kies een kortere");
+    }
+  }
 }
 function loadVideo(file) {
   return new Promise((res, rej) => {
@@ -519,10 +534,30 @@ async function removeCheck(p, d, path) {
   if (path) try { await api("/storage/v1/object/videos/" + path, { method: "DELETE" }); } catch (e) {}
 }
 async function uploadVideo(blob, p, d) {
-  const ext = blob.type === "image/jpeg" ? "jpg" : blob.type === "video/mp4" ? "mp4" : "webm";
+  const ext = blob.type === "image/jpeg" ? "jpg" : blob.type === "video/mp4" ? "mp4" : blob.type === "video/quicktime" ? "mov" : "webm";
   const path = p + "/" + d + "-" + Date.now() + "." + ext;
   await api("/storage/v1/object/videos/" + path, { method: "POST", headers: { "Content-Type": blob.type || "application/octet-stream" }, body: blob });
   return path;
+}
+// A short trail of each hand-in goes to the storage (folder log), so a failure on someone's phone can be traced.
+const PENDING = "pushups2027.pending", SID = Math.random().toString(36).slice(2, 8), trail = [];
+function logStep(step, extra) { trail.push([Date.now(), step, String(extra == null ? "" : extra).slice(0, 200)]); }
+async function sendLog(tag) {
+  if (!ONLINE) return;
+  try {
+    await api("/storage/v1/object/videos/log/" + Date.now() + "-" + SID + "-" + tag + ".json", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ua: navigator.userAgent, speler: state.me, beginscherm: !!navigator.standalone, recorder: !!self.MediaRecorder, trail }) });
+  } catch (e) {}
+}
+addEventListener("error", e => logStep("scriptfout", e.message));
+addEventListener("unhandledrejection", e => logStep("belofte", e.reason && e.reason.message));
+function checkInterrupted() {
+  let pend = null;
+  try { pend = JSON.parse(localStorage.getItem(PENDING) || "null"); localStorage.removeItem(PENDING); } catch (e) {}
+  if (!pend || Date.now() - pend.t > 15 * 60000) return;
+  logStep("herladen tijdens inleveren", "dag " + pend.d); sendLog("herladen");
+  const ok = el("button", "btn", "Sluiten"); ok.type = "button"; ok.onclick = closeSheet;
+  openSheet([el("h3", null, "Afvinken afgebroken"), el("p", null, "De app is opnieuw gestart terwijl je video werd ingeleverd. Dag " + pend.d + " is daardoor niet afgevinkt."), el("p", "mut", "Probeer het opnieuw en houd de app open tot je \"afgevinkt\" ziet. Lukt het weer niet, neem dan een kortere video of film in een lagere kwaliteit."), ok]);
 }
 let loading = false;
 async function refresh() {
@@ -541,7 +576,7 @@ async function refresh() {
 
 buildCalendar();
 render();
-if (!state.me) choosePlayer();
+if (!state.me) choosePlayer(); else checkInterrupted();
 refresh();
 setInterval(() => { if (!document.hidden && !busy) refresh(); }, 30000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
